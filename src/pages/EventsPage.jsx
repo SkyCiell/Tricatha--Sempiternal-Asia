@@ -9,44 +9,22 @@ import Masonry from "../components/Masonry";
 export default function EventsPage({ navigateTo }) {
   const [activeCategory, setActiveCategory] = useState("All Events");
 
-  // Official TSA events in a uniform 3-column layout proportioned for photography
+  // Official TSA events proportioned for photography
   const allEvents = useMemo(() => {
     return EVENTS_DATA.map((evt) => ({
       ...evt,
-      colSpan: 1,
       featured: false
     }));
   }, []);
 
-  // Filtered list based on active category with Bento composition
+  // Filtered list based on active category
   const filteredEvents = useMemo(() => {
-    let list;
     if (activeCategory === "All Events" || activeCategory === "All") {
-      list = allEvents;
-    } else {
-      list = allEvents.filter(
-        (evt) => evt.category.toLowerCase() === activeCategory.toLowerCase()
-      );
+      return allEvents;
     }
-
-    if (activeCategory === "All Events" || activeCategory === "All") {
-      // 8-item flush Bento pattern: Top 4 flush across 2 rows, bottom 4 flush across 2 rows
-      const bentoPatterns = ['wide', 'tall', 'standard', 'standard', 'tall', 'wide', 'standard', 'standard'];
-      return list.map((evt, idx) => ({
-        ...evt,
-        bentoSpan: bentoPatterns[idx % bentoPatterns.length]
-      }));
-    }
-
-    if (list.length === 4) {
-      const bentoPatterns = ['wide', 'tall', 'standard', 'standard'];
-      return list.map((evt, idx) => ({
-        ...evt,
-        bentoSpan: bentoPatterns[idx]
-      }));
-    }
-
-    return list.map((evt) => ({ ...evt, bentoSpan: 'standard' }));
+    return allEvents.filter(
+      (evt) => evt.category.toLowerCase() === activeCategory.toLowerCase()
+    );
   }, [allEvents, activeCategory]);
 
 
@@ -80,7 +58,7 @@ export default function EventsPage({ navigateTo }) {
     <div className="min-h-screen font-sans selection:bg-[#C8102E] selection:text-white">
 
       {/* 1. OPENING MASTHEAD & ARCHIVE HEADER: Off-White Canvas */}
-      <section className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] pt-24 sm:pt-32 pb-10 sm:pb-16 relative">
+      <section className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] pt-20 sm:pt-28 pb-8 sm:pb-12 relative">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-4">
 
@@ -117,7 +95,7 @@ export default function EventsPage({ navigateTo }) {
       {/* 2. RESTRAINED STICKY CATEGORY FILTER BAR: Clean Light Track */}
       <nav
         aria-label="Events Category Filter"
-        className="sticky top-16 sm:top-20 z-30 bg-[#FAF9F6] border-b border-[#E2E8F0]"
+        className="sticky top-[76px] sm:top-[80px] z-30 bg-[#FAF9F6] border-b border-[#E2E8F0]"
       >
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
 
@@ -149,11 +127,11 @@ export default function EventsPage({ navigateTo }) {
         </div>
       </nav>
 
-      {/* 3. DYNAMIC COMPOSITION BODY: Unified Gallery with Strict Uniform Card Spacing */}
-      <section className="bg-[#071731] text-[#F1F5F9] pt-8 sm:pt-14 pb-16 sm:pb-24 border-b border-white/10 relative">
+      {/* 3. DYNAMIC COMPOSITION BODY: Seamless Gallery with Strictly Adjoint Cards */}
+      <section className="bg-[#071731] text-[#F1F5F9] pt-6 sm:pt-10 pb-12 sm:pb-16 border-b border-white/10 relative">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
           {filteredEvents.length === 0 ? (
-            <div className="py-24 text-center space-y-3 bg-[#0A1F44] rounded-xs border border-white/10 p-12">
+            <div className="py-20 text-center space-y-3 bg-[#0A1F44] rounded-lg border border-white/10 p-10">
               <h2 className="text-xl font-medium text-white font-heading">
                 No event records found in this category
               </h2>
@@ -179,7 +157,7 @@ export default function EventsPage({ navigateTo }) {
       </section>
 
       {/* 4. CLOSING EXECUTIVE INQUIRY PANEL: Rich Navy & Crimson Accent */}
-      <section className="bg-[#0A1F44] text-white py-14 sm:py-20 border-b border-white/10">
+      <section className="bg-[#0A1F44] text-white py-10 sm:py-14 border-b border-white/10">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">

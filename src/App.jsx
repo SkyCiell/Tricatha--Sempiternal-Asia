@@ -20,12 +20,22 @@ import FAQPage from "./pages/FAQPage";
 import ContactPage from "./pages/ContactPage";
 import NewsPage from "./pages/NewsPage";
 import ActivitiesPage from "./pages/ActivitiesPage";
+import TechnologyPage from "./pages/TechnologyPage";
+import GwiPage from "./pages/GwiPage";
+import GovAdvPage from "./pages/GovAdvPage";
+import EnchantePage from "./pages/EnchantePage";
+import DnaStudioPage from "./pages/DnaStudioPage";
 
 const VALID_ROUTES = [
   "/",
   "/home",
   "/about",
   "/business-group",
+  "/business-group/tsa-tech",
+  "/business-group/gwi",
+  "/business-group/govadv",
+  "/business-group/enchante",
+  "/business-group/dna-studio",
   "/brands",
   "/technology",
   "/tsa-tech",
@@ -36,6 +46,7 @@ const VALID_ROUTES = [
   "/govard",
   "/government-advisory",
   "/gwi",
+  "/dna-studio",
   "/services",
   "/event-management",
   "/portfolio",
@@ -235,19 +246,26 @@ export default function App() {
       case "/business-group":
       case "/brands":
         return <BrandsPage key="business-group" navigateTo={navigateTo} />;
+      case "/business-group/enchante":
       case "/enchante":
       case "/enchante-protocol":
-        return <BrandsPage key="business-group-enchante" initialUnit="enchante" navigateTo={navigateTo} />;
+        return <EnchantePage key="business-group-enchante" navigateTo={navigateTo} />;
+      case "/business-group/tsa-tech":
       case "/technology":
       case "/tsa-tech":
       case "/it-technology":
-        return <BrandsPage key="business-group-tech" initialUnit="tsa-tech" navigateTo={navigateTo} />;
+        return <TechnologyPage key="business-group-tech" navigateTo={navigateTo} />;
+      case "/business-group/govadv":
       case "/govadv":
       case "/govard":
       case "/government-advisory":
-        return <BrandsPage key="business-group-govadv" initialUnit="govadv" navigateTo={navigateTo} />;
+        return <GovAdvPage key="business-group-govadv" navigateTo={navigateTo} />;
+      case "/business-group/gwi":
       case "/gwi":
-        return <BrandsPage key="business-group-gwi" initialUnit="gwi" navigateTo={navigateTo} />;
+        return <GwiPage key="business-group-gwi" navigateTo={navigateTo} />;
+      case "/business-group/dna-studio":
+      case "/dna-studio":
+        return <DnaStudioPage key="business-group-dna-studio" navigateTo={navigateTo} />;
       case "/services":
       case "/event-management":
         return <EventManagementPage key="services" navigateTo={navigateTo} />;

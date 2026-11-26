@@ -16,23 +16,23 @@ const NAV_ITEMS = [
     dropdown: [
       {
         name: "TSA IT & TECHNOLOGY",
-        path: "/business-group#tsa-tech"
+        path: "/business-group/tsa-tech"
       },
       {
         name: "GWI",
-        path: "/business-group#gwi"
+        path: "/business-group/gwi"
       },
       {
-        name: "GOVARD",
-        path: "/business-group#govadv"
+        name: "GOVADV",
+        path: "/business-group/govadv"
       },
       {
         name: "ENCHANTÉE KITCHEN",
-        path: "/business-group#enchante"
+        path: "/business-group/enchante"
       },
       {
         name: "DNA STUDIO",
-        path: "/business-group#dna-studio"
+        path: "/business-group/dna-studio"
       }
     ]
   },
@@ -304,6 +304,7 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
     if (item.id === "business-group") {
       return (
         normalized === "/business-group" ||
+        normalized.startsWith("/business-group/") ||
         normalized === "/brands" ||
         normalized === "/technology" ||
         normalized === "/tsa-tech" ||
@@ -313,7 +314,8 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
         normalized === "/gwi" ||
         normalized === "/govadv" ||
         normalized === "/govard" ||
-        normalized === "/government-advisory"
+        normalized === "/government-advisory" ||
+        normalized === "/dna-studio"
       );
     }
     if (item.id === "event") {
@@ -475,7 +477,7 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
           {/* Left: TSA Corporate Brand Emblem & Typography */}
           <button
             onClick={handleLogoClick}
-            className="flex items-center gap-3 cursor-pointer group text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8102E] rounded py-1 shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8102E] rounded py-1 min-w-0 max-w-[calc(100%-60px)] lg:max-w-none shrink"
             aria-label="PT Tricatha Sempiternal Asia Homepage"
           >
             {/* Logo Emblem Box */}
@@ -488,20 +490,20 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
               <img src={logoTSA} alt="TSA Official Emblem" className="w-full h-full object-cover rounded-[2px]" />
             </div>
 
-            <div className="flex flex-col">
-              <span
-                className={`font-heading font-bold text-sm tracking-tight leading-none transition-colors duration-200 ${isLight ? "text-[#071731]" : "text-white"
-                  }`}
-              >
-                TRICHATA SEMPITERNAL ASIA
-              </span>
-              <span
-                className={`font-mono text-[9px] tracking-widest uppercase font-medium mt-1 transition-colors duration-200 ${isLight ? "text-slate-500" : "text-slate-400"
-                  }`}
-              >
-                CORPORATE EVENT ORGANIZER · JAKARTA
-              </span>
-            </div>
+              <div className="flex flex-col min-w-0">
+                <span
+              className={`font-heading font-bold text-xs sm:text-sm tracking-tight leading-none truncate transition-colors duration-200 ${isLight ? "text-[#071731]" : "text-white"
+                    }`}
+                >
+                  TRICHATA SEMPITERNAL ASIA
+                </span>
+                <span
+              className={`font-mono text-[9px] tracking-wider sm:tracking-widest uppercase font-medium mt-1 truncate transition-colors duration-200 ${isLight ? "text-slate-500" : "text-slate-400"
+                    }`}
+                >
+                  CORPORATE EVENT ORGANIZER · JAKARTA
+                </span>
+              </div>
           </button>
 
           {/* Right: Desktop Corporate Navigation (Clean & Uncluttered, No Unnecessary CTA) */}
@@ -698,7 +700,7 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
                                 onClick={() => setMobileExpandedGroup(isExpanded ? null : item.id)}
                                 aria-expanded={isExpanded}
                                 aria-label={`Toggle ${item.name} submenu`}
-                                className="p-2 cursor-pointer touch-manipulation text-slate-400 hover:text-[#C8102E] focus:outline-none"
+                                className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer touch-manipulation text-slate-400 hover:text-[#C8102E] focus:outline-none"
                               >
                                 <ChevronDown
                                   className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-180 text-[#C8102E]" : "text-slate-400"

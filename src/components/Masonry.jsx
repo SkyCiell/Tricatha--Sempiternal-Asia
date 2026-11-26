@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 
 export default function Masonry({
   items = [],
@@ -22,43 +23,111 @@ export default function Masonry({
     }
   };
 
-  // Determine grid container classes based on item count for flush alignment
-  let gridLayoutClass = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:auto-rows-[300px]';
-  if (items.length === 2) {
-    gridLayoutClass = 'grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:auto-rows-[340px] max-w-5xl mx-auto';
-  } else if (items.length === 1) {
-    gridLayoutClass = 'grid grid-cols-1 gap-6 sm:gap-8 lg:auto-rows-[400px] max-w-3xl mx-auto';
+  const count = items.length;
+
+  // Determine grid container configuration based on item count for a 100% flush seamless layout
+  let gridColsClass = 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+  if (count === 1) {
+    gridColsClass = 'grid-cols-1 max-w-4xl mx-auto';
+  } else if (count === 2) {
+    gridColsClass = 'grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto';
+  } else if (count === 4) {
+    gridColsClass = 'grid-cols-1 md:grid-cols-2';
   }
 
+  // Calculate dynamic spans per item so every row is completely flush with gap: 0
+  const getItemSpans = (idx) => {
+    if (count === 1) {
+      return 'col-span-1 min-h-[360px] sm:min-h-[440px]';
+    }
+
+    if (count === 2) {
+      return 'col-span-1 min-h-[320px] sm:min-h-[380px]';
+    }
+
+    if (count === 3) {
+      return idx === 2
+        ? 'col-span-1 md:col-span-2 lg:col-span-1 min-h-[280px] sm:min-h-[340px]'
+        : 'col-span-1 min-h-[300px] sm:min-h-[360px]';
+    }
+
+    if (count === 4) {
+      // 2x2 flush grid
+      return 'col-span-1 min-h-[300px] sm:min-h-[340px]';
+    }
+
+    if (count === 5) {
+      if (idx === 0) return 'col-span-1 md:col-span-2 lg:col-span-2 min-h-[320px] sm:min-h-[380px]';
+      if (idx === 1) return 'col-span-1 md:col-span-1 lg:col-span-1 min-h-[280px] sm:min-h-[380px]';
+      return 'col-span-1 md:col-span-1 lg:col-span-1 min-h-[280px] sm:min-h-[320px]';
+    }
+
+    if (count === 6) {
+      // 6 items: 1 flagship 2x2 (top-left) + 2 stacked standard (top-right) + 3 standard across bottom
+      if (idx === 0) {
+        return 'col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[360px] sm:min-h-[460px] lg:min-h-[560px]';
+      }
+      if (idx === 1 || idx === 2) {
+        return 'col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[260px] sm:min-h-[280px]';
+      }
+      if (idx === 3 || idx === 4) {
+        return 'col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[260px] sm:min-h-[290px]';
+      }
+      return 'col-span-1 md:col-span-2 lg:col-span-1 lg:row-span-1 min-h-[260px] sm:min-h-[290px]';
+    }
+
+    if (count >= 7) {
+      // Top 6 flush bento + full-width panoramic closure on desktop, balanced pair on tablet
+      if (idx === 0) {
+        return 'col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[360px] sm:min-h-[460px] lg:min-h-[560px]';
+      }
+      if (idx === 1 || idx === 2) {
+        return 'col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[260px] sm:min-h-[280px]';
+      }
+      if (idx === 3 || idx === 4 || idx === 5) {
+        return 'col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[260px] sm:min-h-[290px]';
+      }
+      if (idx === 6) {
+        return 'col-span-1 md:col-span-1 lg:col-span-3 lg:row-span-1 min-h-[280px] sm:min-h-[320px]';
+      }
+      const tailCount = count - 7;
+      const tailIdx = idx - 7;
+      const isLastItem = idx === count - 1;
+      const mdLastSpan = tailCount % 2 === 1 && isLastItem ? 'md:col-span-2' : 'md:col-span-1';
+      let lgTailSpan = 'lg:col-span-1';
+      if (tailCount % 3 === 1 && isLastItem) {
+        lgTailSpan = 'lg:col-span-3';
+      } else if (tailCount % 3 === 2 && tailIdx >= tailCount - 2 && isLastItem) {
+        lgTailSpan = 'lg:col-span-2';
+      }
+      return `col-span-1 ${mdLastSpan} ${lgTailSpan} min-h-[260px] sm:min-h-[290px]`;
+    }
+
+    return 'col-span-1 min-h-[280px]';
+  };
+
   return (
-    <div className={`w-full ${className}`}>
-      {/* 
-        Art-Directed Editorial Event Grid:
-        - Asymmetric Bento geometry: top & bottom edges 100% flush
-        - Pure photography without decorative badge clutter or floating glass boxes
-        - Seamless typography integrated directly onto the composition
-        - Direct navigation to full record on click
+    <div className={`w-full overflow-hidden rounded-xl sm:rounded-2xl border-0 bg-[#071731] shadow-xl ${className}`}>
+      {/*
+        Seamless Edge-to-Edge Event Grid:
+        - Strict gap: 0, row-gap: 0, column-gap: 0 across all breakpoints
+        - Zero borders, margins, outlines, or rounding on individual cards
+        - Outer rounded corners clipped exclusively by the container perimeter
       */}
-      <div className={gridLayoutClass}>
+      <div
+        className={`grid ${gridColsClass} gap-0 gap-x-0 gap-y-0 m-0 p-0`}
+        style={{ gap: 0, rowGap: 0, columnGap: 0 }}
+      >
         {items.map((item, index) => {
           const id = String(item.id || item.slug || index);
           const venueName = (item.location || item.venue || '').split(',')[0];
-          const spanType = item.bentoSpan || 'standard';
-
-          // Asymmetric Bento sizing per item
-          let cardClasses = 'col-span-1 row-span-1 min-h-[260px] lg:min-h-0';
-          if (spanType === 'wide') {
-            cardClasses = 'col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-1 min-h-[260px] lg:min-h-0';
-          } else if (spanType === 'tall') {
-            cardClasses = 'col-span-1 lg:col-span-1 lg:row-span-2 min-h-[300px] lg:min-h-0';
-          } else if (spanType === 'panoramic') {
-            cardClasses = 'col-span-1 md:col-span-2 lg:col-span-3 lg:row-span-1 min-h-[260px] lg:min-h-0';
-          }
+          const spanClasses = getItemSpans(index);
+          const isLarge = index === 0 && (count === 6 || count >= 7);
 
           return (
             <div
               key={id}
-              className={`group relative flex flex-col justify-end w-full bg-[#071731] rounded-lg overflow-hidden cursor-pointer select-none border border-[#071731]/10 hover:border-[#071731]/40 shadow-xs hover:shadow-xl transition-all duration-500 ${cardClasses}`}
+              className={`group relative flex flex-col justify-end w-full h-full rounded-none border-0 outline-none shadow-none m-0 p-0 overflow-hidden cursor-pointer select-none bg-[#071731] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] focus-visible:z-20 ${spanClasses}`}
               onClick={(e) => handleCardClick(e, item)}
               role="button"
               tabIndex={0}
@@ -70,9 +139,9 @@ export default function Masonry({
               }}
               aria-label={`${item.title}: ${item.category || 'Event'} (${item.year || ''})`}
             >
-              {/* Full-bleed Photo with Smooth Natural Scale */}
+              {/* Full-bleed Photo filling entire card with object-fit: cover */}
               <img
-                src={item.img}
+                src={item.img || item.coverImage}
                 alt={item.title}
                 loading={index < 2 ? "eager" : "lazy"}
                 decoding="async"
@@ -81,26 +150,47 @@ export default function Masonry({
                     e.currentTarget.src = item.fallbackImg;
                   }
                 }}
-                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-104 pointer-events-none"
+                className={`block absolute inset-0 w-full h-full object-cover ${item.imgPosition || 'object-center'} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
               />
 
-              {/* Directional Bottom Gradient for Typography Contrast */}
-              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
+              {/* Dark Gradient Overlay for Supreme Typography Legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20 group-hover:via-black/45 transition-colors duration-500 pointer-events-none" />
 
-              {/* Integrated Editorial Typography: Category, Title, Venue */}
-              <div className="relative z-10 p-5 sm:p-6 text-left pointer-events-none space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-300 font-medium">
+              {/* Top-Right Corner Arrow Badge */}
+              <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-8 h-8 rounded-full bg-black/40 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 group-hover:scale-105 group-hover:bg-[#C8102E] group-hover:border-transparent transition-all duration-300">
+                <ArrowUpRight className="w-4 h-4" />
+              </div>
+
+              {/* Integrated Editorial Typography: Category, Year, Title, Venue, Description */}
+              <div className="relative z-10 p-5 sm:p-6 lg:p-7 text-left pointer-events-none space-y-1.5 sm:space-y-2">
+                {/* Category & Year Tag */}
+                <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
                   <span>{item.category || 'MICE'}</span>
-                  {item.year && <span>· {item.year}</span>}
+                  <span className="text-white/40">·</span>
+                  <span className="text-slate-300 font-normal">{item.year || ''}</span>
                 </div>
 
-                <h3 className="font-heading font-bold text-white text-lg sm:text-xl lg:text-2xl leading-snug tracking-tight">
+                {/* Event Headline */}
+                <h3 className={`font-heading font-bold text-white tracking-tight leading-snug group-hover:text-slate-100 transition-colors ${isLarge
+                    ? 'text-xl sm:text-2xl lg:text-3xl'
+                    : 'text-base sm:text-lg lg:text-xl'
+                  }`}>
                   {item.title}
                 </h3>
 
+                {/* Spatial Venue Location */}
                 {venueName && (
-                  <p className="text-xs text-slate-300 font-sans line-clamp-1 pt-0.5">
-                    {venueName}
+                  <div className="flex items-center gap-1.5 text-xs text-slate-300 font-sans line-clamp-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
+                    <span>{venueName}</span>
+                  </div>
+                )}
+
+                {/* Brief Narrative Description */}
+                {(item.description || item.scope) && (
+                  <p className={`text-xs text-slate-300/85 font-sans leading-relaxed pt-0.5 line-clamp-2 ${isLarge ? 'sm:line-clamp-3' : 'line-clamp-2'
+                    }`}>
+                    {item.description || item.scope}
                   </p>
                 )}
               </div>

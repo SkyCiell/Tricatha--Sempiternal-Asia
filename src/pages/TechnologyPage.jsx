@@ -1,447 +1,322 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight, Cpu, Database, Network, Shield, Terminal } from "lucide-react";
+import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
+import { featuredProjects } from "../data/tsaData";
 
-import backgroundTSA from "../assets/Background_TSA.jpg";
+const heroOpsImg = "/final-photos/brands/technology/TSAIT.jpeg";
+const cryptoBriefingImg = "/brands/technology/tsa-it.jpg";
+const emblemImg = "/brands/tsa-emblem.png";
 
-const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
-const commandPhoto = backgroundTSA;
+const ENGINEERING_DISCIPLINES = [
+  {
+    code: "SYS-01",
+    title: "Custom Software & Enterprise Systems",
+    description:
+      "Designing and engineering purpose-built web applications and operational platforms tailored to institutional reporting, administrative control, and complex organizational workflows.",
+    focus: "Bespoke web engineering & system architecture",
+    icon: Terminal
+  },
+  {
+    code: "SYS-02",
+    title: "Data Dashboards & Operational Monitoring",
+    description:
+      "Rooted in TSA's 2018 founding work on the HELP Dashboard System for Indonesian law enforcement agencies, converting multi-source institutional inputs into clear executive command interfaces.",
+    focus: "Law enforcement & institutional analytics",
+    icon: Database
+  },
+  {
+    code: "SYS-03",
+    title: "Enterprise Integration & Deployment",
+    description:
+      "Bridging legacy institutional software with modern enterprise technology stacks through disciplined deployment, system integration, and continuous technical maintenance.",
+    focus: "End-to-end IT infrastructure upgrades",
+    icon: Network
+  },
+  {
+    code: "SYS-04",
+    title: "High-Security Forum & Summit Tech Ops",
+    description:
+      "Providing technical infrastructure, delegate workflow digitization, and resilient operational coordination across national summits, bilateral forums, and defense briefings.",
+    focus: "Mission-critical on-site technical operations",
+    icon: Shield
+  }
+];
 
+const DEPLOYMENT_SECTORS = [
+  {
+    sector: "Indonesian Law Enforcement Agencies",
+    note: "Mission-critical monitoring dashboards and HELP Dashboard System delivery initiated in 2018."
+  },
+  {
+    sector: "Government Ministries & Public Agencies",
+    note: "Custom web systems, digital governance workflows, and inter-agency operational tools."
+  },
+  {
+    sector: "Defense, Aerospace & Cybersecurity Summits",
+    note: "Technical coordination supporting international defense and security leadership dialogues."
+  },
+  {
+    sector: "Financial & Enterprise Organizations",
+    note: "Enterprise software integrations and technical summit command environments."
+  }
+];
+
+/**
+ * Dedicated detail page for TSA IT & Technology (/business-group/tsa-tech).
+ * Styled as a structured technical architecture monograph in TSA daylight tones.
+ */
 export default function TechnologyPage({ navigateTo }) {
-  const handleInquiry = () => {
-    if (navigateTo) {
-      navigateTo("/contact");
-    } else {
-      window.history.pushState(null, "", "/contact");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const handleBackToGroup = () => {
-    if (navigateTo) {
-      navigateTo("/business-group");
-    } else {
-      window.history.pushState(null, "", "/business-group");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const disciplines = [
-    {
-      category: "PURPOSE-BUILT SOFTWARE",
-      title: "Digital Platforms & Custom Operational Software",
-      description:
-        "Custom-architected public sector applications built to solve domain-specific institutional workflows with rigorous role-based access, automated audit trails, and intuitive interfaces.",
-      specs: "Law Enforcement Platforms · Operational Web & Mobile Systems"
-    },
-    {
-      category: "DATA & INFORMATION SECURITY",
-      title: "Secure Information Architecture & Integration",
-      description:
-        "Robust information management frameworks designed for high-sensitivity data classification, encrypted transmission, database hardening, and compliance with national cybersecurity standards.",
-      specs: "End-to-End Encryption · Air-Gapped Resiliency · Zero Leakage"
-    },
-    {
-      category: "DECISION SUPPORT SYSTEMS",
-      title: "Operational Coordination & Situational Intelligence",
-      description:
-        "Centralized command consoles, real-time dispatch boards, and operational intelligence dashboards enabling synchronized field coordination and rapid, data-informed command decisions.",
-      specs: "Real-Time Telemetry · Multi-Agency Incident Tracking"
-    },
-    {
-      category: "INFRASTRUCTURE & HARDENING",
-      title: "Supporting Infrastructure & Systems Modernization",
-      description:
-        "Turnkey server architectures, on-premises and private cloud deployments, hardware integration, and redundant backup systems built for continuous uptime in mission-critical environments.",
-      specs: "High-Availability Clusters · Hardware Interop · 24/7 Redundancy"
-    }
-  ];
-
-  const deploymentSectors = [
-    "Indonesian Law Enforcement Agencies",
-    "Public-Sector Security Facilities & Command Centers",
-    "Government Information Management Directorates",
-    "Inter-Agency Working Groups & Coordination Units",
-    "Specialized Public Safety & Regulatory Secretariats"
-  ];
+  const govTechProject = featuredProjects.find((p) => p.id === 4);
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#071731] font-sans pt-[76px] sm:pt-[80px]">
+      <EntityBreadcrumbHeader
+        currentId="tsa-tech"
+        currentLabel="TSA IT & Technology"
+        navigateTo={navigateTo}
+      />
 
-      {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
-
-        {/* Back Link */}
-        <div className="pb-6 border-b border-[#071731]/10 mb-8">
-          <button
-            onClick={handleBackToGroup}
-            className="group inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-slate-500 hover:text-[#071731] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1 text-[#C8102E]" />
-            <span>Back to Business Group</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
-
-          {/* Left Title & Statement (8 cols) */}
-          <div className="lg:col-span-8 space-y-4">
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-[70px] font-semibold text-[#071731] tracking-tight leading-[1.04]">
-              Purpose-Built Technology for <br />
-              <span className="font-editorial italic font-normal text-slate-600">
-                Mission-Critical Operations.
-              </span>
-            </h1>
-
-            <p className="text-slate-600 text-base sm:text-xl font-normal leading-relaxed max-w-2xl pt-2">
-              Delivering secure digital systems, information architecture, and mission-critical technology solutions for Indonesian Law Enforcement Agencies and public-sector institutions since 2018.
-            </p>
-          </div>
-
-          {/* Right Action (4 cols) */}
-          <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <button
-              onClick={handleInquiry}
-              className="btn-editorial-red"
-            >
-              <span>Initiate Technology Inquiry</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 2. ARCHITECTURAL EDITORIAL CARD */}
-      <section className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none my-8 sm:my-12 shadow-2xl border border-white/10">
-        {/* Fullscreen Photo Layer */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <motion.img
-            src={techPhoto}
-            alt="TSA Mission-Critical IT & Technology"
-            initial={{ scale: 1.05, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Directional Scrim for Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/75 via-45% to-[#071731]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/60 via-55% to-transparent pointer-events-none" />
-        </div>
-
-        {/* Center / Direct Typography Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto py-10 sm:py-16">
-          <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-              Purpose-Built Digital Systems &amp; <br />
-              <span className="font-editorial italic font-normal text-slate-300">
-                Technology Solutions.
-              </span>
-            </h2>
-
-            <p className="font-sans text-base sm:text-lg lg:text-xl text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              Since 2018, TSA’s IT and Technology division has delivered digital systems and technology solutions for Indonesian Law Enforcement Agencies. Grounded in institutional operations, high-assurance security, and fit-for-purpose resilience.
-            </p>
-
-            <div className="pt-2">
-              <button
-                onClick={handleInquiry}
-                className="btn-editorial-red text-xs sm:text-sm py-3 px-6 cursor-pointer inline-flex items-center gap-2 shadow-lg"
-              >
-                <span>Consult Technical Directorate</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Spec Footer Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 sm:pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 font-mono text-xs">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Jurisdiction</span>
-              <span className="text-white font-medium">Public Sector &amp; Law Enforcement</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Architecture</span>
-              <span className="text-white font-medium">Air-Gapped &amp; Distributed</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Information Security</span>
-              <span className="text-white font-medium">AES-256 / Bilateral NDA</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Operations Base</span>
-              <span className="text-white font-medium">Sudirman Park, Jakarta</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. MANIFESTO & ABOUT US */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-[#071731]/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-baseline">
-
-          {/* Left Anchor (4 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-4"
-          >
-            <h2 className="font-heading text-2xl sm:text-4xl text-[#071731] font-semibold tracking-tight leading-tight">
-              Discretion, Precision, <br />
-              and Institutional Trust.
-            </h2>
-          </motion.div>
-
-          {/* Right Narrative (8 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="lg:col-span-8 space-y-8"
-          >
-            <div>
-              <p className="font-editorial text-2xl sm:text-3xl lg:text-4xl text-[#071731] font-normal italic leading-snug tracking-tight">
-                "Purpose-Built Technology for Mission-Critical Operations"
-              </p>
-            </div>
-
-            <div className="pt-6 border-t border-[#071731]/10 grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
-              <p>
-                Since 2018, TSA’s IT and Technology division has delivered digital systems and technology solutions for Indonesian Law Enforcement Agencies. Its work is grounded in a practical understanding of institutional operations, security requirements, information management, and the complex environments in which public-sector technology must perform.
-              </p>
-              <p>
-                From purpose-built software and digital platforms to supporting infrastructure and technology integration, TSA develops solutions that strengthen coordination, improve operational efficiency, and support better-informed decision-making. Every engagement is approached with discretion, precision, and a commitment to creating technology that is relevant, reliable, and fit for purpose.
-              </p>
-            </div>
-          </motion.div>
-
-        </div>
-      </section>
-
-      {/* 4. THE FOUR DISCIPLINES */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-[#071731]/10">
-
-        {/* Section Intro */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#071731]/10">
-          <div>
-            <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#071731] tracking-tight">
-              Mission-Critical Technology Capabilities
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 font-normal max-w-md leading-relaxed">
-            Structured for high security, data sovereignty, and reliable performance across complex public-sector operating environments.
-          </p>
-        </div>
-
-        {/* Ledger Rows */}
-        <div className="divide-y divide-[#071731]/10 pt-4 border-b border-[#071731]/10">
-          {disciplines.map((d, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group hover:bg-[#071731]/[0.015] transition-colors px-2 sm:px-4 rounded"
-            >
-              {/* Col 1: Category (3 cols) */}
-              <div className="lg:col-span-3">
-                <span className="font-mono text-xs tracking-wider uppercase text-[#C8102E] font-semibold">
-                  {d.category}
-                </span>
+      {/* HERO: Structured Technical Split Header */}
+      <section className="py-12 sm:py-16 lg:py-20 border-b border-[#E2E8F0] bg-white">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded bg-[#FAF9F6] border border-[#E2E8F0] p-1.5 flex items-center justify-center shrink-0">
+                <img
+                  src={emblemImg}
+                  alt="TSA IT & Technology emblem"
+                  className="w-full h-full object-contain"
+                />
               </div>
-
-              {/* Col 2: Title (4 cols) */}
-              <div className="lg:col-span-4">
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#071731] tracking-tight group-hover:text-[#C8102E] transition-colors">
-                  {d.title}
-                </h3>
-              </div>
-
-              {/* Col 3: Description & Specs (5 cols) */}
-              <div className="lg:col-span-5 space-y-3">
-                <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {d.description}
-                </p>
-                <div className="font-mono text-xs text-slate-500">
-                  <span>{d.specs}</span>
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-widest text-[#C8102E] font-semibold">
+                  TSA Technology Division
+                </div>
+                <div className="text-xs font-mono text-slate-500">
+                  PT Tricatha Sempiternal Asia
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* 5A. SERVICE COMMITMENTS (Airy Editorial Off-White Foundation) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-20 border-b border-[#071731]/10">
-        <div className="max-w-2xl mb-12">
-          <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#071731] tracking-tight">
-            Relevant, Reliable, &amp; Fit for Purpose.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              2018
             </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Continuous Track Record
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Delivering solutions for Indonesian Law Enforcement Agencies for over 8 years.
+
+            <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#071731] tracking-tight leading-[1.08]">
+              TSA IT &amp; Technology
+            </h1>
+
+            <p className="font-editorial italic text-lg sm:text-2xl text-[#0A1F44]/85">
+              "Purpose-Built Technology for Mission-Critical Operations"
             </p>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+              Founded on software and operational systems work delivered for Indonesian law enforcement agencies through the HELP Dashboard System since 2018, TSA IT &amp; Technology engineers custom software, real-time monitoring tools, and integrated enterprise infrastructure for public and private institutions.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigateTo?.("/contact")}
+                className="btn-editorial-red text-xs py-3 px-6 cursor-pointer inline-flex items-center gap-2"
+              >
+                <span>Schedule Technical Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <a
+                href="#tsa-tech-architecture"
+                className="min-h-[44px] inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#071731] hover:text-[#C8102E] transition-colors"
+              >
+                <span>Review System Architecture</span>
+                <Cpu className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              100<span className="text-[#C8102E]">%</span>
+          <div className="lg:col-span-6 space-y-3">
+            <div className="aspect-[4/3] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
+              <img
+                src={heroOpsImg}
+                alt="AI-Driven Operations command screen demonstration attended by enterprise and security delegates"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Discretion &amp; Precision
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-slate-500">
+              <span>AI-Driven Operations &amp; Security Systems Showcase</span>
+              <span className="text-[#071731] font-semibold">TSA Technical Operations</span>
             </div>
-            <p className="font-sans text-xs text-slate-600">
-              Strict non-disclosure standards and institutional security alignment.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              High-Sec
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Data Governance
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Grounded in complex public-sector compliance and information management.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              Zero
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Compromise on Quality
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Resilient architectures designed for continuous operational readiness.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* 5B. SITUATIONAL INTELLIGENCE & DEPLOYMENT CARD */}
-      <section className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none my-8 sm:my-12 shadow-2xl border border-white/10">
-        {/* Fullscreen Photo Layer */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <motion.img
-            src={commandPhoto}
-            alt="TSA Mission-Critical Situational Intelligence"
-            initial={{ scale: 1.05, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Directional Scrim for Supreme Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/75 via-45% to-[#071731]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/60 via-55% to-transparent pointer-events-none" />
+      {/* VERIFIED TECHNICAL PARAMETERS BAR */}
+      <section className="bg-[#071731] text-white border-b border-white/10">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          <div className="py-6 sm:pr-6 space-y-1">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              Founding Milestone
+            </div>
+            <div className="font-heading text-xl font-bold">
+              HELP Dashboard System (2018)
+            </div>
+            <div className="text-xs text-slate-300">
+              Delivered for Indonesian law enforcement agencies
+            </div>
+          </div>
+
+          <div className="py-6 sm:px-6 space-y-1">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              Technical Leadership
+            </div>
+            <div className="font-heading text-xl font-bold">
+              R. Januardy — Chief Technology Officer
+            </div>
+            <div className="text-xs text-slate-300">
+              Custom software engineering, web platforms &amp; infrastructure
+            </div>
+          </div>
+
+          <div className="py-6 sm:pl-6 space-y-1">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              Primary Mandate
+            </div>
+            <div className="font-heading text-xl font-bold">
+              Systems &amp; Intelligence Integration
+            </div>
+            <div className="text-xs text-slate-300">
+              Public security, ministerial systems &amp; enterprise IT
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Spacer */}
-        <div className="relative z-10 w-full pt-10" />
-
-        {/* Center / Direct Typography Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto py-6">
-          <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-              Operational Environments &amp; <br />
-              <span className="font-editorial italic font-normal text-slate-300">
-                Verified Enforcement Sectors.
-              </span>
+      {/* SYSTEM ARCHITECTURE LEDGER */}
+      <section id="tsa-tech-architecture" className="py-16 sm:py-20 bg-[#FAF9F6] border-b border-[#E2E8F0]">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
+              Engineering Capabilities
+            </div>
+            <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight">
+              Four Core Technology Pillars
             </h2>
-
-            <p className="font-sans text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              Transforming complex institutional workflows into actionable digital infrastructure. Trusted across specialized agency divisions with continuous uptime assurance.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              From dashboard architecture to enterprise integration, every deployment prioritizes system reliability, institutional accountability, and clean operational handoff.
             </p>
+          </div>
 
-            {/* Verified Deployment Sectors Directly Over Media */}
-            <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-3 max-w-3xl">
-              {deploymentSectors.map((sector, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#E2E8F0] bg-white">
+            {ENGINEERING_DISCIPLINES.map((item) => {
+              const Icon = item.icon;
+              return (
                 <div
-                  key={idx}
-                  className="px-3.5 py-2 rounded bg-white/5 border border-white/15 text-xs sm:text-sm font-mono text-slate-200"
+                  key={item.code}
+                  className="p-7 sm:p-9 border-r border-b border-[#E2E8F0] flex flex-col justify-between gap-6"
                 >
-                  <span>{sector}</span>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono font-bold text-[#C8102E] tracking-wider">
+                        {item.code}
+                      </span>
+                      <Icon className="w-5 h-5 text-[#071731]/70" />
+                    </div>
+                    <h3 className="font-heading text-xl font-bold text-[#071731] tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E2E8F0] text-xs font-mono text-slate-500">
+                    Scope: <span className="text-[#071731] font-semibold">{item.focus}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* BRIEFING ROOM DOCUMENTATION & SECTOR RECORD */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="aspect-[16/9] overflow-hidden border border-[#E2E8F0] bg-[#071731]">
+              <img
+                src={cryptoBriefingImg}
+                alt="Public Sector Blockchain & Crypto Intelligence Knowledge Sharing Session at AYANA Midplaza Jakarta"
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
+                Knowledge Transfer &amp; Public Sector Sessions
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Public-sector intelligence and technology knowledge-sharing session convened at AYANA Midplaza Jakarta, bringing together regulatory stakeholders and technical analysts around emerging digital infrastructure topics.
+              </p>
+            </div>
+
+            {govTechProject && (
+              <div className="p-6 bg-[#FAF9F6] border border-[#E2E8F0] space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                  Featured Deployment Record · {govTechProject.year}
+                </div>
+                <h3 className="font-heading text-lg font-bold text-[#071731]">
+                  {govTechProject.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {govTechProject.description}
+                </p>
+                <div className="pt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-[#071731]">
+                  {govTechProject.highlights.map((h) => (
+                    <span key={h}>· {h}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
+                Deployment Footprint
+              </div>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
+                Operating Sectors
+              </h2>
+            </div>
+
+            <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+              {DEPLOYMENT_SECTORS.map((item) => (
+                <div key={item.sector} className="py-5 space-y-1.5">
+                  <div className="font-heading font-bold text-base text-[#071731]">
+                    {item.sector}
+                  </div>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {item.note}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </div>
-
-        {/* Bottom Spec Footer Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 sm:pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 font-mono text-xs">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Compliance</span>
-              <span className="text-white font-medium">Indonesian Legal Framework</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Incident Response</span>
-              <span className="text-white font-medium">Tier-1 Rapid Support</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Hardware Interop</span>
-              <span className="text-white font-medium">Multi-Vendor Integration</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Access Protocols</span>
-              <span className="text-white font-medium">Role-Based Multi-Factor</span>
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* 6. CLOSING MANDATE INQUIRY PANEL (Selective Navy Contrast Moment) */}
-      <section className="py-20 sm:py-28">
-        <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
-          <div className="bg-[#071731] text-white border border-[#071731] p-8 sm:p-14 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-                Initiate a Confidential Technology Consultation.
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-                For purpose-built software, secure information infrastructure, or mission-critical technology integration, contact the TSA Technical Directorate for confidential feasibility evaluation and architecture design.
-              </p>
-            </div>
+      <EntityLinkedEvents
+        kicker="Related Technical & Defense Program"
+        heading="Field Technology Briefings"
+        slugs={["thales-kadin-innovation-day"]}
+        navigateTo={navigateTo}
+      />
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
-              <button
-                onClick={handleInquiry}
-                className="btn-editorial-red flex items-center justify-center gap-2"
-              >
-                <span>Initiate Technology Inquiry</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={handleBackToGroup}
-                className="btn-editorial-outline text-xs flex items-center justify-center gap-2"
-              >
-                <span>View Full Business Group</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <EntityContactBand
+        entityName="TSA IT & Technology"
+        headline="Discuss custom systems, dashboards, or enterprise deployment."
+        description="Coordinate directly with TSA's technical leadership and project secretariat regarding software engineering requirements, monitoring dashboards, or integrated summit technology."
+        inquirySubject="Technical Consultation Inquiry — TSA IT & Technology"
+        navigateTo={navigateTo}
+      />
     </div>
   );
 }

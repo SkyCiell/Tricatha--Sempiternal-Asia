@@ -67,14 +67,14 @@ export default function CareersPage({ navigateTo }) {
   ];
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-12 sm:pb-16 selection:bg-[#C8102E] selection:text-white">
       
       {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-6 sm:pb-8 border-b border-[#071731]/10">
           
           {/* Left Title & Statement (8 cols) */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4">
             <div className="text-xs font-mono tracking-wider text-[#C8102E] font-semibold uppercase">
               Talent Appointments · Sudirman Park, Jakarta
             </div>
@@ -85,7 +85,7 @@ export default function CareersPage({ navigateTo }) {
               </span>
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-lg font-normal leading-relaxed max-w-2xl pt-1">
+            <p className="text-slate-600 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl pt-1">
               Tricatha Sempiternal Asia invites seasoned strategists, protocol officers, spatial scenographers, and broadcast engineers to operate at the highest echelons of regional diplomacy and enterprise governance.
             </p>
           </div>
@@ -105,10 +105,10 @@ export default function CareersPage({ navigateTo }) {
       </section>
 
       {/* 2. Open Career Mandates */}
-      <section className="py-16 sm:py-24 border-b border-[#071731]/10">
+      <section className="py-10 sm:py-16 border-b border-[#071731]/10">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
-          <div className="pb-8 border-b border-[#071731]/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-2">
+          <div className="pb-6 sm:pb-8 border-b border-[#071731]/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-1.5 sm:space-y-2">
               <span className="font-mono text-xs text-[#C8102E] font-semibold uppercase tracking-wider block">
                 ACTIVE ROSTER
               </span>
@@ -116,16 +116,16 @@ export default function CareersPage({ navigateTo }) {
                 Current Strategic Openings
               </h2>
             </div>
-            <p className="text-sm text-slate-600 max-w-sm">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-sm">
               All appointments require background validation and binding non-disclosure covenants.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-6 sm:pt-8">
             {jobOpenings.map((job) => (
               <div
                 key={job.id}
-                className="bg-white border border-[#071731]/10 rounded p-7 sm:p-8 space-y-5 shadow-xs hover:border-[#071731]/30 transition-all flex flex-col justify-between"
+                className="bg-white border border-[#071731]/10 rounded p-5 sm:p-6 space-y-4 shadow-xs hover:border-[#071731]/30 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -187,9 +187,9 @@ export default function CareersPage({ navigateTo }) {
       <Leadership />
 
       {/* 4. Bottom Mandate Invitation Panel */}
-      <section className="py-20 sm:py-28">
+      <section className="py-10 sm:py-16">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
-          <div className="bg-[#071731] text-white border border-[#071731] p-8 sm:p-14 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="bg-[#071731] text-white border border-[#071731] p-6 sm:p-10 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             <div className="space-y-3 max-w-2xl">
               <div className="text-xs font-mono tracking-wider text-[#C8102E] font-semibold uppercase">
                 EXECUTIVE APPOINTMENTS · SUDIRMAN PARK

@@ -119,7 +119,7 @@ export default function InternshipPage({ _navigateTo }) {
       id: "visual-scenography",
       title: "Visual Scenography & Spatial Design",
       category: "Spatial Architecture & Exhibition Design",
-      photo: "/events/illuminate-asia-exclusive-evening/cover.jpg",
+      photo: "/events/illuminate-asia-exclusive-evening/photo-3.jpg",
       photoCaption: "3D CAD spatial blueprints, grand-scale stage elevations, and lighting concepts",
       overview:
         "Conceptualize and render immersive spatial designs, stage scenography, digital projection surfaces, and exhibition pavilions for large-scale productions.",
@@ -162,13 +162,13 @@ export default function InternshipPage({ _navigateTo }) {
   ];
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-16 sm:pt-24 pb-16 selection:bg-[#C8102E] selection:text-white">
 
       {/* 1. EDITORIAL CORPORATE HERO SECTION */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16 border-b border-[#E2E8F0]">
-        
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-8 sm:pb-12 border-b border-[#E2E8F0]">
+
         {/* Eyebrow & Headline Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-10 sm:pb-14 border-b border-[#E2E8F0]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 sm:pb-10 border-b border-[#E2E8F0]">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#C8102E] font-semibold">
               <span>Academic Talent &amp; Vocational Intake · PT Tricatha Sempiternal Asia</span>
@@ -202,7 +202,7 @@ export default function InternshipPage({ _navigateTo }) {
 
         {/* Hero Photographic & Operational Tenets Feature */}
         <div className="pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          
+
           {/* Authentic Event Operations Photo Column */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="relative rounded-lg sm:rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#071731] aspect-[16/10] sm:aspect-[16/11] shadow-sm group h-full">
@@ -284,10 +284,10 @@ export default function InternshipPage({ _navigateTo }) {
       </section>
 
       {/* 2. FOUR SPECIALIZED FELLOWSHIP DISCIPLINES (Distinct Editorial Cards) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-24 border-b border-[#E2E8F0]">
-        
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-b border-[#E2E8F0]">
+
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#E2E8F0]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#E2E8F0]">
           <div className="space-y-3 max-w-2xl">
             <span className="text-[11px] font-mono text-[#C8102E] uppercase tracking-wider font-semibold block">
               Curricular Architecture
@@ -302,7 +302,7 @@ export default function InternshipPage({ _navigateTo }) {
         </div>
 
         {/* 2x2 Distinct Editorial Cards */}
-        <div className="pt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        <div className="pt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {tracks.map((track, idx) => (
             <div
               key={track.id}
@@ -318,7 +318,7 @@ export default function InternshipPage({ _navigateTo }) {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/80 via-transparent to-transparent pointer-events-none" />
-                  
+
                   {/* Category Pill Over Image */}
                   <div className="absolute top-3 left-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider font-semibold text-white bg-[#071731]/90 px-3 py-1 rounded border border-white/10 shadow-xs">
                     0{idx + 1} · {track.category}
@@ -406,10 +406,10 @@ export default function InternshipPage({ _navigateTo }) {
       </section>
 
       {/* 3. EVALUATION & INTAKE PROCESS (Architectural Sequence) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-24 border-b border-[#E2E8F0]">
-        
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-b border-[#E2E8F0]">
+
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#E2E8F0]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#E2E8F0]">
           <div className="space-y-3 max-w-2xl">
             <span className="text-[11px] font-mono text-[#C8102E] uppercase tracking-wider font-semibold block">
               Admission Pipeline
@@ -424,7 +424,7 @@ export default function InternshipPage({ _navigateTo }) {
         </div>
 
         {/* 4 Connected Stages with Progression Hierarchy */}
-        <div className="pt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {selectionSteps.map((step) => (
             <div
               key={step.phase}
@@ -457,8 +457,8 @@ export default function InternshipPage({ _navigateTo }) {
       </section>
 
       {/* 4. VISUAL STORYTELLING: ACTIVE VENUE IMMERSION GALLERY */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-24 border-b border-[#E2E8F0]">
-        <div className="pb-8 border-b border-[#E2E8F0] space-y-2">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-b border-[#E2E8F0]">
+        <div className="pb-6 border-b border-[#E2E8F0] space-y-2">
           <span className="text-[11px] font-mono text-[#C8102E] uppercase tracking-wider font-semibold block">
             Operational Footprint
           </span>

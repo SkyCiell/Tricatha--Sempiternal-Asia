@@ -1,71 +1,36 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import backgroundTSA from "../assets/Background_TSA.jpg";
 const gwiPhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
 
-export default function BrandsPage({ navigateTo, initialUnit }) {
-  const [activeUnit, setActiveUnit] = useState(() => {
-    if (initialUnit && ["tsa-tech", "gwi", "govadv", "govard", "enchante", "dna-studio"].includes(initialUnit)) {
-      return initialUnit === "govard" ? "govadv" : initialUnit;
-    }
-    if (typeof window !== "undefined" && window.location.hash) {
-      const h = window.location.hash.replace("#", "").toLowerCase();
-      if (["tsa-tech", "gwi", "govadv", "govard", "enchante", "dna-studio"].includes(h)) {
-        return h === "govard" ? "govadv" : h;
-      }
-    }
-    return "tsa-tech";
-  });
+const ENTITY_LOGOS = {
+  "tsa-tech": "/brands/tsa-emblem.png",
+  enchante: "/brands/enchante/enchante-kitchen-logo.jpg"
+};
 
-  useEffect(() => {
-    if (initialUnit && ["tsa-tech", "gwi", "govadv", "govard", "enchante", "dna-studio"].includes(initialUnit)) {
-      setActiveUnit(initialUnit === "govard" ? "govadv" : initialUnit);
-    }
-  }, [initialUnit]);
-
-  useEffect(() => {
-    const handleHash = () => {
-      const hash = (window.location.hash || "").replace("#", "").toLowerCase();
-      const resolvedHash = hash === "govard" ? "govadv" : hash;
-      if (hash && ["tsa-tech", "gwi", "govadv", "govard", "enchante", "dna-studio"].includes(hash)) {
-        setActiveUnit(resolvedHash);
-        const el = document.getElementById(resolvedHash) || document.getElementById("practice-detail") || document.getElementById("areas");
-        if (el) {
-          if (window.__lenis) {
-            window.__lenis.scrollTo(el, { offset: -80, duration: 1.0 });
-          } else {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        }
-      } else if (!hash && !initialUnit) {
-        window.scrollTo(0, 0);
-        if (window.__lenis) {
-          window.__lenis.scrollTo(0, { immediate: true });
-        }
-      }
-    };
-    handleHash();
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, [initialUnit]);
-
+export default function BrandsPage({ navigateTo }) {
   useEffect(() => {
     const hash = (window.location.hash || "").replace("#", "").toLowerCase();
-    if (!hash && !initialUnit) {
+    const resolvedHash = hash === "govard" ? "govadv" : hash;
+    if (hash && ["tsa-tech", "gwi", "govadv", "govard", "enchante", "dna-studio"].includes(hash)) {
+      if (navigateTo) {
+        navigateTo(`/business-group/${resolvedHash}`);
+      }
+      return;
+    }
+
+    window.scrollTo(0, 0);
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    }
+    const timer = setTimeout(() => {
       window.scrollTo(0, 0);
       if (window.__lenis) {
         window.__lenis.scrollTo(0, { immediate: true });
       }
-      const timer = setTimeout(() => {
-        window.scrollTo(0, 0);
-        if (window.__lenis) {
-          window.__lenis.scrollTo(0, { immediate: true });
-        }
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [initialUnit]);
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [navigateTo]);
 
   const handleInquiry = () => {
     if (navigateTo) navigateTo("/contact");
@@ -172,8 +137,9 @@ export default function BrandsPage({ navigateTo, initialUnit }) {
         "Curated Culinary Products & Bespoke Tasting Menus",
         "Distinctive Presentation, Tablescape & Service Staffing"
       ],
-      photo: "/events/illuminate-asia-exclusive-evening/cover.jpg",
-      photoCaption: "Thoughtfully Prepared Culinary Presentation · Enchantée Kitchen",
+      photo: "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg",
+      imgPosition: "object-[center_45%]",
+      photoCaption: "Handcrafted Pasta & Culinary Presentation · Enchantée Kitchen",
       venues: "Corporate Plenaries · Private Estates · Five-Star Ballrooms · Curated Social Venues",
       featuredEvent: {
         name: "Annual Diplomatic Corps & Ambassadorial Gala",
@@ -209,16 +175,23 @@ export default function BrandsPage({ navigateTo, initialUnit }) {
     }
   ];
 
-  const currentEntity = entities.find((e) => e.id === activeUnit) || entities[0];
+  const handleOpenEntity = (unitId) => {
+    const path = `/business-group/${unitId}`;
+    if (navigateTo) {
+      navigateTo(path);
+    } else {
+      window.location.href = path;
+    }
+  };
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-12 sm:pb-16 selection:bg-[#C8102E] selection:text-white">
 
       {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section id="overview" className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8 scroll-mt-[80px]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
+      <section id="overview" className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-6 scroll-mt-[80px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-6 sm:pb-8 border-b border-[#071731]/10">
 
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4">
             <h1 className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-semibold text-[#071731] tracking-tight leading-[1.08]">
               The Business Ecosystem &amp; <br />
               <span className="font-editorial italic font-normal text-slate-600">
@@ -226,7 +199,7 @@ export default function BrandsPage({ navigateTo, initialUnit }) {
               </span>
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-lg font-normal leading-relaxed max-w-2xl">
+            <p className="text-slate-600 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl">
               Operating under parent holding <strong>PT Tricatha Sempiternal Asia</strong>, our operating divisions form an uninterrupted value chain spanning sovereign protocol, technology systems, broadcast telepresence, culinary hospitality, and strategic advisory.
             </p>
           </div>
@@ -245,7 +218,7 @@ export default function BrandsPage({ navigateTo, initialUnit }) {
       </section>
 
       {/* 2. ECOSYSTEM ARCHITECTURE & SYNERGY MAP */}
-      <section id="areas" className="max-w-[1520px] mx-auto px-4 sm:px-8 py-12 sm:py-16 border-b border-[#071731]/10 scroll-mt-[80px]">
+      <section id="areas" className="max-w-[1520px] mx-auto px-4 sm:px-8 py-8 sm:py-12 border-b border-[#071731]/10 scroll-mt-[80px]">
 
         {/* Holding Anchor Feature: PT Tricatha Sempiternal Asia */}
         <div className="bg-white border border-[#071731]/10 rounded-lg shadow-xs mb-10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8">
@@ -299,135 +272,76 @@ export default function BrandsPage({ navigateTo, initialUnit }) {
           </div>
         </div>
 
-        {/* Interactive Entity Selectors */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {entities.map((unit) => {
-            const isSelected = unit.id === activeUnit;
+        {/* Operating Entities Seamless Connected Composition */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-6 gap-0 gap-x-0 gap-y-0 m-0 p-0 rounded-xl overflow-hidden border border-[#071731]/12 bg-[#071731] shadow-sm"
+          style={{ gap: 0, rowGap: 0, columnGap: 0 }}
+        >
+          {entities.map((unit, idx) => {
+            const logoSrc = ENTITY_LOGOS[unit.id];
+            const spanClass = idx < 2 ? "md:col-span-3" : "md:col-span-2";
+            const targetPath = `/business-group/${unit.id}`;
+
             return (
-              <button
+              <a
                 key={unit.id}
                 id={unit.id}
-                onClick={() => setActiveUnit(unit.id)}
-                className={`p-5 sm:p-6 rounded border transition-all text-left cursor-pointer flex flex-col justify-between ${isSelected
-                  ? "bg-[#071731] text-white border-[#071731] shadow-lg"
-                  : "bg-white text-[#071731] border-[#071731]/10 hover:border-[#071731]/30 hover:bg-[#FAF9F6]"
-                  }`}
+                href={targetPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleOpenEntity(unit.id);
+                }}
+                className={`group rounded-none border-0 outline-none shadow-none m-0 bg-white overflow-hidden transition-colors duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] focus-visible:z-20 ${spanClass}`}
               >
-                <div className="space-y-2">
-                  <div className="font-mono text-[11px] font-semibold tracking-wider text-[#C8102E] uppercase">
-                    {unit.domain}
+                <div>
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[#071731]">
+                    <img
+                      src={unit.photo}
+                      alt={unit.name}
+                      loading="lazy"
+                      className={`w-full h-full object-cover ${unit.imgPosition || "object-center"} transition-transform duration-700 group-hover:scale-103`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/70 via-transparent to-transparent pointer-events-none" />
                   </div>
 
-                  <h3 className={`font-heading text-lg sm:text-xl font-bold tracking-tight ${isSelected ? "text-white" : "text-[#071731]"}`}>
-                    {unit.name}
-                  </h3>
+                  <div className="p-6 sm:p-7 space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[11px] font-semibold tracking-wider text-[#C8102E] uppercase">
+                        {unit.domain}
+                      </span>
+                      {logoSrc && (
+                        <img
+                          src={logoSrc}
+                          alt={`${unit.name} emblem`}
+                          className="w-8 h-8 object-contain rounded-xs border border-[#E2E8F0] bg-white p-0.5 shrink-0"
+                        />
+                      )}
+                    </div>
 
-                  <p className={`text-xs font-sans line-clamp-2 leading-relaxed ${isSelected ? "text-slate-300" : "text-slate-600"}`}>
-                    {unit.title}
-                  </p>
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#071731] group-hover:text-[#C8102E] transition-colors">
+                      {unit.name}
+                    </h3>
+
+                    <p className="font-editorial italic text-sm text-slate-600">
+                      "{unit.tagline}"
+                    </p>
+
+                    <p className="text-xs sm:text-sm font-sans text-slate-600 leading-relaxed line-clamp-3">
+                      {unit.mandate}
+                    </p>
+                  </div>
                 </div>
-              </button>
+
+                <div className="px-6 sm:px-7 py-4 bg-[#FAF9F6] flex items-center justify-between text-xs font-mono font-semibold text-[#071731] group-hover:bg-[#071731] group-hover:text-white transition-colors min-h-[48px]">
+                  <span>View {unit.name} Page</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#C8102E] group-hover:text-white transition-colors" />
+                </div>
+              </a>
             );
           })}
         </div>
 
       </section>
-
-      {/* 3. IN-DEPTH PRACTICE DOSSIER (Refined Responsive Non-Mepet Layout for All Brands) */}
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-8 my-6 sm:my-10">
-        <section className="relative w-full bg-[#071731] text-white overflow-hidden rounded-2xl border border-white/10 shadow-xl flex flex-col justify-between">
-          {/* Background Photo Layer */}
-          <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentEntity.id}
-                src={currentEntity.photo}
-                alt={currentEntity.name}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full object-cover object-center"
-              />
-            </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/85 via-50% to-[#071731]/40 pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/75 via-55% to-transparent pointer-events-none" />
-          </div>
-
-          {/* Content: Compact, Proportional & Breathable */}
-          <div className="relative z-10 w-full p-6 sm:p-8 lg:p-10">
-            <div className="max-w-3xl space-y-3 sm:space-y-4">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentEntity.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="space-y-2.5"
-                >
-                  <h2 className="font-heading text-xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-                    {currentEntity.name} <br />
-                    <span className="font-editorial italic font-normal text-slate-300 text-lg sm:text-2xl">
-                      {currentEntity.tagline}
-                    </span>
-                  </h2>
-
-                  <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl">
-                    {currentEntity.mandate}
-                  </p>
-
-                  {/* Core Deliverables / Capabilities Badges */}
-                  {currentEntity.deliverables && currentEntity.deliverables.length > 0 && (
-                    <div className="pt-1.5 space-y-1.5">
-                      <div className="text-[10px] sm:text-[11px] font-mono text-[#C8102E] uppercase tracking-wider font-semibold">
-                        Key Practice Capabilities:
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                        {currentEntity.deliverables.map((item, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[11px] sm:text-xs bg-white/5 border border-white/15 text-slate-200 px-2.5 py-1 rounded"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Primary Action Button */}
-                  <div className="pt-2">
-                    <button
-                      onClick={handleInquiry}
-                      className="btn-editorial-red text-xs py-2.5 px-5 cursor-pointer inline-flex items-center gap-2"
-                    >
-                      <span>Inquire {currentEntity.name}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Bottom Metrics Bar */}
-          <div className="relative z-10 w-full px-6 sm:px-8 lg:px-10 pb-5 sm:pb-6">
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-3 border-t border-white/15 font-mono max-w-3xl">
-              {currentEntity.metrics.map((m, idx) => (
-                <div key={idx} className="space-y-0.5">
-                  <div className="text-lg sm:text-xl font-bold text-white font-heading tracking-tight">
-                    {m.value}
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-slate-300 uppercase tracking-wider font-sans">
-                    {m.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
       {/* 4. MARKETS & PROTOCOL FOOTPRINT MATRIX */}
       <section id="partnerships" className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-20 border-b border-[#071731]/10 scroll-mt-[80px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#071731]/10">
@@ -493,9 +407,9 @@ export default function BrandsPage({ navigateTo, initialUnit }) {
       </section>
 
       {/* 5. CLOSING INQUIRY PANEL (Selective Navy Contrast Moment) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 mt-16">
-        <div className="bg-[#071731] text-white rounded p-10 sm:p-14 border border-[#071731] shadow-2xl">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 mt-10 sm:mt-14">
+        <div className="bg-[#071731] text-white rounded-lg sm:rounded-xl p-6 sm:p-10 border border-[#071731] shadow-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-10">
             <div className="max-w-2xl space-y-3">
               <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight font-heading leading-tight">
                 Engage the TSA Business Group.

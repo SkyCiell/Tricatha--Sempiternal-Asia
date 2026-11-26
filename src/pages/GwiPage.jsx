@@ -1,469 +1,218 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, Globe, Megaphone, Users } from "lucide-react";
+import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
 
-const mainConferencePhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
-const businessMatchingPhoto = "/events/appmbgi-national-summit-2026/photo-1.jpg";
+const bannerSummitImg = "/events/appmbgi-national-summit-2026/photo-3.jpg";
+const fieldOpsTeamImg = "/brands/gwi/gwi.jpg";
 
+const GWI_SERVICES = [
+  {
+    title: "National & International Conferences",
+    detail:
+      "End-to-end delivery of plenary forums, keynote programming, institutional summits, and bilateral conferences connecting Indonesian policymakers with international delegations.",
+    icon: Globe
+  },
+  {
+    title: "Exhibitions & Business-Matching Forums",
+    detail:
+      "Structured B2B and G2B matchmaking sessions, exhibitor floor operations, and moderated buyer-supplier meetings built to convert attendance into measurable commercial partnerships.",
+    icon: Building2
+  },
+  {
+    title: "Target Audience & Stakeholder Mobilization",
+    detail:
+      "Data-informed audience acquisition leveraging an established institutional database of over 20,000 targeted contacts across ministries, embassies, state enterprises, and C-suite leaders.",
+    icon: Megaphone
+  },
+  {
+    title: "Corporate Gatherings & Institutional Retreats",
+    detail:
+      "Coordinated town halls, corporate incentive programs, and organizational retreats executing hospitality, logistics, team-building programming, and executive protocol under unified command.",
+    icon: Users
+  }
+];
+
+const AUDIENCE_SEGMENTS = [
+  "Indonesian Government Ministries & Regional Authorities",
+  "Diplomatic Missions & Bilateral Business Chambers",
+  "C-Suite Executives, Investors & Trade Associations",
+  "State-Owned Enterprises & Public Institution Leadership"
+];
+
+/**
+ * Dedicated detail page for GWI — PT Gema Waskita Interaktifa (/business-group/gwi).
+ * Styled as a high-scale summit showcase anchoring its flagship dark hero to real event execution.
+ */
 export default function GwiPage({ navigateTo }) {
-  const handleInquiry = () => {
-    if (navigateTo) {
-      navigateTo("/contact");
-    } else {
-      window.history.pushState(null, "", "/contact");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const handleBackToGroup = () => {
-    if (navigateTo) {
-      navigateTo("/business-group");
-    } else {
-      window.history.pushState(null, "", "/business-group");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const handleExploreEvents = () => {
-    if (navigateTo) {
-      navigateTo("/events");
-    } else {
-      window.history.pushState(null, "", "/events");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const capabilities = [
-    {
-      category: "CONFERENCES & PLENARIES",
-      title: "National & International Conferences",
-      description:
-        "High-level plenaries, bilateral symposiums, and industry summits engineered with protocol precision, simultaneous translation, stage scenography, and seamless multi-track technical coordination.",
-      specs: "Ministerial Plenaries · Global Summits · Multi-Track Agendas"
-    },
-    {
-      category: "CORPORATE & STAKEHOLDER ENGAGEMENTS",
-      title: "Corporate Gatherings & Strategic Engagements",
-      description:
-        "Executive annual general meetings, corporate leadership retreats, and stakeholder gatherings designed to foster alignment, prestige, and memorable institutional dialogue.",
-      specs: "Leadership Retreats · Annual General Meetings · Stakeholder Galas"
-    },
-    {
-      category: "AUDIENCE CURATION & NETWORKING",
-      title: "Business-Matching & Audience Programs",
-      description:
-        "Curated target audience curation backed by an organic multisector network of 20,000+ contacts, ensuring the room is filled with relevant decision-makers and genuine commercial counterparties.",
-      specs: "20,000+ Organic Network · B2B Matchmaking · VIP Ingress Facilitation"
-    },
-    {
-      category: "EXPERIENTIAL & BRAND ACTIVATION",
-      title: "Brand Activations & Experiential Environments",
-      description:
-        "Transforming brand visions into immersive spatial environments through strategic planning, creative spatial direction, cutting-edge AV scenography, and disciplined production execution.",
-      specs: "Spatial Scenography · Product Debuts · Immersive Installations"
-    }
-  ];
-
-  const audienceSectors = [
-    {
-      sector: "Government & Ministerial Representatives",
-      desc: "Senior officials, regulatory commissioners, and departmental directors aligned with sovereign and civic agendas."
-    },
-    {
-      sector: "Business Leaders & C-Suite Executives",
-      desc: "Enterprise founders, chairpersons, managing directors, and BUMN executives driving commercial growth."
-    },
-    {
-      sector: "Industry Professionals & Technical Experts",
-      desc: "Domain leaders, technological innovators, researchers, and professional practitioner cohorts."
-    },
-    {
-      sector: "Strategic Ecosystems & Communities",
-      desc: "Industry associations, trade chambers, civil society bodies, and specialized bilateral interest groups."
-    }
-  ];
-
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="min-h-screen bg-[#071731] text-white font-sans pt-[76px] sm:pt-[80px]">
+      <EntityBreadcrumbHeader
+        currentId="gwi"
+        currentLabel="GWI · PT Gema Waskita Interaktifa"
+        navigateTo={navigateTo}
+        dark
+      />
 
-      {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
-
-        {/* Back Link */}
-        <div className="pb-6 border-b border-[#071731]/10 mb-8">
-          <button
-            onClick={handleBackToGroup}
-            className="group inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-slate-500 hover:text-[#071731] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1 text-[#C8102E]" />
-            <span>Back to Business Group</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
-
-          {/* Left Title & Statement (8 cols) */}
-          <div className="lg:col-span-8 space-y-4">
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-[70px] font-semibold text-[#071731] tracking-tight leading-[1.04]">
-              GWI | Event Management <br />
-              <span className="font-editorial italic font-normal text-slate-600">
-                Bringing the Right Audience to the Right Experience.
-              </span>
-            </h1>
-
-            <p className="text-slate-600 text-base sm:text-xl font-normal leading-relaxed max-w-2xl pt-2">
-              TSA’s event management and experiential division, delivering national and international conferences, corporate gatherings, business-matching programs, brand activations, and strategic engagements.
-            </p>
-          </div>
-
-          {/* Right Action (4 cols) */}
-          <div className="lg:col-span-4 flex items-start lg:items-end justify-start lg:justify-end gap-3 flex-wrap">
-            <button
-              onClick={handleInquiry}
-              className="btn-editorial-red"
-            >
-              <span>Initiate Event Inquiry</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 2. CONFERENCE & EXPO EDITORIAL CARD */}
-      <section className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none my-8 sm:my-12 shadow-2xl border border-white/10">
-        {/* Fullscreen Photo Layer */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <motion.img
-            src={mainConferencePhoto}
-            alt="GWI Event Management National and International Conference Stage"
-            initial={{ scale: 1.05, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
+      {/* HERO: Full-Bleed Summit Stage & Positioning */}
+      <section className="relative border-b border-white/10">
+        <div className="relative min-h-[420px] sm:min-h-[520px] lg:min-h-[580px] flex items-end overflow-hidden bg-[#050F22]">
+          <img
+            src={bannerSummitImg}
+            alt="APPMBGI National Summit plenary auditorium orchestrated with national institutional delegates"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
           />
-          {/* Directional Scrim for Supreme Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/75 via-45% to-[#071731]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/60 via-55% to-transparent pointer-events-none" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/70 to-[#071731]/30" />
 
-        {/* Center / Direct Typography Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto py-10 sm:py-16">
-          <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-              Conferences, Brand Activations, &amp; <br />
-              <span className="font-editorial italic font-normal text-slate-300">
-                Strategic Business Matching.
-              </span>
-            </h2>
+          <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
+            <div className="max-w-3xl space-y-4">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#FF8596] font-semibold">
+                PT Gema Waskita Interaktifa · Experiential MICE Division
+              </div>
 
-            <p className="font-sans text-base sm:text-lg lg:text-xl text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              GWI does more than organize events: we connect our clients with the right people. Supported by an organic, multisector database of more than 20,000 contacts, we curate target audiences according to each engagement’s specific objectives.
-            </p>
+              <h1 className="font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06]">
+                GWI
+              </h1>
 
-            <div className="pt-2">
-              <button
-                onClick={handleInquiry}
-                className="btn-editorial-red text-xs sm:text-sm py-3 px-6 cursor-pointer inline-flex items-center gap-2 shadow-lg"
-              >
-                <span>Consult Production Directorate</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Spec Footer Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 sm:pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 font-mono text-xs">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Staging Jurisdiction</span>
-              <span className="text-white font-medium">National &amp; International Summits</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Creative Production</span>
-              <span className="text-white font-medium">Turnkey 360° Execution</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Stakeholder Access</span>
-              <span className="text-white font-medium">Government, Enterprise &amp; Media</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Key Corridors</span>
-              <span className="text-white font-medium">Jakarta · Bali · Surabaya · ASEAN</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. MANIFESTO & ABOUT GWI */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-[#071731]/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-baseline">
-
-          {/* Left Anchor (4 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-4 space-y-3"
-          >
-            <h2 className="font-heading text-2xl sm:text-4xl text-[#071731] font-semibold tracking-tight leading-tight">
-              Purposeful, <br />
-              Cohesive, and <br />
-              Commercially Meaningful.
-            </h2>
-          </motion.div>
-
-          {/* Right Narrative (8 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="lg:col-span-8 space-y-8"
-          >
-            <div className="space-y-3">
-              <p className="font-editorial text-2xl sm:text-3xl lg:text-4xl text-[#071731] font-normal italic leading-snug tracking-tight">
+              <p className="font-editorial italic text-lg sm:text-2xl text-slate-200">
                 "Bringing the Right Audience to the Right Experience"
               </p>
-            </div>
 
-            <div className="pt-6 border-t border-[#071731]/10 grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
-              <p>
-                Gema Waskita Interaktifa (GWI) is TSA’s event management and experiential division, delivering national and international conferences, corporate gatherings, business-matching programs, brand activations, and strategic engagements. We combine strategic planning, creative direction, and disciplined execution to transform each client’s objectives into a cohesive and professionally delivered experience.
+              <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed pt-1">
+                PT Gema Waskita Interaktifa manages national and international conferences, summits, exhibitions, business-matching forums, and corporate retreats — connecting institutional clients with verified audiences through precision delegate mobilization and end-to-end event delivery.
               </p>
-              <p>
-                GWI does more than organize events: we connect our clients with the right people. Supported by an organic, multisector database of more than 20,000 contacts, we curate target audiences according to each engagement’s specific objectives. This capability enables us to bring relevant decision-makers, government representatives, business leaders, industry professionals, and communities into the room, creating events that are not only well executed, but also purposeful and commercially meaningful.
-              </p>
-            </div>
-          </motion.div>
 
-        </div>
-      </section>
-
-      {/* 4. FOUR EVENT DISCIPLINES */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-[#071731]/10">
-
-        {/* Section Intro */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#071731]/10">
-          <div className="space-y-2">
-            <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#071731] tracking-tight">
-              Event Management &amp; Experiential Capabilities
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 font-normal max-w-md leading-relaxed">
-            From strategic concept design to multi-track staging and targeted audience curation across Indonesia and Southeast Asia.
-          </p>
-        </div>
-
-        {/* Ledger Rows */}
-        <div className="divide-y divide-[#071731]/10 pt-4 border-b border-[#071731]/10">
-          {capabilities.map((c, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group hover:bg-[#071731]/[0.015] transition-colors px-2 sm:px-4 rounded"
-            >
-              {/* Col 1: Category (3 cols) */}
-              <div className="lg:col-span-3">
-                <span className="font-mono text-xs tracking-wider uppercase text-[#C8102E] font-semibold">
-                  {c.category}
-                </span>
-              </div>
-
-              {/* Col 2: Title (4 cols) */}
-              <div className="lg:col-span-4">
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#071731] tracking-tight group-hover:text-[#C8102E] transition-colors">
-                  {c.title}
-                </h3>
-              </div>
-
-              {/* Col 3: Description & Specs (5 cols) */}
-              <div className="lg:col-span-5 space-y-3">
-                <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {c.description}
-                </p>
-                <div className="text-xs font-mono text-slate-500">
-                  {c.specs}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* 5A. 20,000+ AUDIENCE NETWORK & MULTISECTOR DATABASE (Airy Editorial Off-White Foundation) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-20 border-b border-[#071731]/10">
-        <div className="space-y-3 max-w-2xl mb-12">
-          <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#071731] tracking-tight">
-            Curating the Room: 20,000+ Verified Contacts.
-          </h2>
-          <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed pt-2">
-            Supported by an organic, multisector database, GWI curates target audiences according to each engagement’s specific objectives, bringing relevant decision-makers into the room.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              20,000<span className="text-[#C8102E]">+</span>
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Organic Contact Network
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Multisector leaders, commissioners, C-suite executives, and institutional figures.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              Multi<span className="text-[#C8102E]">-</span>Sector
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Audience Curation
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Tailored invitations and guest curation aligned with engagement goals.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              360<span className="text-[#C8102E]">°</span>
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Execution Discipline
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Concept, staging, protocol, tech telemetry, and post-event analytics.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              Commercial
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Meaningful Impact
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Transforming gatherings into tangible relationships, leads, and accord frameworks.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 5B. AUDIENCE ECOSYSTEM CARD */}
-      <section className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none my-8 sm:my-12 shadow-2xl border border-white/10">
-        {/* Fullscreen Photo Layer */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <motion.img
-            src={businessMatchingPhoto}
-            alt="GWI Business-Matching and Executive Audience Curation"
-            initial={{ scale: 1.05, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Directional Scrim for Supreme Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/75 via-45% to-[#071731]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/60 via-55% to-transparent pointer-events-none" />
-        </div>
-
-        {/* Center / Direct Typography Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto py-10 sm:py-16">
-          <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-              Curated Multisector <br />
-              <span className="font-editorial italic font-normal text-slate-300">
-                Audience Ecosystem.
-              </span>
-            </h2>
-
-            <p className="font-sans text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              Bringing relevant decision-makers, government representatives, business leaders, industry professionals, and communities into the room, creating events that are not only well executed, but commercially meaningful.
-            </p>
-
-            {/* Audience Sectors Matrix Directly Over Media */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-3xl">
-              {audienceSectors.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-3.5 rounded bg-white/5 border border-white/15 space-y-1"
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigateTo?.("/contact")}
+                  className="btn-editorial-red text-xs py-3 px-6 cursor-pointer inline-flex items-center gap-2"
                 >
-                  <div className="text-white font-medium text-xs sm:text-sm">
-                    {item.sector}
-                  </div>
-                  <p className="text-slate-300 text-xs">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Spec Footer Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 sm:pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 font-mono text-xs">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Database Scope</span>
-              <span className="text-white font-medium">20,000+ Direct Contacts</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Attendance Integrity</span>
-              <span className="text-white font-medium">Personalized Vetting</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Format Precision</span>
-              <span className="text-white font-medium">B2B, B2G &amp; G2G Summits</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Production Hub</span>
-              <span className="text-white font-medium">Sudirman Park, Jakarta</span>
+                  <span>Commission Event Production</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="#gwi-programs"
+                  className="min-h-[44px] px-5 py-2.5 border border-white/25 hover:bg-white hover:text-[#071731] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors rounded-[4px]"
+                >
+                  <span>Inspect Verified Summits</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. CLOSING EVENT INQUIRY PANEL (Selective Navy Contrast Moment) */}
-      <section className="py-20 sm:py-28">
-        <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
-          <div className="bg-[#071731] text-white border border-[#071731] p-8 sm:p-14 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-                Plan Your Next Conference, Gathering, or Activation.
+      {/* REACH & FIELD COMMAND BAND */}
+      <section className="py-16 sm:py-20 bg-white text-[#071731] border-b border-[#E2E8F0]">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="aspect-[3/2] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
+              <img
+                src={fieldOpsTeamImg}
+                alt="PT Tricatha Sempiternal Asia and GWI field operations personnel stationed at Indonesia Europe Investment Summit"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
+              <span>Event Protocol &amp; Delegate Coordination Team</span>
+              <span className="text-[#071731] font-semibold">Indonesia–Europe Investment Summit</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
+                Audience Curation &amp; Mobilization
+              </div>
+              <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+                20,000+ Targeted Contacts Across Public &amp; Private Sectors
               </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-                Connect your brand and strategic objectives with the right audience. Consult GWI’s event management team for bespoke conference production, business-matching, or experiential engagements.
-              </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
-              <button
-                onClick={handleInquiry}
-                className="btn-editorial-red flex items-center justify-center gap-2"
-              >
-                <span>Initiate Event Inquiry</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every successful forum depends on who is in the room. GWI couples turnkey venue production and run-of-show management with structured audience acquisition — mobilizing vetted participants from ministerial offices, foreign chambers, and enterprise leadership teams.
+            </p>
 
-              <button
-                onClick={handleExploreEvents}
-                className="btn-editorial-outline text-xs flex items-center justify-center gap-2"
-              >
-                <span>Explore Events Portfolio</span>
-              </button>
+            <div className="pt-2 space-y-3 border-t border-[#E2E8F0]">
+              <div className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                Primary Audience Constituencies
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {AUDIENCE_SEGMENTS.map((segment) => (
+                  <div
+                    key={segment}
+                    className="p-3.5 bg-[#FAF9F6] border border-[#E2E8F0] text-sm font-medium text-[#071731]"
+                  >
+                    {segment}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* CORE MICE CAPABILITIES */}
+      <section className="py-16 sm:py-20 bg-[#FAF9F6] text-[#071731]">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
+              Service Scope
+            </div>
+            <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+              Full-Cycle Corporate Event Execution
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              From bilateral ministerial summits in Central Jakarta to large-scale organizational retreats in West Java, GWI delivers structured hospitality, technical operations, and stakeholder alignment.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0] bg-white px-6 sm:px-8">
+            {GWI_SERVICES.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <div key={service.title} className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                  <div className="sm:col-span-2 flex items-center gap-2 text-xs font-mono text-[#C8102E] font-bold">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>0{index + 1}</span>
+                  </div>
+                  <div className="sm:col-span-10 space-y-2">
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-[#071731]">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {service.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <div id="gwi-programs">
+        <EntityLinkedEvents
+          kicker="Verified Event Portfolio"
+          heading="Conferences, Summits & Corporate Programs"
+          slugs={[
+            "appmbgi-national-summit-2026",
+            "indonesia-europe-investment-summit-2023",
+            "team-building-bp-tapera-2025"
+          ]}
+          navigateTo={navigateTo}
+          dark
+        />
+      </div>
+
+      <EntityContactBand
+        entityName="GWI (PT Gema Waskita Interaktifa)"
+        headline="Plan your upcoming summit, business-matching forum, or corporate program."
+        description="Coordinate with TSA's Secretariat and GWI directors to review event scope, delegate targets, venue logistics, and integrated timeline execution."
+        inquirySubject="Event Production Inquiry — GWI (PT Gema Waskita Interaktifa)"
+        navigateTo={navigateTo}
+        dark
+      />
     </div>
   );
 }

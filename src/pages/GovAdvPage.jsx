@@ -1,448 +1,201 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, FileText, Globe, Scale } from "lucide-react";
+import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
 
-const plenaryPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
-const conclavePhoto = "/events/indonesia-europe-investment-summit-2023/photo-2.jpg";
+const defenseBriefingImg = "/final-photos/brands/gov-adv/GoADV.jpeg";
+const ministerialPlenaryImg = "/brands/gov-adv/govadv.jpg";
 
+const CHARTER_PARAMETERS = [
+  { label: "Practice Identity", value: "Government Advisory & Institutional Relations" },
+  { label: "Institutional Scope", value: "Ministries, Legislators, Diplomatic Missions & Regulators" },
+  { label: "Operating Principles", value: "Compliance, Discretion & Institutional Trust" },
+  { label: "Holding Integration", value: "PT Tricatha Sempiternal Asia · Sudirman Park" }
+];
+
+const ADVISORY_PILLARS = [
+  {
+    code: "GA-01",
+    title: "Institutional & Stakeholder Mapping",
+    summary:
+      "Identifying relevant ministerial directorates, legislative committees, regulatory agencies, and bilateral trade counterparts aligned with a client's long-term mandate in Indonesia.",
+    icon: Building2
+  },
+  {
+    code: "GA-02",
+    title: "Policy Dialogue & Forum Architecture",
+    summary:
+      "Structuring constructive roundtables, closed-door executive briefings, and legal or policy launch forums that bring public decision-makers and private enterprises into informed dialogue.",
+    icon: Scale
+  },
+  {
+    code: "GA-03",
+    title: "Bilateral & Chamber Relationship Management",
+    summary:
+      "Supporting cross-border enterprises, foreign chambers of commerce, and domestic industry bodies in coordinating public-private cooperation and institutional partnerships.",
+    icon: Globe
+  },
+  {
+    code: "GA-04",
+    title: "Diplomatic Protocol & Discreet Execution",
+    summary:
+      "Managing high-stakes protocol arrangements, formal correspondence, delegation sequencing, and sensitive briefing coordination with rigorous confidentiality.",
+    icon: FileText
+  }
+];
+
+/**
+ * Dedicated detail page for GovAdv (/business-group/govadv).
+ * Styled as a restrained editorial policy monograph with dual documentary photography.
+ */
 export default function GovAdvPage({ navigateTo }) {
-  const handleInquiry = () => {
-    if (navigateTo) {
-      navigateTo("/contact");
-    } else {
-      window.history.pushState(null, "", "/contact");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const handleBackToGroup = () => {
-    if (navigateTo) {
-      navigateTo("/business-group");
-    } else {
-      window.history.pushState(null, "", "/business-group");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
-  };
-
-  const disciplines = [
-    {
-      category: "STRATEGIC CONSULTATION",
-      title: "Institutional Landscape & Policy Guidance",
-      description:
-        "In-depth advisory on regulatory frameworks, inter-agency working dynamics, public policy priorities, and strategic planning aligned with national objectives.",
-      specs: "Policy Analysis · Regulatory Roadmap · Strategic Advisory"
-    },
-    {
-      category: "STAKEHOLDER MAPPING",
-      title: "Comprehensive Institutional & Ecosystem Analysis",
-      description:
-        "Systematic mapping of key decision-makers, ministerial departments, regulatory bodies, and industry stakeholders to identify relevant pathways and alignment opportunities.",
-      specs: "Ecosystem Audits · Influence Mapping · Priority Identification"
-    },
-    {
-      category: "FACILITATED INTRODUCTIONS",
-      title: "Bilateral Dialogues & Structured Engagements",
-      description:
-        "Carefully coordinated executive introductions and bilateral consultations designed to establish mutual understanding, legitimacy, and long-term institutional trust.",
-      specs: "Ministerial Receptions · Executive Consultations · Protocol Alignment"
-    },
-    {
-      category: "PARTNERSHIP ADVANCEMENT",
-      title: "Public-Private Collaboration & Alliance Building",
-      description:
-        "Facilitating multi-stakeholder working groups, public-private partnerships (PPP), and strategic alliances that achieve meaningful, sustainable progress.",
-      specs: "Consensus Forums · Public-Private Alliances · Accord Frameworks"
-    }
-  ];
-
-  const stakeholders = [
-    "National Government Ministries & State Secretariats",
-    "Law Enforcement & Public Safety Agencies",
-    "Accredited Diplomatic Missions & International Delegations",
-    "State-Owned Enterprises (BUMN) & Regulatory Commissions",
-    "Domestic & Multinational Private-Sector Enterprises"
-  ];
-
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#071731] font-sans pt-[76px] sm:pt-[80px]">
+      <EntityBreadcrumbHeader
+        currentId="govadv"
+        currentLabel="GovAdv · Government Advisory"
+        navigateTo={navigateTo}
+      />
 
-      {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
+      {/* HERO: Archival Policy Dossier Header */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-[#E2E8F0]">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#C8102E] font-semibold">
+              GovAdv · Strategic Advisory Practice
+            </div>
 
-        {/* Navigation Breadcrumb */}
-        <div className="pb-6 border-b border-[#071731]/10 mb-8">
-          <button
-            onClick={handleBackToGroup}
-            className="group inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-slate-500 hover:text-[#071731] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1 text-[#C8102E]" />
-            <span>Back to Business Group</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
-
-          {/* Left Title & Statement (8 cols) */}
-          <div className="lg:col-span-8 space-y-4">
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-[70px] font-semibold text-[#071731] tracking-tight leading-[1.04]">
-              GovAdv | Government Advisory <br />
-              <span className="font-editorial italic font-normal text-slate-600">
-                Navigating Institutions, Advancing Strategic Objectives.
-              </span>
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.06] text-[#071731]">
+              Government Advisory &amp; Public Policy Relations
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-xl font-normal leading-relaxed max-w-2xl pt-2">
-              TSA’s government advisory and stakeholder-engagement division, supporting domestic and international organizations in understanding and navigating Indonesia’s institutional landscape.
-            </p>
-          </div>
-
-          {/* Right Action (4 cols) */}
-          <div className="lg:col-span-4 flex items-start lg:items-end justify-start lg:justify-end">
-            <button
-              onClick={handleInquiry}
-              className="btn-editorial-red"
-            >
-              <span>Initiate Advisory Inquiry</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 2. GOVERNMENT ADVISORY CARD */}
-      <section className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none my-8 sm:my-12 shadow-2xl border border-white/10">
-        {/* Fullscreen Photo Layer */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <motion.img
-            src={plenaryPhoto}
-            alt="GovAdv Institutional Advisory and Strategic Stakeholder Conclave"
-            initial={{ scale: 1.05, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Directional Scrim for Supreme Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/75 via-45% to-[#071731]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/60 via-55% to-transparent pointer-events-none" />
-        </div>
-
-        {/* Spacer */}
-        <div className="relative z-10 w-full pt-10" />
-
-        {/* Center / Direct Typography Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto py-6">
-          <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-              Strategic Consultation, Stakeholder Mapping &amp; <br />
-              <span className="font-editorial italic font-normal text-slate-300">
-                Institutional Engagement.
-              </span>
-            </h2>
-
-            <p className="font-sans text-base sm:text-lg lg:text-xl text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              GovAdv supports domestic and international organizations in understanding and navigating Indonesia’s institutional landscape. Grounded in discretion, integrity, and sustainable progress built through trust, context, and meaningful dialogue.
+            <p className="font-editorial italic text-lg sm:text-2xl text-[#0A1F44]/85">
+              "Navigating Institutions, Advancing Strategic Objectives"
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+              GovAdv serves as the strategic liaison practice of PT Tricatha Sempiternal Asia, connecting global enterprises, investors, and domestic organizations with government institutions, legislative bodies, and diplomatic communities across Indonesia.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
-                onClick={handleInquiry}
-                className="btn-editorial-red text-xs sm:text-sm py-3 px-6 cursor-pointer inline-flex items-center gap-2 shadow-lg"
+                type="button"
+                onClick={() => navigateTo?.("/contact")}
+                className="btn-editorial-red text-xs py-3 px-6 cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Consult Advisory Directorate</span>
+                <span>Initiate Confidential Briefing</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Spec Footer Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 sm:pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 font-mono text-xs">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Jurisdiction</span>
-              <span className="text-white font-medium">Ministries &amp; State Agencies</span>
+          {/* Right Side Practice Charter Table */}
+          <div className="lg:col-span-5 bg-[#FAF9F6] border border-[#CBD5E1] divide-y divide-[#E2E8F0]">
+            <div className="px-6 py-4 bg-[#071731] text-white text-[11px] font-mono uppercase tracking-widest font-semibold">
+              Practice Charter &amp; Mandate Parameters
             </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Diplomatic Scope</span>
-              <span className="text-white font-medium">Embassies &amp; Bilateral Chambers</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Engagement Protocol</span>
-              <span className="text-white font-medium">Facilitated High-Level Dialogue</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Operational Base</span>
-              <span className="text-white font-medium">Jakarta Capital Corridor</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. MANIFESTO & ABOUT US */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-[#071731]/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-baseline">
-
-          {/* Left Anchor (4 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-4"
-          >
-            <h2 className="font-heading text-2xl sm:text-4xl text-[#071731] font-semibold tracking-tight leading-tight">
-              Trust, Context, <br />
-              and Meaningful Dialogue.
-            </h2>
-          </motion.div>
-
-          {/* Right Narrative (8 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="lg:col-span-8 space-y-8"
-          >
-            <div>
-              <p className="font-editorial text-2xl sm:text-3xl lg:text-4xl text-[#071731] font-normal italic leading-snug tracking-tight">
-                "Navigating Institutions, Advancing Strategic Objectives"
-              </p>
-            </div>
-
-            <div className="pt-6 border-t border-[#071731]/10 grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
-              <p>
-                GovAdv is TSA’s government advisory and stakeholder-engagement division, supporting domestic and international organizations in understanding and navigating Indonesia’s institutional landscape. Its work draws upon extensive experience engaging government ministries, law enforcement agencies, public institutions, diplomatic communities, and private-sector stakeholders.
-              </p>
-              <p>
-                Through strategic consultation, stakeholder mapping, institutional engagement, and carefully facilitated introductions, GovAdv helps clients establish relevant relationships and advance legitimate business, policy, and partnership objectives. Every engagement is managed with discretion, integrity, and a clear understanding that sustainable progress is built through trust, context, and meaningful dialogue.
-              </p>
-            </div>
-          </motion.div>
-
-        </div>
-      </section>
-
-      {/* 4. THE FOUR DISCIPLINES */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-20 sm:py-28 border-b border-[#071731]/10">
-
-        {/* Section Intro */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#071731]/10">
-          <div>
-            <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#071731] tracking-tight">
-              Institutional Advisory Capabilities
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 font-normal max-w-md leading-relaxed">
-            Delivering strategic clarity, ecosystem access, and constructive engagement across Indonesia's institutional landscape.
-          </p>
-        </div>
-
-        {/* Ledger Rows */}
-        <div className="divide-y divide-[#071731]/10 pt-4 border-b border-[#071731]/10">
-          {disciplines.map((d, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group hover:bg-[#071731]/[0.015] transition-colors px-2 sm:px-4 rounded"
-            >
-              {/* Col 1: Category (3 cols) */}
-              <div className="lg:col-span-3">
-                <span className="font-mono text-xs tracking-wider uppercase text-[#C8102E] font-semibold">
-                  {d.category}
+            {CHARTER_PARAMETERS.map((row) => (
+              <div key={row.label} className="px-6 py-4 flex flex-col gap-1">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                  {row.label}
+                </span>
+                <span className="text-sm font-semibold text-[#071731]">
+                  {row.value}
                 </span>
               </div>
-
-              {/* Col 2: Title (4 cols) */}
-              <div className="lg:col-span-4">
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#071731] tracking-tight group-hover:text-[#C8102E] transition-colors">
-                  {d.title}
-                </h3>
-              </div>
-
-              {/* Col 3: Description & Specs (5 cols) */}
-              <div className="lg:col-span-5 space-y-3">
-                <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {d.description}
-                </p>
-                <div className="font-mono text-xs text-slate-500">
-                  <span>{d.specs}</span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* 5A. ADVISORY CREDIBILITY & METRICS (Airy Editorial Off-White Foundation) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-16 sm:py-20 border-b border-[#071731]/10">
-        <div className="max-w-2xl mb-12">
-          <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-[#071731] tracking-tight">
-            Trust, Context, &amp; Execution.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              High-Level
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Stakeholder Engagement
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Direct engagement across ministries, law enforcement agencies, and diplomatic missions.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              100<span className="text-[#C8102E]">%</span>
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Integrity &amp; Discretion
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Uncompromising institutional ethics and strict confidentiality governance.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              Cross-Sector
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Ecosystem Depth
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Connecting public agendas with enterprise capabilities and investment mandates.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-heading text-4xl sm:text-5xl font-bold text-[#071731] tracking-tight">
-              Impact
-            </div>
-            <div className="font-heading text-sm sm:text-base text-[#071731] font-medium">
-              Sustainable Outcomes
-            </div>
-            <p className="font-sans text-xs text-slate-600">
-              Advancing legitimate business, policy, and partnership objectives that endure.
-            </p>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5B. STAKEHOLDER CONCLAVE CARD */}
-      <section className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none my-8 sm:my-12 shadow-2xl border border-white/10">
-        {/* Fullscreen Photo Layer */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <motion.img
-            src={conclavePhoto}
-            alt="GovAdv Institutional Engagements"
-            initial={{ scale: 1.05, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Directional Scrim for Supreme Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/75 via-45% to-[#071731]/30 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/60 via-55% to-transparent pointer-events-none" />
+      {/* DOCUMENTARY DIPTYCH: Genuine Institutional & Ministerial Photography */}
+      <section className="py-14 sm:py-16 bg-[#FAF9F6] border-b border-[#E2E8F0]">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <figure className="space-y-3">
+            <div className="aspect-[3/2] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
+              <img
+                src={defenseBriefingImg}
+                alt="Executive briefing conducted with uniformed Indonesian defence and institutional personnel"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="text-xs font-mono text-slate-600 leading-relaxed">
+              Executive strategic briefing uniting corporate advisory specialists with senior defence and national security officials.
+            </figcaption>
+          </figure>
+
+          <figure className="space-y-3">
+            <div className="aspect-[3/2] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
+              <img
+                src={ministerialPlenaryImg}
+                alt="Senior Indonesian government officials standing in formal plenary alignment during ministerial forum"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="text-xs font-mono text-slate-600 leading-relaxed">
+              Ministerial and VIP delegate protocol alignment at a formal national policy assembly.
+            </figcaption>
+          </figure>
         </div>
+      </section>
 
-        {/* Spacer */}
-        <div className="relative z-10 w-full pt-10" />
-
-        {/* Center / Direct Typography Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto py-6">
-          <div className="max-w-4xl space-y-4 sm:space-y-6">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-              Active Institutional &amp; <br />
-              <span className="font-editorial italic font-normal text-slate-300">
-                Diplomatic Engagement Ecosystem.
-              </span>
+      {/* ADVISORY PRACTICE FRAMEWORK */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
+              Advisory Scope
+            </div>
+            <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight">
+              Structured Institutional Engagement
             </h2>
-
-            <p className="font-sans text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              Through strategic consultation, stakeholder mapping, institutional engagement, and carefully facilitated introductions, GovAdv helps clients establish relevant relationships and advance legitimate business and policy objectives.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              GovAdv operates with discipline, transparency in compliance, and practical understanding of how public-sector policy dialogues and regulatory frameworks are coordinated.
             </p>
+          </div>
 
-            {/* Stakeholder Sectors Directly Over Media */}
-            <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-3 max-w-3xl">
-              {stakeholders.map((s, idx) => (
+          <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+            {ADVISORY_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
                 <div
-                  key={idx}
-                  className="px-3.5 py-2 rounded bg-white/5 border border-white/15 text-xs sm:text-sm font-mono text-slate-200"
+                  key={pillar.code}
+                  className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
                 >
-                  <span>{s}</span>
+                  <div className="md:col-span-2 flex items-center gap-2.5 text-xs font-mono font-bold text-[#C8102E]">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{pillar.code}</span>
+                  </div>
+                  <h3 className="md:col-span-4 font-heading text-xl font-bold text-[#071731]">
+                    {pillar.title}
+                  </h3>
+                  <p className="md:col-span-6 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {pillar.summary}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Spec Footer Over Media */}
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 sm:pb-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 font-mono text-xs">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Ethics Framework</span>
-              <span className="text-white font-medium">Anti-Corruption &amp; Compliance</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Engagement Mode</span>
-              <span className="text-white font-medium">Bilateral High-Trust Liaison</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Advisory Horizon</span>
-              <span className="text-white font-medium">Multi-Year Strategic Agendas</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Location</span>
-              <span className="text-white font-medium">Sudirman Park, Jakarta Pusat</span>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 6. CLOSING MANDATE INQUIRY PANEL (Selective Navy Contrast Moment) */}
-      <section className="py-20 sm:py-28">
-        <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
-          <div className="bg-[#071731] text-white border border-[#071731] p-8 sm:p-14 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-                Advance Your Institutional Objectives.
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-                Connect with our senior advisory team at Sudirman Park in Central Jakarta for confidential consultation on stakeholder mapping, public policy navigation, and institutional partnership frameworks.
-              </p>
-            </div>
+      <EntityLinkedEvents
+        kicker="Documented Policy & Diplomatic Forums"
+        heading="Institutional & Legislative Gatherings"
+        slugs={[
+          "book-launching-restorative-justice",
+          "empowering-women-in-politics",
+          "indonesia-europe-investment-summit-2023"
+        ]}
+        navigateTo={navigateTo}
+      />
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
-              <button
-                onClick={handleInquiry}
-                className="btn-editorial-red flex items-center justify-center gap-2"
-              >
-                <span>Initiate Advisory Inquiry</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={handleBackToGroup}
-                className="btn-editorial-outline text-xs flex items-center justify-center gap-2"
-              >
-                <span>View Full Business Group</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <EntityContactBand
+        entityName="GovAdv (Government Advisory)"
+        headline="Arrange a discreet consultation regarding institutional relations or policy dialogue."
+        description="Contact PT Tricatha Sempiternal Asia's Secretariat directly to schedule an exploratory discussion with GovAdv directors on stakeholder mapping or formal forum execution."
+        inquirySubject="Confidential Consultation — GovAdv Government Advisory"
+        navigateTo={navigateTo}
+      />
     </div>
   );
 }

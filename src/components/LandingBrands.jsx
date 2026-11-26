@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import ModalCards from "./ui/modal-cards";
 
 const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
-const culinaryPhoto = "/events/illuminate-asia-exclusive-evening/cover.jpg";
+const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
 const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
 const gwiPhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
 const govAdvPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
@@ -30,11 +30,11 @@ const BRANDS = [
       { label: "Domain Focus", value: "Law Enforcement" },
       { label: "Security Covenants", value: "Classified-Grade" }
     ],
-    route: "/business-group#tsa-tech",
+    route: "/business-group/tsa-tech",
     photo: techPhoto,
     photoAlt: "TSA IT & Technology Mission-Critical Systems Architecture",
-    gridSpan: "col-span-1 md:col-span-12 lg:col-span-7",
-    heightClass: "h-[280px] sm:h-[360px] lg:h-[420px]",
+    gridSpan: "col-span-1 md:col-span-3 lg:col-span-7",
+    heightClass: "h-[320px] sm:h-[360px] lg:h-[400px]",
     imgPosition: "object-center"
   },
   {
@@ -58,11 +58,11 @@ const BRANDS = [
       { label: "Execution Standard", value: "National & Global" },
       { label: "Flagship Format", value: "B2B Trade Expos" }
     ],
-    route: "/business-group#gwi",
+    route: "/business-group/gwi",
     photo: gwiPhoto,
     photoAlt: "GWI Strategic Event Management and Multilateral Summits",
-    gridSpan: "col-span-1 md:col-span-12 lg:col-span-5",
-    heightClass: "h-[280px] sm:h-[360px] lg:h-[420px]",
+    gridSpan: "col-span-1 md:col-span-3 lg:col-span-5",
+    heightClass: "h-[320px] sm:h-[360px] lg:h-[400px]",
     imgPosition: "object-[center_35%]"
   },
   {
@@ -86,11 +86,11 @@ const BRANDS = [
       { label: "Operating Standard", value: "Institutional Trust" },
       { label: "Engagement", value: "Bilateral Dialogue" }
     ],
-    route: "/business-group#govadv",
+    route: "/business-group/govadv",
     photo: govAdvPhoto,
     photoAlt: "GovAdv Sovereign Government Advisory and Institutional Liaison",
-    gridSpan: "col-span-1 md:col-span-6 lg:col-span-4",
-    heightClass: "h-[250px] sm:h-[310px] lg:h-[360px]",
+    gridSpan: "col-span-1 md:col-span-2 lg:col-span-4",
+    heightClass: "h-[280px] sm:h-[320px] lg:h-[350px]",
     imgPosition: "object-center"
   },
   {
@@ -114,12 +114,12 @@ const BRANDS = [
       { label: "Culinary Standard", value: "Artisanal Focus" },
       { label: "Menu Scope", value: "Bespoke Dining" }
     ],
-    route: "/business-group#enchante",
+    route: "/business-group/enchante",
     photo: culinaryPhoto,
-    photoAlt: "Enchantée Kitchen Artisanal Culinary Catering and Hospitality",
-    gridSpan: "col-span-1 md:col-span-6 lg:col-span-4",
-    heightClass: "h-[250px] sm:h-[310px] lg:h-[360px]",
-    imgPosition: "object-[center_60%]"
+    photoAlt: "Enchantée Kitchen Handcrafted Pasta and Artisanal Culinary Offerings",
+    gridSpan: "col-span-1 md:col-span-2 lg:col-span-4",
+    heightClass: "h-[280px] sm:h-[320px] lg:h-[350px]",
+    imgPosition: "object-[center_45%]"
   },
   {
     id: "dna-studio",
@@ -142,11 +142,11 @@ const BRANDS = [
       { label: "Production Suite", value: "4K Cinema Rig" },
       { label: "Location", value: "Sudirman Park, Jakarta" }
     ],
-    route: "/business-group#dna-studio",
+    route: "/business-group/dna-studio",
     photo: broadcastPhoto,
     photoAlt: "DNA Studio 4K Broadcast Scenography and Soundstage",
-    gridSpan: "col-span-1 md:col-span-12 lg:col-span-4",
-    heightClass: "h-[250px] sm:h-[310px] lg:h-[360px]",
+    gridSpan: "col-span-1 md:col-span-2 lg:col-span-4",
+    heightClass: "h-[280px] sm:h-[320px] lg:h-[350px]",
     imgPosition: "object-center"
   }
 ];
@@ -164,13 +164,13 @@ export default function LandingBrands({ navigateTo }) {
     <section
       id="brands"
       data-nav-theme="light"
-      className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] py-12 sm:py-24 relative"
+      className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] py-10 sm:py-16 relative"
       aria-label="TSA Operating Practices"
     >
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
         {/* Section Header with Responsive Alignment */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 pb-8 sm:pb-12 border-b border-[#E2E8F0]">
-          <div className="space-y-2.5 sm:space-y-3 max-w-3xl">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-8 border-b border-[#E2E8F0]">
+          <div className="space-y-2 sm:space-y-2.5 max-w-3xl">
             <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-[#071731] tracking-tight leading-[1.15]">
               Operating Brands.
             </h2>
@@ -191,11 +191,14 @@ export default function LandingBrands({ navigateTo }) {
           </div>
         </div>
 
-        {/* Modal Cards Component */}
+        {/* Seamless Edge-to-Edge Connected Composition */}
         <ModalCards
           items={BRANDS}
           onNavigate={navigateTo}
-          cardGridClassName="pt-8 sm:pt-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8"
+          directNavigate
+          edgeToEdge
+          className="mt-6 sm:mt-8"
+          cardGridClassName="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-0 gap-x-0 gap-y-0 rounded-lg sm:rounded-xl overflow-hidden bg-[#071731]"
         />
       </div>
     </section>

@@ -107,7 +107,7 @@ export default function LandingHero({ navigateTo, onExploreWork, onLetsTalk, onO
       ref={containerRef}
       id="home"
       data-nav-theme="dark"
-      className="relative w-full h-[100dvh] min-h-[580px] sm:min-h-[640px] flex flex-col justify-between bg-[#071731] text-white pt-24 sm:pt-36 pb-14 sm:pb-16 border-b border-white/10 overflow-hidden select-none"
+      className="relative w-full h-[100dvh] min-h-[540px] sm:min-h-[600px] flex flex-col justify-between bg-[#071731] text-white pt-20 sm:pt-28 pb-10 sm:pb-12 border-b border-white/10 overflow-hidden select-none"
       aria-label="PT Tricatha Sempiternal Asia Hero"
     >
       {/* 1. Atmospheric Sovereign Event Background Video Layer */}
@@ -138,7 +138,7 @@ export default function LandingHero({ navigateTo, onExploreWork, onLetsTalk, onO
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="space-y-5 sm:space-y-8"
+            className="space-y-4 sm:space-y-6"
           >
             {/* Primary Monumental Headline */}
             <h1 className="font-heading text-2xl sm:text-5xl lg:text-[52px] xl:text-[60px] 2xl:text-[66px] font-bold text-white tracking-tight leading-[1.15] sm:leading-[1.12] max-w-5xl">
@@ -187,7 +187,7 @@ export default function LandingHero({ navigateTo, onExploreWork, onLetsTalk, onO
         <button
           type="button"
           onClick={toggleAudio}
-          className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#0A1F44]/90 hover:bg-[#0E2552] active:scale-95 text-white transition-all flex items-center gap-1.5 sm:gap-2 border border-white/15 hover:border-white/30 cursor-pointer text-[10px] sm:text-[11px] font-mono shadow-sm touch-manipulation min-h-[36px]"
+          className="px-3.5 py-2 sm:py-1.5 rounded-full bg-[#0A1F44]/90 hover:bg-[#0E2552] active:scale-95 text-white transition-all flex items-center gap-1.5 sm:gap-2 border border-white/15 hover:border-white/30 cursor-pointer text-[10px] sm:text-[11px] font-mono shadow-sm touch-manipulation min-h-[44px] sm:min-h-[36px]"
           title={isMuted ? "Unmute Background Audio" : "Mute Background Audio"}
         >
           {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-400" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}

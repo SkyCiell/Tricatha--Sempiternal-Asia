@@ -10,6 +10,8 @@ import { X, ArrowUpRight, ArrowRight, Check } from "lucide-react";
 export default function ModalCards({
   items = [],
   onNavigate,
+  directNavigate = false,
+  edgeToEdge = false,
   className = "",
   cardGridClassName = "grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 pt-8 sm:pt-10"
 }) {
@@ -47,6 +49,14 @@ export default function ModalCards({
   }, [activeItem]);
 
   const handleCardClick = (item) => {
+    if (directNavigate && item.route) {
+      if (onNavigate) {
+        onNavigate(item.route);
+      } else {
+        window.location.href = item.route;
+      }
+      return;
+    }
     setActiveItem(item);
   };
 
@@ -66,23 +76,30 @@ export default function ModalCards({
   return (
     <div className={`relative ${className}`}>
       {/* Cards Grid */}
-      <div className={cardGridClassName}>
+      <div
+        className={cardGridClassName}
+        style={edgeToEdge ? { gap: 0, rowGap: 0, columnGap: 0 } : undefined}
+      >
         {items.map((item) => (
           <motion.div
             key={item.id}
             layoutId={`card-container-${item.id}`}
             onClick={() => handleCardClick(item)}
-            role="button"
+            role={directNavigate ? "link" : "button"}
             tabIndex={0}
-            aria-haspopup="dialog"
-            aria-expanded={activeItem?.id === item.id}
+            aria-label={directNavigate ? `Explore ${item.name} detail page` : undefined}
+            aria-haspopup={directNavigate ? undefined : "dialog"}
+            aria-expanded={directNavigate ? undefined : activeItem?.id === item.id}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 handleCardClick(item);
               }
             }}
-            className={`group relative flex flex-col justify-end rounded-lg sm:rounded-xl overflow-hidden cursor-pointer select-none border border-[#071731]/10 hover:border-[#071731]/40 shadow-xs hover:shadow-xl transition-[border-color,box-shadow] duration-300 bg-[#071731] focus:outline-none focus:ring-2 focus:ring-[#C8102E] touch-manipulation ${item.gridSpan || "col-span-1 md:col-span-6 lg:col-span-4"} ${item.heightClass || "h-[280px] sm:h-[340px] lg:h-[400px]"}`}
+            className={`group relative m-0 flex flex-col justify-end overflow-hidden cursor-pointer select-none bg-[#071731] focus:outline-none touch-manipulation ${edgeToEdge
+              ? "rounded-none border-0 shadow-none focus:ring-2 focus:ring-inset focus:ring-[#C8102E] focus:z-20"
+              : "rounded-lg sm:rounded-xl border border-[#071731]/10 hover:border-[#071731]/40 shadow-xs hover:shadow-xl transition-[border-color,box-shadow] duration-300 focus:ring-2 focus:ring-[#C8102E]"
+              } ${item.gridSpan || "col-span-1 md:col-span-6 lg:col-span-4"} ${item.heightClass || "h-[280px] sm:h-[340px] lg:h-[400px]"}`}
           >
             {/* Background Photography with Shared Layout Transition */}
             <motion.div

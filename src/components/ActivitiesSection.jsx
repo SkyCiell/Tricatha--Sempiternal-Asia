@@ -50,21 +50,21 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
   };
 
   return (
-    <section id="activities" className="py-20 sm:py-28 bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] relative overflow-hidden">
+    <section id="activities" className="py-10 sm:py-16 bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] relative overflow-hidden">
 
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 relative z-10">
 
         {/* Section Header: Warm Off-White Editorial Magazine Layout */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[#E2E8F0]">
-          <div className="space-y-3 max-w-3xl">
-            <h2 className="font-heading text-3xl sm:text-5xl lg:text-[46px] font-bold text-[#071731] tracking-tight leading-[1.12]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#E2E8F0]">
+          <div className="space-y-2.5 sm:space-y-3 max-w-3xl">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#071731] tracking-tight leading-[1.12]">
               Corporate Activities, <br />
               <span className="font-editorial italic font-normal text-[#0A1F44]/80">
                 Collaborative Programs &amp; Initiatives.
               </span>
             </h2>
 
-            <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed font-normal pt-1">
+            <p className="font-sans text-xs sm:text-base text-[#475569] leading-relaxed font-normal pt-1">
               Beyond event day management, TSA spearheads nationwide civic activations, executive leadership immersions, academic talent fellowships with leading universities, and cross-border thought leadership dialogues.
             </p>
           </div>
@@ -72,7 +72,7 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={handlePartnerInquiry}
-              className="btn-editorial-red text-xs py-3 px-6 cursor-pointer flex items-center gap-2 shadow-xs"
+              className="btn-editorial-red text-xs py-2.5 px-5 cursor-pointer flex items-center gap-2 shadow-xs"
             >
               <span>Partner With Us</span>
               <ArrowUpRight className="w-4 h-4 text-white" />
@@ -81,7 +81,7 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
         </div>
 
         {/* 1. Interactive 4-Pillar Track Selector Tabs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 sm:mt-10 mb-10 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8 mb-6 sm:mb-8 items-stretch">
           {activitiesData.map((act) => {
             const isSelected = act.id === activeActivityId;
             const Icon = activityIconMap[act.id] || Compass;
@@ -90,23 +90,23 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
               <button
                 key={act.id}
                 onClick={() => setActiveActivityId(act.id)}
-                className={`p-4 sm:p-5 text-left rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-between min-h-[88px] sm:min-h-[96px] h-full ${isSelected
+                className={`p-3.5 sm:p-4 text-left rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-between min-h-[80px] sm:min-h-[88px] h-full ${isSelected
                   ? "bg-white border-[#071731] shadow-md ring-1 ring-[#071731]/15 text-[#071731]"
                   : "bg-white/60 border-[#E2E8F0] text-[#475569] hover:bg-white hover:border-slate-400 hover:text-[#071731]"
                   }`}
               >
                 <div className="space-y-1 pr-2">
-                  <div className={`font-heading font-bold text-sm tracking-tight leading-snug ${isSelected ? "text-[#071731]" : "text-[#334155]"}`}>
+                  <div className={`font-heading font-bold text-xs sm:text-sm tracking-tight leading-snug ${isSelected ? "text-[#071731]" : "text-[#334155]"}`}>
                     {activityTabTitles[act.id] || act.title}
                   </div>
-                  <div className="text-[11px] font-mono text-[#64748B] truncate max-w-[170px]">
+                  <div className="text-[10px] sm:text-[11px] font-mono text-[#64748B] truncate max-w-[170px]">
                     {act.badge} · {act.year}
                   </div>
                 </div>
 
-                <div className={`w-8 h-8 rounded flex items-center justify-center shrink-0 transition-colors ${isSelected ? "bg-[#C8102E] text-white" : "bg-slate-100 text-[#64748B]"
+                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded flex items-center justify-center shrink-0 transition-colors ${isSelected ? "bg-[#C8102E] text-white" : "bg-slate-100 text-[#64748B]"
                   }`}>
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               </button>
             );
@@ -115,22 +115,22 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
 
       </div>
 
-      {/* 2. FULLSCREEN 100vw × 100vh CINEMATIC INITIATIVE SCENE */}
-      <div className="relative w-screen left-1/2 -translate-x-1/2 h-screen overflow-hidden bg-[#071731] my-4 select-none">
+      {/* 2. FULLWIDTH EDGE-TO-EDGE CINEMATIC INITIATIVE SCENE */}
+      <div className="relative w-full min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] overflow-hidden bg-[#071731] my-4 select-none">
 
-        {/* Fullscreen Photo (Edge-to-Edge 100vw × 100vh) */}
+        {/* Fullwidth Photo Background */}
         <img
           src={activeActivity.image}
           alt={activeActivity.title}
-          className="w-full h-full object-cover object-center scale-102 will-change-transform"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-102 will-change-transform"
         />
 
         {/* Directional Cinematic Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/65 via-50% to-[#071731]/25 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#071731]/95 via-[#071731]/45 to-transparent pointer-events-none" />
 
-        {/* Typography Positioned Directly Over Media */}
-        <div className="absolute inset-0 p-6 sm:p-12 lg:p-16 flex flex-col justify-between z-10 text-white">
+        {/* Typography Positioned Cleanly In Flow Over Media */}
+        <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16 min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] flex flex-col justify-between gap-8 text-white">
 
           {/* Top Bar Meta */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
@@ -189,7 +189,7 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
           </div>
 
           {/* Bottom Bar Info Over Media */}
-          <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-t border-white/10 pt-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-slate-400 border-t border-white/10 pt-3">
             <span>SUBTITLE: {activeActivity.subtitle}</span>
             <span>CENTRAL INITIATIVE: PT TRICATHA SEMPITERNAL ASIA</span>
           </div>
@@ -201,8 +201,8 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 relative z-10">
 
         {/* 3. Academic & Institutional Collaborations Strip */}
-        <div className="mt-12 pt-8 border-t border-[#E2E8F0]">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-[#E2E8F0]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 sm:mb-6">
             <div>
               <h4 className="font-heading text-lg font-bold text-[#071731]">
                 Institutional Partnerships Across Public &amp; Private Sectors

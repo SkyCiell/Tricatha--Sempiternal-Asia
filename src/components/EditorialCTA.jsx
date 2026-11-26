@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-const plenaryPhoto = "/events/indonesia-europe-investment-summit-2023/cover.jpg";
+const plenaryPhoto = "/events/indonesia-europe-investment-summit-2023/photo-3.jpg";
 
 export default function EditorialCTA({ onStartConversation, onExploreWork }) {
   const handleScrollToProjects = () => {
@@ -19,7 +19,7 @@ export default function EditorialCTA({ onStartConversation, onExploreWork }) {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-28 bg-[#071731] text-white relative overflow-hidden border-b border-white/10">
+    <section id="contact" className="py-10 sm:py-16 bg-[#071731] text-white relative overflow-hidden border-b border-white/10">
       {/* Background Event Photography with Deep Navy Scrim */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img

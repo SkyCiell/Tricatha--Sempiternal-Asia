@@ -28,14 +28,14 @@ export default function PortfolioPage({ navigateTo }) {
   const secondaryProjects = filteredProjects.slice(1);
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-12 sm:pb-16 selection:bg-[#C8102E] selection:text-white">
 
       {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-6 sm:pb-8 border-b border-[#071731]/10">
 
           {/* Left Title & Statement (8 cols) */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4">
             <h1 className="font-heading text-3xl sm:text-5xl lg:text-[56px] font-semibold text-[#071731] tracking-tight leading-[1.08]">
               Portfolio &amp; <br />
               <span className="font-editorial italic font-normal text-slate-600">
@@ -43,7 +43,7 @@ export default function PortfolioPage({ navigateTo }) {
               </span>
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-lg font-normal leading-relaxed max-w-2xl">
+            <p className="text-slate-600 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl">
               Explore documentation of diplomatic summits, inter-agency digital platforms, experiential cultural assemblies, and executive broadcast media executed across Southeast Asia.
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function PortfolioPage({ navigateTo }) {
       </section>
 
       {/* 2. Category Filter Bar */}
-      <section className="sticky top-16 sm:top-20 z-30 bg-[#FAF9F6] border-b border-[#071731]/10 py-3.5">
+      <section className="sticky top-[76px] sm:top-[80px] z-30 bg-[#FAF9F6] border-b border-[#071731]/10 py-3">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="overflow-x-auto scrollbar-none pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 flex-grow">
             <div className="flex items-center gap-2 whitespace-nowrap font-mono text-xs">
@@ -74,8 +74,8 @@ export default function PortfolioPage({ navigateTo }) {
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
                     className={`px-3.5 py-1.5 rounded transition-all cursor-pointer border ${isActive
-                        ? "bg-[#071731] text-white border-[#071731] font-semibold shadow-xs"
-                        : "bg-white text-slate-700 border-[#071731]/10 hover:border-[#071731]/30"
+                      ? "bg-[#071731] text-white border-[#071731] font-semibold shadow-xs"
+                      : "bg-white text-slate-700 border-[#071731]/10 hover:border-[#071731]/30"
                       }`}
                   >
                     <span>{cat}</span>
@@ -93,14 +93,14 @@ export default function PortfolioPage({ navigateTo }) {
       </section>
 
       {/* 3. Image-Led Editorial Showcase */}
-      <section className="py-16 sm:py-24 border-b border-[#071731]/10">
-        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 space-y-16 sm:space-y-24">
+      <section className="py-10 sm:py-16 border-b border-[#071731]/10">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 space-y-10 sm:space-y-14">
 
           {/* Lead Hero Project (Natural Responsive Editorial Showcase) */}
           {leadProject && (
             <div
               onClick={() => setSelectedProject(leadProject)}
-              className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none cursor-pointer group shadow-2xl border border-white/10"
+              className="relative w-full rounded-xl sm:rounded-2xl bg-[#071731] text-white overflow-hidden flex flex-col justify-between select-none cursor-pointer group shadow-2xl border border-white/10"
             >
               {/* Fullscreen Photo Layer */}
               <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
@@ -118,7 +118,7 @@ export default function PortfolioPage({ navigateTo }) {
               </div>
 
               {/* Top Header Over Media */}
-              <div className="relative z-10 w-full pt-6 sm:pt-8 px-6 sm:px-10 lg:px-14 flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="relative z-10 w-full pt-5 sm:pt-6 px-5 sm:px-8 lg:px-10 flex items-center justify-between border-b border-white/10 pb-3 sm:pb-4">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 bg-[#C8102E] text-white font-mono text-[11px] font-semibold uppercase tracking-wider rounded">
                     FLAGSHIP MANDATE
@@ -133,8 +133,8 @@ export default function PortfolioPage({ navigateTo }) {
               </div>
 
               {/* Center / Direct Typography Over Media */}
-              <div className="relative z-10 w-full p-6 sm:p-10 lg:p-14">
-                <div className="max-w-4xl space-y-4 sm:space-y-6">
+              <div className="relative z-10 w-full p-5 sm:p-8 lg:p-10">
+                <div className="max-w-4xl space-y-3 sm:space-y-5">
                   <div className="text-xs font-mono text-[#C8102E] uppercase tracking-wider font-semibold">
                     CLIENT: {leadProject.client}
                   </div>
@@ -143,17 +143,17 @@ export default function PortfolioPage({ navigateTo }) {
                     {leadProject.name}
                   </h2>
 
-                  <p className="font-sans text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
+                  <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
                     {leadProject.shortDesc}
                   </p>
 
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
-                    <button className="btn-editorial-red text-xs sm:text-sm py-3 px-6 cursor-pointer inline-flex items-center gap-2 shadow-lg">
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <button className="btn-editorial-red text-xs sm:text-sm py-2.5 px-5 cursor-pointer inline-flex items-center gap-2 shadow-lg">
                       <Eye className="w-4 h-4" />
                       <span>Inspect Project Case Dossier</span>
                     </button>
 
-                    <div className="text-xs font-mono text-slate-300 px-4 py-2.5 rounded bg-white/5 border border-white/15">
+                    <div className="text-xs font-mono text-slate-300 px-3.5 py-2 rounded bg-white/5 border border-white/15">
                       VERIFIED IMPACT: {leadProject.impact}
                     </div>
                   </div>
@@ -161,8 +161,8 @@ export default function PortfolioPage({ navigateTo }) {
               </div>
 
               {/* Bottom Spec Footer Over Media */}
-              <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 pb-6 sm:pb-8">
-                <div className="flex items-center justify-between pt-4 border-t border-white/15 font-mono text-xs text-slate-300">
+              <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10 pb-5 sm:pb-6">
+                <div className="flex items-center justify-between pt-3 sm:pt-4 border-t border-white/15 font-mono text-xs text-slate-300">
                   <span>SINGLE-SOURCE PROTOCOL ACCOUNTABILITY</span>
                   <span>CLICK ANYWHERE TO EXPAND FULL DOSSIER</span>
                 </div>
@@ -172,7 +172,7 @@ export default function PortfolioPage({ navigateTo }) {
 
           {/* Secondary Case Studies Grid (White Cards on Off-White Canvas) */}
           {secondaryProjects.length > 0 && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
               {secondaryProjects.map((project) => (
                 <div
                   key={project.id}
@@ -197,11 +197,11 @@ export default function PortfolioPage({ navigateTo }) {
                       </div>
                     </div>
 
-                    <div className="p-6 sm:p-8 space-y-3">
+                    <div className="p-5 sm:p-6 space-y-2.5">
                       <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider">
                         {project.client}
                       </div>
-                      <h3 className="font-heading font-semibold text-xl text-[#071731] group-hover:text-[#C8102E] transition-colors leading-snug">
+                      <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#071731] group-hover:text-[#C8102E] transition-colors leading-snug">
                         {project.name}
                       </h3>
                       <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-normal line-clamp-3">
@@ -210,7 +210,7 @@ export default function PortfolioPage({ navigateTo }) {
                     </div>
                   </div>
 
-                  <div className="p-6 sm:p-8 pt-0 flex items-center justify-between text-xs font-mono border-t border-[#071731]/10 mt-4 pt-4">
+                  <div className="p-5 sm:p-6 pt-0 flex items-center justify-between text-xs font-mono border-t border-[#071731]/10 mt-3 pt-3">
                     <span className="text-[#071731] font-semibold">{project.impact}</span>
                     <span className="text-slate-600 font-medium inline-flex items-center gap-1 group-hover:text-[#C8102E] transition-colors">
                       <span>View Project Details</span>
@@ -226,17 +226,17 @@ export default function PortfolioPage({ navigateTo }) {
       </section>
 
       {/* 4. Bottom Mandate Invitation Panel (Selective Navy Contrast Moment) */}
-      <section className="py-20 sm:py-28">
+      <section className="py-10 sm:py-16">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
-          <div className="bg-[#071731] text-white border border-[#071731] p-8 sm:p-14 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
+          <div className="bg-[#071731] text-white border border-[#071731] p-6 sm:p-10 rounded-xl shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+            <div className="space-y-2 sm:space-y-3 max-w-2xl">
               <div className="text-xs font-mono tracking-wider text-[#C8102E] font-semibold uppercase">
                 EXECUTIVE SECRETARIAT · JAKARTA
               </div>
               <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-white tracking-tight">
                 Commission a Turnkey Mandate.
               </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
                 Our protocol directors and spatial engineering teams evaluate feasibility, regulatory compliance, and broadcast infrastructure for prospective state and enterprise summits.
               </p>
             </div>

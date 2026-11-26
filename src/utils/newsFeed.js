@@ -6,16 +6,16 @@ const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes cache to prevent rate-limitin
 // Curated internal fallback news if network/offline
 export const DEFAULT_NEWS_ITEMS = [
   {
-    id: "bulletin-ai-expo-2026",
+    id: "bulletin-appmbgi-summit-2026",
     type: "Flagship Bulletin",
     category: "Events & Exhibitions",
-    title: "TSA Commences Multi-Hall Scenography Engineering for AI Global EXPO 2026 at ICE BSD",
+    title: "TSA Commences Plenary Architecture Engineering for APPMBGI National Summit at JCC Senayan",
     date: "11 Nov 2026",
     readTime: "4 min read",
-    excerpt: "Operational deployment begins across Halls 1, 2, and 3 at Indonesia Convention Exhibition (ICE) BSD City, accommodating 50,000+ delegates and international technology pavilions with zero margin for error.",
-    image: "/events/adobe-ai-art-revolution/cover.jpg",
+    excerpt: "Operational deployment commences at Jakarta Convention Center (JCC) Senayan, accommodating 2,500+ industrial leaders, ministerial policymakers, and mineral processing consortiums with zero margin for error.",
+    image: "/events/appmbgi-national-summit-2026/cover.jpg",
     author: "TSA Event Operations Directorate",
-    url: "/events/sea-energy-transition-clean-tech-mice-expo-2025",
+    url: "/events/appmbgi-national-summit-2026",
     isLive: false
   },
   {
@@ -53,7 +53,7 @@ const FALLBACK_COVERS = [
   "/events/book-launching-restorative-justice/cover.jpg",
   "/events/illuminate-asia-exclusive-evening/cover.jpg",
   "/events/indonesia-europe-investment-summit-2023/cover.jpg",
-  "/events/adobe-ai-art-revolution/cover.jpg"
+  "/events/thales-kadin-innovation-day/cover.jpg"
 ];
 
 function sanitizeHtml(htmlString) {

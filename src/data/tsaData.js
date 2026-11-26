@@ -144,21 +144,21 @@ export const companyStrengths = [
 // Featured Projects / Portfolio (Strictly NO decorative numbering)
 export const featuredProjects = [
   {
-    id: "ai-global-expo-2026",
-    name: "AI Global EXPO 2026",
-    category: "Exhibition & Technology Conference",
+    id: "appmbgi-national-summit-2026",
+    name: "APPMBGI National Summit 2026",
+    category: "National Industry Summit & MICE",
     year: "2026",
-    location: "ICE BSD City, Greater Jakarta",
-    image: "/events/adobe-ai-art-revolution/cover.jpg",
-    shortDesc: "Southeast Asia's benchmark artificial intelligence exhibition convening global frontier tech leaders, enterprise software giants, national policymakers, and venture capital syndicates.",
-    role: "Full turnkey event management, spatial floor architecture, 180+ interactive enterprise booths, executive keynote stage, and curated B2B matchmaking lounges.",
-    scope: "Exhibition Floor Architecture · Keynote Plenary · VVIP Protocol · 180+ Enterprise Pavilions",
-    impact: "180+ Global Exhibitors · 24,000+ Registered Attendees · 35 Ministerial Keynotes",
-    overview: "Conceived as the sovereign crossroads for enterprise AI in Southeast Asia, AI Global EXPO 2026 delivers 3 full exhibition halls, dual plenary keynote stages, and bilateral tech governance conclaves under strict international MICE standards.",
+    location: "Jakarta Convention Center (JCC), Senayan",
+    image: "/events/appmbgi-national-summit-2026/cover.jpg",
+    shortDesc: "Indonesia's benchmark downstream mineral industry summit uniting sovereign refining consortiums, ministerial policymakers, and strategic international investors.",
+    role: "Full turnkey event management, spatial floor architecture, plenary keynote staging, VVIP protocol decorum, and curated B2B matchmaking lounges.",
+    scope: "National Summit Architecture · Keynote Plenary · VVIP Protocol · B2B Industry Salon",
+    impact: "2,500+ Industry Leaders · 30+ Ministerial Delegates · Zero Protocol Incidents",
+    overview: "Conceived as the sovereign benchmark for downstream industrial acceleration in Southeast Asia, the APPMBGI National Summit unites key policy architects and industrial consortiums under strict international MICE standards.",
     gallery: [
-      "/events/adobe-ai-art-revolution/cover.jpg",
-      "/events/adobe-ai-art-revolution/photo-1.jpg",
-      "/events/adobe-ai-art-revolution/photo-2.jpg"
+      "/events/appmbgi-national-summit-2026/cover.jpg",
+      "/events/appmbgi-national-summit-2026/photo-2.jpg",
+      "/events/appmbgi-national-summit-2026/photo-3.jpg"
     ]
   },
   {
@@ -609,7 +609,7 @@ export const activitiesData = [
     partnerOrClient: "Ministry of Culture & Civic Heritage Foundation",
     location: "Gelora Bung Karno & Taman Ismail Marzuki, Jakarta",
     year: "2024 – 2025",
-    image: "/events/adobe-ai-art-revolution/cover.jpg",
+    image: "/events/illuminate-asia-exclusive-evening/photo-3.jpg",
     shortDesc: "Massive public cultural engagement celebrations bringing national heritage alive through monumental spatial scenography and interactive projection mapping.",
     description: "Conducted under Gema Waskita Interaktifa (GWI), these high-capacity initiatives convene public patrons, cultural custodians, and municipal stakeholders to celebrate Indonesian heritage through immersive digital art installations and civic participation.",
     metrics: [
@@ -633,7 +633,7 @@ export const activitiesData = [
     partnerOrClient: "Premier Indonesian & ASEAN Universities",
     location: "Sudirman Park & Field Event Sites, Jakarta",
     year: "Ongoing Multi-Cohort",
-    image: "/events/adobe-ai-art-revolution/photo-2.jpg",
+    image: "/events/team-building-bp-tapera-2025/photo-2.jpg",
     shortDesc: "A rigorous professional apprenticeship immersing selected university scholars into live sovereign protocol, 4K broadcast operations, and MICE logistics.",
     description: "TSA collaborates with top-tier universities to mentor the next generation of event architects. Fellows participate in live plenary simulations, venue command center monitoring, and international buyer liaison under direct supervision from TSA directors.",
     metrics: [

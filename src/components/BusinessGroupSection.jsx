@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowRight, Video, Megaphone, Scale, Terminal, UtensilsCr
 import { businessGroupData } from "../data/tsaData";
 
 const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
-const culinaryPhoto = "/events/illuminate-asia-exclusive-evening/cover.jpg";
+const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
 const plenaryPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
 const aseanPhoto = "/events/empowering-women-in-politics/cover.jpg";
 const gwiPhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
@@ -23,7 +23,7 @@ const visualMap = {
     venue: "Indonesian Law Enforcement Agencies",
     statLabel: "Track Record",
     statValue: "Delivered Since 2018",
-    route: "/business-group#tsa-tech"
+    route: "/business-group/tsa-tech"
   },
   ENCHANTE: {
     photo: culinaryPhoto,
@@ -31,7 +31,7 @@ const visualMap = {
     venue: "Corporate, Social & Private Occasions",
     statLabel: "Occasion Scope",
     statValue: "Corporate, Social & Private",
-    route: "/business-group#enchante"
+    route: "/business-group/enchante"
   },
   "DNA STUDIO": {
     photo: aseanPhoto,
@@ -39,7 +39,7 @@ const visualMap = {
     venue: "Sudirman Park · Central Jakarta",
     statLabel: "Broadcasting Reach",
     statValue: "2.4M+ Syndicated Viewers",
-    route: "/business-group#dna-studio"
+    route: "/business-group/dna-studio"
   },
   GWI: {
     photo: gwiPhoto,
@@ -47,7 +47,7 @@ const visualMap = {
     venue: "National & International Conferences · Business-Matching Forums",
     statLabel: "Target Audience Network",
     statValue: "20,000+ Curated Contacts",
-    route: "/business-group#gwi"
+    route: "/business-group/gwi"
   },
   GOADV: {
     photo: plenaryPhoto,
@@ -55,7 +55,7 @@ const visualMap = {
     venue: "Government Ministries, Public Institutions & Diplomatic Communities",
     statLabel: "Engagement Scope",
     statValue: "Discretion & Institutional Trust",
-    route: "/business-group#govadv"
+    route: "/business-group/govadv"
   }
 };
 

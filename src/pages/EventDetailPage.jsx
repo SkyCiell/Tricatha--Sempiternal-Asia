@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { getEventBySlug, EVENTS_DATA } from "../data/eventsData";
+import { buildEditorialGalleryBlocks, getGalleryBlockLayout } from "../utils/galleryLayout";
 
 export default function EventDetailPage({ slug, navigateTo }) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
@@ -17,18 +18,36 @@ export default function EventDetailPage({ slug, navigateTo }) {
   // Retrieve event by slug or fallback to the first event
   const event = getEventBySlug(slug) || EVENTS_DATA[0];
 
-  const galleryImages = event?.gallery && event.gallery.length > 0
-    ? event.gallery
-    : [event?.img || ""];
+  const galleryImages = useMemo(
+    () => (event?.gallery && event.gallery.length > 0 ? event.gallery : [event?.img || ""]),
+    [event]
+  );
+
+  const galleryBlocks = useMemo(
+    () => buildEditorialGalleryBlocks(galleryImages),
+    [galleryImages]
+  );
+
+  // Full set of unique event images for complete lightbox walkthrough
+  const allLightboxImages = useMemo(() => {
+    const list = [];
+    if (event?.img) list.push(event.img);
+    if (event?.gallery) {
+      for (const p of event.gallery) {
+        if (!list.includes(p)) list.push(p);
+      }
+    }
+    return list.length > 0 ? list : [event?.img || ""];
+  }, [event]);
 
   const handlePrevPhoto = (e) => {
     if (e) e.stopPropagation();
-    setSelectedPhotoIndex((prev) => (prev > 0 ? prev - 1 : galleryImages.length - 1));
+    setSelectedPhotoIndex((prev) => (prev > 0 ? prev - 1 : allLightboxImages.length - 1));
   };
 
   const handleNextPhoto = (e) => {
     if (e) e.stopPropagation();
-    setSelectedPhotoIndex((prev) => (prev < galleryImages.length - 1 ? prev + 1 : 0));
+    setSelectedPhotoIndex((prev) => (prev < allLightboxImages.length - 1 ? prev + 1 : 0));
   };
 
   useEffect(() => {
@@ -41,9 +60,9 @@ export default function EventDetailPage({ slug, navigateTo }) {
       if (e.key === "Escape") {
         setSelectedPhotoIndex(null);
       } else if (e.key === "ArrowLeft") {
-        setSelectedPhotoIndex((prev) => (prev > 0 ? prev - 1 : galleryImages.length - 1));
+        setSelectedPhotoIndex((prev) => (prev > 0 ? prev - 1 : allLightboxImages.length - 1));
       } else if (e.key === "ArrowRight") {
-        setSelectedPhotoIndex((prev) => (prev < galleryImages.length - 1 ? prev + 1 : 0));
+        setSelectedPhotoIndex((prev) => (prev < allLightboxImages.length - 1 ? prev + 1 : 0));
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -52,7 +71,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
       if (window.__lenis) window.__lenis.start();
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedPhotoIndex, galleryImages.length]);
+  }, [selectedPhotoIndex, allLightboxImages.length]);
 
   const handleBackToEvents = () => {
     if (navigateTo) {
@@ -101,10 +120,10 @@ export default function EventDetailPage({ slug, navigateTo }) {
       <section className="relative w-full bg-[#050F22] text-white overflow-hidden select-none border-b border-[#071731]/10">
 
         {/* Floating Back Control - No Dividing Line */}
-        <div className="absolute top-24 sm:top-28 left-4 sm:left-8 lg:left-12 z-20">
+        <div className="absolute top-20 sm:top-24 left-4 sm:left-8 lg:left-12 z-20">
           <button
             onClick={handleBackToEvents}
-            className="group inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-slate-200 hover:text-white transition-colors cursor-pointer bg-[#071731]/95 hover:bg-[#071731] px-4 py-2.5 rounded-md border border-white/20 shadow-md"
+            className="group inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-slate-200 hover:text-white transition-colors cursor-pointer bg-[#071731]/95 hover:bg-[#071731] px-4 py-2 rounded-md border border-white/20 shadow-md"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1 text-[#C8102E]" />
             <span>Return to Events Gallery</span>
@@ -112,7 +131,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
         </div>
 
         {/* Full Cover Photo Stage - Never Cropped */}
-        <div className="relative w-full min-h-[380px] sm:min-h-[480px] lg:min-h-[580px] max-h-[85vh] bg-[#050F22] flex items-center justify-center overflow-hidden py-4 sm:py-6">
+        <div className="relative w-full min-h-[320px] sm:min-h-[420px] lg:min-h-[500px] max-h-[80vh] bg-[#050F22] flex items-center justify-center overflow-hidden py-4 sm:py-5">
           {/* Ambient blurred backdrop for subtle cinematic depth */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-25">
             <img
@@ -135,12 +154,11 @@ export default function EventDetailPage({ slug, navigateTo }) {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-w-full max-h-[80vh] w-auto h-auto object-contain mx-auto cursor-pointer drop-shadow-2xl"
+            className="relative z-10 max-w-full max-h-[75vh] w-auto h-auto object-contain mx-auto cursor-pointer drop-shadow-2xl"
             onClick={() => {
-              const idx = galleryImages.indexOf(event.img);
-              setSelectedPhotoIndex(idx !== -1 ? idx : 0);
+              setSelectedPhotoIndex(0);
             }}
-            title="Click to view full image"
+            title="Click to view full image in lightbox"
             loading="eager"
           />
         </div>
@@ -148,7 +166,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
       </section>
 
       {/* 2. EDITORIAL EVENT TITLE & CORE METADATA */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-4">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-2">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -190,9 +208,9 @@ export default function EventDetailPage({ slug, navigateTo }) {
       </section>
 
       {/* 2. EVENT INFORMATION STRIP (Off-White Foundation) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-8 sm:py-10">
-        <div className="bg-white rounded p-6 sm:p-8 border border-[#071731]/10 shadow-sm">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#071731]/10">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-5 sm:py-7">
+        <div className="bg-white rounded-lg p-5 sm:p-7 border border-[#071731]/10 shadow-sm">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 divide-y md:divide-y-0 md:divide-x divide-[#071731]/10">
 
             {/* 1. Client */}
             <div className="space-y-1">
@@ -205,7 +223,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
             </div>
 
             {/* 2. Category */}
-            <div className="pt-4 md:pt-0 md:pl-8 space-y-1">
+            <div className="pt-3 md:pt-0 md:pl-6 space-y-1">
               <span className="text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-wider text-[#64748B] block">
                 Practice Category
               </span>
@@ -215,7 +233,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
             </div>
 
             {/* 3. Venue */}
-            <div className="pt-4 md:pt-0 md:pl-8 space-y-1">
+            <div className="pt-3 md:pt-0 md:pl-6 space-y-1">
               <span className="text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-wider text-[#64748B] block">
                 Spatial Location
               </span>
@@ -225,7 +243,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
             </div>
 
             {/* 4. Scope / Delegates */}
-            <div className="pt-4 md:pt-0 md:pl-8 space-y-1">
+            <div className="pt-3 md:pt-0 md:pl-6 space-y-1">
               <span className="text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-wider text-[#64748B] block">
                 Scale &amp; Attendance
               </span>
@@ -239,8 +257,8 @@ export default function EventDetailPage({ slug, navigateTo }) {
       </section>
 
       {/* 3. EVENT GALLERY */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-8 sm:pt-12">
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#071731]/10 pb-4">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
+        <div className="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-[#071731]/10 pb-3.5">
           <div>
             <h2 className="text-xl sm:text-2xl font-semibold font-heading text-[#071731] tracking-tight">
               Event Documentation Archive
@@ -251,33 +269,75 @@ export default function EventDetailPage({ slug, navigateTo }) {
           </span>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {galleryImages.map((imgSrc, idx) => (
-            <div
-              key={idx}
-              onClick={() => setSelectedPhotoIndex(idx)}
-              className="editorial-image-frame group relative overflow-hidden rounded-lg bg-[#071731] aspect-[4/3] cursor-pointer shadow-xs hover:shadow-xl transition-all duration-500 border border-[#071731]/10 select-none"
-            >
-              <img
-                src={imgSrc}
-                alt={`${event.title} record ${idx + 1}`}
-                onError={(e) => {
-                  if (event.fallbackImg && e.currentTarget.src !== event.fallbackImg) {
-                    e.currentTarget.src = event.fallbackImg;
-                  }
-                }}
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106 pointer-events-none"
-                loading="lazy"
-              />
-            </div>
-          ))}
+        {/* Seamless Edge-to-Edge Asymmetrical Editorial Gallery (Zero Gaps, Outer Perimeter Radius Only) */}
+        <div
+          className="flex flex-col gap-0 m-0 p-0 rounded-xl sm:rounded-2xl overflow-hidden bg-[#071731] shadow-lg"
+          style={{ gap: 0, rowGap: 0, columnGap: 0 }}
+        >
+          {galleryBlocks.map((block, blockIdx) => {
+            const layout = getGalleryBlockLayout(block.type);
+            return (
+              <div
+                key={`${block.type}-${blockIdx}`}
+                className={layout.container}
+                style={{ gap: 0, rowGap: 0, columnGap: 0 }}
+              >
+                {block.items.map((item, itemIdx) => {
+                  const slotClass = layout.items[itemIdx] || "col-span-1 aspect-[3/2]";
+                  const focusClass = item.isPortrait ? "object-[center_20%]" : "object-[center_35%]";
+                  const openLightbox = () => {
+                    const fullIdx = allLightboxImages.indexOf(item.src);
+                    setSelectedPhotoIndex(fullIdx !== -1 ? fullIdx : item.idx);
+                  };
+
+                  return (
+                    <div
+                      key={`${item.src}-${item.idx}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View ${event.title} record ${item.idx + 1} in lightbox`}
+                      onClick={openLightbox}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          openLightbox();
+                        }
+                      }}
+                      className={`group relative overflow-hidden rounded-none border-0 outline-none shadow-none m-0 p-0 bg-[#071731] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] focus-visible:z-20 ${slotClass}`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={`${event.title} record ${item.idx + 1}`}
+                        onError={(e) => {
+                          if (event.fallbackImg && e.currentTarget.src !== event.fallbackImg) {
+                            e.currentTarget.src = event.fallbackImg;
+                          }
+                        }}
+                        className={`block absolute inset-0 w-full h-full object-cover ${focusClass} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
+                        loading={blockIdx === 0 ? "eager" : "lazy"}
+                      />
+                      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-2.5 sm:p-4">
+                        <div className="flex items-center justify-between gap-2 w-full text-white text-[11px] sm:text-xs font-mono">
+                          <span className="font-semibold text-slate-200 truncate">
+                            Record {String(item.idx + 1).padStart(2, '0')}
+                          </span>
+                          <span className="hidden sm:inline text-white/80 text-[11px] shrink-0">
+                            Enlarge &rarr;
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* 4. EVENT NARRATIVE & SPECIFICATIONS */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-12 sm:pt-16">
-        <div className="border-t border-[#071731]/10 pt-10 sm:pt-12">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-8 sm:pt-12">
+        <div className="border-t border-[#071731]/10 pt-8 sm:pt-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
             {/* Left Column: Narrative Summary */}
@@ -362,8 +422,8 @@ export default function EventDetailPage({ slug, navigateTo }) {
       </section>
 
       {/* 5. BOTTOM NAVIGATION BAR */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-12">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-[#071731]/10">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-5 border-t border-[#071731]/10">
           <button
             onClick={handleBackToEvents}
             className="group flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[#475569] hover:text-[#071731] transition-colors cursor-pointer"
@@ -382,8 +442,8 @@ export default function EventDetailPage({ slug, navigateTo }) {
         </div>
       </section>
 
-      {/* 6. LIGHTBOX IMAGE PREVIEW MODAL (Bright Theme with Prev/Next Navigation) */}
-      {selectedPhotoIndex !== null && galleryImages[selectedPhotoIndex] && (
+      {/* 6. LIGHTBOX IMAGE PREVIEW MODAL */}
+      {selectedPhotoIndex !== null && allLightboxImages[selectedPhotoIndex] && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#050F22]/95 transition-all"
           onClick={() => setSelectedPhotoIndex(null)}
@@ -400,7 +460,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
           </button>
 
           {/* Left Arrow (Prev) */}
-          {galleryImages.length > 1 && (
+          {allLightboxImages.length > 1 && (
             <button
               onClick={handlePrevPhoto}
               className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white text-[#071731] hover:bg-[#C8102E] hover:text-white flex items-center justify-center transition-colors cursor-pointer border border-[#071731]/10 shadow-xl group"
@@ -411,7 +471,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
           )}
 
           {/* Right Arrow (Next) */}
-          {galleryImages.length > 1 && (
+          {allLightboxImages.length > 1 && (
             <button
               onClick={handleNextPhoto}
               className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white text-[#071731] hover:bg-[#C8102E] hover:text-white flex items-center justify-center transition-colors cursor-pointer border border-[#071731]/10 shadow-xl group"
@@ -428,7 +488,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
           >
             <img
               key={selectedPhotoIndex}
-              src={galleryImages[selectedPhotoIndex]}
+              src={allLightboxImages[selectedPhotoIndex]}
               alt={`${event.title} record ${selectedPhotoIndex + 1}`}
               onError={(e) => {
                 if (event.fallbackImg && e.currentTarget.src !== event.fallbackImg) {
@@ -442,7 +502,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
             <div className="mt-3.5 px-4 py-1.5 rounded-full bg-white text-[#071731] border border-[#071731]/10 shadow-sm text-xs font-mono font-medium flex items-center gap-2 select-none">
               <span className="font-bold text-[#C8102E]">{selectedPhotoIndex + 1}</span>
               <span className="text-slate-300">/</span>
-              <span className="text-slate-600">{galleryImages.length}</span>
+              <span className="text-slate-600">{allLightboxImages.length}</span>
               <span className="text-slate-300">·</span>
               <span className="font-sans text-slate-700 font-medium truncate max-w-[200px] sm:max-w-md">
                 {event.title}

@@ -6,14 +6,14 @@ const techPhoto = "/brands/technology/tsa-it.jpg";
 const micePhoto = "/brands/gwi/gwi.jpg";
 const govPhoto = "/brands/gov-adv/govadv.jpg";
 const broadcastPhoto = "/brands/dna-studio/dna-studio.jpg";
-const culinaryPhoto = "/events/illuminate-asia-exclusive-evening/photo-2.jpg";
+const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
 
 const BUSINESS_CHAPTERS = [
   {
     id: "biz-tech",
     discipline: "Mission-Critical Technology & Systems",
     brandName: "TSA IT & TECHNOLOGY",
-    brandRoute: "/business-group#tsa-tech",
+    brandRoute: "/business-group/tsa-tech",
     domain: "Public Sector & Institutional Platforms",
     headline: "Digital systems engineered for law enforcement and public security operations.",
     description:
@@ -32,7 +32,7 @@ const BUSINESS_CHAPTERS = [
     id: "biz-mice",
     discipline: "Turnkey Event Management & Commercial MICE",
     brandName: "GWI (GEMA WASKITA INTERAKTIFA)",
-    brandRoute: "/business-group#gwi",
+    brandRoute: "/business-group/gwi",
     domain: "International Conventions & Trade Expos",
     headline: "Monumental trade exhibitions, knowledge plenaries, and curated audience mobilization.",
     description:
@@ -51,7 +51,7 @@ const BUSINESS_CHAPTERS = [
     id: "biz-gov",
     discipline: "Government Advisory & Sovereign Stakeholder Engagement",
     brandName: "GOVADV",
-    brandRoute: "/business-group#govadv",
+    brandRoute: "/business-group/govadv",
     domain: "Strategic Consultation & Institutional Liaison",
     headline: "Navigating institutional landscapes and advancing strategic public-private objectives.",
     description:
@@ -70,7 +70,7 @@ const BUSINESS_CHAPTERS = [
     id: "biz-culinary",
     discipline: "Executive Hospitality & Artisanal Culinary Solutions",
     brandName: "ENCHANTÉE KITCHEN",
-    brandRoute: "/business-group#enchante",
+    brandRoute: "/business-group/enchante",
     domain: "Hospitality & Bespoke Dining",
     headline: "Thoughtfully prepared culinary products and bespoke catering for high-profile assemblies.",
     description:
@@ -83,13 +83,14 @@ const BUSINESS_CHAPTERS = [
     ],
     photo: culinaryPhoto,
     photoCaption: "Enchantée Kitchen Artisanal Culinary Catering & Executive Dining",
+    imgPosition: "object-[center_45%]",
     layout: "media-left"
   },
   {
     id: "biz-broadcast",
     discipline: "Creative Broadcast & 4K Cinema Scenography",
     brandName: "DNA STUDIO",
-    brandRoute: "/business-group#dna-studio",
+    brandRoute: "/business-group/dna-studio",
     domain: "Broadcast Media & Virtual Telepresence",
     headline: "Cinema-grade live broadcast telecasts, leader dialogues, and audited hybrid AGMs.",
     description:
@@ -117,24 +118,24 @@ export default function LandingBusiness({ navigateTo }) {
     <section
       id="business"
       data-nav-theme="light"
-      className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] py-12 sm:py-24 relative"
+      className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] py-10 sm:py-16 relative"
       aria-label="TSA Core Business Areas"
     >
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Responsive Text Scaling */}
-        <div className="pb-8 sm:pb-14 border-b border-[#E2E8F0]">
-          <div className="max-w-3xl space-y-3 sm:space-y-4">
-            <h2 className="font-heading text-2xl sm:text-4xl lg:text-[54px] font-bold text-[#071731] tracking-tight leading-[1.12]">
+        <div className="pb-6 sm:pb-8 border-b border-[#E2E8F0]">
+          <div className="max-w-3xl space-y-2 sm:space-y-3">
+            <h2 className="font-heading text-2xl sm:text-4xl lg:text-[48px] font-bold text-[#071731] tracking-tight leading-[1.12]">
               Our Business.
             </h2>
-            <p className="font-sans text-sm sm:text-base lg:text-lg text-[#334155] leading-relaxed font-normal">
+            <p className="font-sans text-sm sm:text-base text-[#334155] leading-relaxed font-normal">
               While our brands identify who operates inside the TSA network, our business areas define what the ecosystem delivers across industries. Each division translates specialized domain authority into measurable outcomes.
             </p>
           </div>
         </div>
 
         {/* Holding Anchor Feature: PT Tricatha Sempiternal Asia */}
-        <div className="py-10 sm:py-16 border-b border-[#E2E8F0]">
+        <div className="py-8 sm:py-12 border-b border-[#E2E8F0]">
           <div className="bg-white rounded-lg sm:rounded-xl border border-[#E2E8F0] p-5 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
             {/* Left Column: TSA Holding Editorial Profile */}
@@ -212,11 +213,11 @@ export default function LandingBusiness({ navigateTo }) {
             return (
               <div
                 key={chapter.id}
-                className="py-10 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-16 items-center"
+                className="py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-16 items-center"
               >
                 {/* Content Column */}
                 <div
-                  className={`lg:col-span-6 space-y-4 sm:space-y-6 ${isMediaRight ? "lg:order-1" : "lg:order-2"
+                  className={`lg:col-span-6 space-y-3 sm:space-y-4 ${isMediaRight ? "lg:order-1" : "lg:order-2"
                     }`}
                 >
                   <div className="space-y-1 sm:space-y-1.5">
@@ -270,7 +271,7 @@ export default function LandingBusiness({ navigateTo }) {
                     <img
                       src={chapter.photo}
                       alt={chapter.photoCaption}
-                      className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
+                      className={`w-full h-full object-cover ${chapter.imgPosition || "object-center"} group-hover:scale-102 transition-transform duration-700`}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/60 via-transparent to-transparent pointer-events-none" />

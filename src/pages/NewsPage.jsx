@@ -66,13 +66,13 @@ export default function NewsPage({ navigateTo }) {
   };
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-20 selection:bg-[#C8102E] selection:text-white">
+    <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-12 sm:pb-16 selection:bg-[#C8102E] selection:text-white">
 
       {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-8 border-b border-[#071731]/10">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-6 sm:pb-8 border-b border-[#071731]/10">
 
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-700 font-semibold">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -90,7 +90,7 @@ export default function NewsPage({ navigateTo }) {
               </span>
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-lg font-normal leading-relaxed max-w-2xl">
+            <p className="text-slate-600 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl">
               Live economic communiqués, national trade dispatches, and event management bulletins synchronized daily from official news wires and the Executive Secretariat in Jakarta.
             </p>
           </div>
@@ -109,8 +109,8 @@ export default function NewsPage({ navigateTo }) {
       </section>
 
       {/* 2. DRAFTING FILTER BAR */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-3 sticky top-16 sm:top-20 z-30 bg-[#FAF9F6] border-b border-[#071731]/10">
-        <div className="flex items-center justify-between gap-4 pb-1">
+      <section className="sticky top-[76px] sm:top-[80px] z-30 bg-[#FAF9F6] border-b border-[#071731]/10 py-3">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4 pb-1">
           <div className="overflow-x-auto scrollbar-none pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 flex-grow">
             <div className="flex items-center gap-2 whitespace-nowrap min-w-max font-mono text-xs">
               {categories.map((cat) => {
@@ -140,10 +140,10 @@ export default function NewsPage({ navigateTo }) {
 
       {/* 3. LEAD FLAGSHIP ARTICLE (Natural Responsive Editorial Showcase) */}
       {leadArticle && (
-        <section className="max-w-[1520px] mx-auto px-4 sm:px-8 my-8 sm:my-12">
+        <section className="max-w-[1520px] mx-auto px-4 sm:px-8 my-6 sm:my-8">
           <div
             onClick={() => handleArticleClick(leadArticle)}
-            className="relative w-full rounded-2xl sm:rounded-3xl bg-[#071731] flex items-end overflow-hidden cursor-pointer group border border-white/10 shadow-2xl select-none min-h-[420px] sm:min-h-[500px]"
+            className="relative w-full rounded-xl sm:rounded-2xl bg-[#071731] flex items-end overflow-hidden cursor-pointer group border border-white/10 shadow-2xl select-none min-h-[380px] sm:min-h-[460px]"
           >
             {/* Background Photo */}
             <div className="absolute inset-0 overflow-hidden">
@@ -158,8 +158,8 @@ export default function NewsPage({ navigateTo }) {
             </div>
 
             {/* Typography Positioned Directly Over Media */}
-            <div className="relative z-10 p-6 sm:p-10 lg:p-14 w-full text-white">
-              <div className="max-w-4xl space-y-4">
+            <div className="relative z-10 p-5 sm:p-8 lg:p-10 w-full text-white">
+              <div className="max-w-4xl space-y-3 sm:space-y-4">
 
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-300">
                   <span className="text-[#C8102E] font-semibold uppercase">{leadArticle.category}</span>
@@ -182,11 +182,11 @@ export default function NewsPage({ navigateTo }) {
                   {leadArticle.title}
                 </h2>
 
-                <p className="font-sans text-sm sm:text-base text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-md">
+                <p className="font-sans text-xs sm:text-sm sm:text-base text-slate-200 font-normal leading-relaxed max-w-3xl drop-shadow-md">
                   {leadArticle.excerpt}
                 </p>
 
-                <div className="pt-2">
+                <div className="pt-1.5">
                   <span className="btn-editorial-red text-xs inline-flex items-center gap-2 shadow-xl">
                     <span>{leadArticle.url?.startsWith("http") ? "Read Full Wire Dispatch" : "Read Full Dispatch"}</span>
                     {leadArticle.url?.startsWith("http") ? (
@@ -205,14 +205,14 @@ export default function NewsPage({ navigateTo }) {
 
       {/* 4. SECONDARY FEATURED DISPATCHES (Magazine Spread on White Canvas) */}
       {secondaryArticles.length > 0 && (
-        <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-12 sm:py-16 border-b border-[#071731]/10">
-          <div className="pb-8 border-b border-[#071731]/10 mb-8">
+        <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-8 sm:py-12 border-b border-[#071731]/10">
+          <div className="pb-4 sm:pb-6 border-b border-[#071731]/10 mb-6">
             <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#071731] tracking-tight">
               Secondary Monographs &amp; Bulletins
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {secondaryArticles.map((article) => (
               <div
                 key={article.id}
@@ -229,7 +229,7 @@ export default function NewsPage({ navigateTo }) {
                     />
                   </div>
 
-                  <div className="p-6 space-y-2.5">
+                  <div className="p-4 sm:p-5 space-y-2">
                     <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500">
                       <span className="text-[#071731] font-semibold">{article.category}</span>
                       {article.isLive && (
@@ -244,7 +244,7 @@ export default function NewsPage({ navigateTo }) {
                       <span>{article.readTime}</span>
                     </div>
 
-                    <h4 className="font-heading text-lg sm:text-xl font-semibold text-[#071731] tracking-tight group-hover:text-[#C8102E] transition-colors leading-snug">
+                    <h4 className="font-heading text-base sm:text-lg font-semibold text-[#071731] tracking-tight group-hover:text-[#C8102E] transition-colors leading-snug">
                       {article.title}
                     </h4>
                     <p className="font-sans text-xs sm:text-sm text-slate-600 font-normal leading-relaxed line-clamp-3">
@@ -253,7 +253,7 @@ export default function NewsPage({ navigateTo }) {
                   </div>
                 </div>
 
-                <div className="p-6 pt-0 flex items-center justify-between text-xs font-mono text-slate-500">
+                <div className="p-4 sm:p-5 pt-0 flex items-center justify-between text-xs font-mono text-slate-500">
                   <span className="truncate max-w-[200px]">{article.author}</span>
                   <span className="text-[#C8102E] font-medium flex items-center gap-1 shrink-0">
                     <span>{article.url?.startsWith("http") ? "Read Wire" : "Read Article"}</span>
@@ -272,8 +272,8 @@ export default function NewsPage({ navigateTo }) {
 
       {/* 5. ARCHIVAL DISPATCHES LIST */}
       {archivedDispatches.length > 0 && (
-        <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-12 sm:py-16 border-b border-[#071731]/10">
-          <div className="pb-6 border-b border-[#071731]/10 mb-2">
+        <section className="max-w-[1520px] mx-auto px-4 sm:px-8 py-8 sm:py-12 border-b border-[#071731]/10">
+          <div className="pb-4 sm:pb-6 border-b border-[#071731]/10 mb-2">
             <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#071731] tracking-tight">
               Archived Publications &amp; Live Feed
             </h3>
@@ -284,7 +284,7 @@ export default function NewsPage({ navigateTo }) {
               <div
                 key={dispatch.id}
                 onClick={() => handleArticleClick(dispatch)}
-                className="py-6 px-4 -mx-4 rounded hover:bg-[#071731]/[0.02] transition-colors cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+                className="py-4 sm:py-5 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded hover:bg-[#071731]/[0.02] transition-colors cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 group"
               >
                 <div className="space-y-1.5 max-w-3xl">
                   <div className="flex items-center gap-3 text-[11px] font-mono text-slate-500">
@@ -325,14 +325,14 @@ export default function NewsPage({ navigateTo }) {
       )}
 
       {/* 6. CLOSING INQUIRY PANEL (Selective Navy Contrast Moment) */}
-      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 mt-16">
-        <div className="bg-[#071731] text-white rounded p-10 sm:p-14 border border-[#071731] shadow-2xl">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-            <div className="max-w-2xl space-y-3">
+      <section className="max-w-[1520px] mx-auto px-4 sm:px-8 mt-10 sm:mt-14">
+        <div className="bg-[#071731] text-white rounded-lg sm:rounded-xl p-6 sm:p-10 border border-[#071731] shadow-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-10">
+            <div className="max-w-2xl space-y-2 sm:space-y-3">
               <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight font-heading leading-tight">
                 Accredited Media &amp; Communiqué Inquiries.
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+              <p className="text-xs sm:text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
                 For ministerial press liaison, embargoed corporate briefings, or broadcast satellite downlink parameters, contact our communications desk directly.
               </p>
             </div>
@@ -349,6 +349,8 @@ export default function NewsPage({ navigateTo }) {
           </div>
         </div>
       </section>
+
+      {/* 3. FEATURED + SECONDARY */}
 
     </div>
   );

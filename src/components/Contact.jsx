@@ -68,7 +68,7 @@ export default function Contact({ preselectedService }) {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0]">
+    <section id="contact" className="py-10 sm:py-16 bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0]">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
 
         {/* Split Layout */}

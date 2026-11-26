@@ -34,13 +34,13 @@ export default function Leadership() {
     <section
       id="team"
       data-nav-theme="dark"
-      className="py-14 sm:py-28 bg-[#071731] text-white relative border-b border-white/10 overflow-hidden"
+      className="py-10 sm:py-18 bg-[#071731] text-white relative border-b border-white/10 overflow-hidden"
       aria-label="Executive Leadership"
     >
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
         {/* Editorial Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 sm:pb-16 border-b border-white/10">
-          <div className="space-y-2.5 sm:space-y-3 max-w-3xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-10 border-b border-white/10">
+          <div className="space-y-2 max-w-3xl">
             <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.12]">
               Executive Leadership.
             </h2>
@@ -51,7 +51,7 @@ export default function Leadership() {
         </div>
 
         {/* 4 Art-Directed Executive Portraits */}
-        <div className="pt-10 sm:pt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+        <div className="pt-6 sm:pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
           {leadershipTeam.map((leader, index) => (
             <motion.div
               key={leader.name}

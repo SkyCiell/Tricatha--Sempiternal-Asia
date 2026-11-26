@@ -7,19 +7,19 @@ export default function LandingFeaturedEvents({ navigateTo }) {
   const featuredEvents = useMemo(() => {
     const appmbgi = EVENTS_DATA.find((e) => e.slug === "appmbgi-national-summit-2026") || EVENTS_DATA[0];
     const taperaTb = EVENTS_DATA.find((e) => e.slug === "team-building-bp-tapera-2025") || EVENTS_DATA[1];
-    const restorativeJustice = EVENTS_DATA.find((e) => e.slug === "book-launching-restorative-justice") || EVENTS_DATA[2];
-    const illuminate = EVENTS_DATA.find((e) => e.slug === "illuminate-asia-exclusive-evening") || EVENTS_DATA[3];
-    const investment = EVENTS_DATA.find((e) => e.slug === "indonesia-europe-investment-summit-2023") || EVENTS_DATA[4];
-    const adobe = EVENTS_DATA.find((e) => e.slug === "adobe-ai-art-revolution") || EVENTS_DATA[5];
+    const thales = EVENTS_DATA.find((e) => e.slug === "thales-kadin-innovation-day") || EVENTS_DATA[2];
+    const investment = EVENTS_DATA.find((e) => e.slug === "indonesia-europe-investment-summit-2023") || EVENTS_DATA[3];
+    const illuminate = EVENTS_DATA.find((e) => e.slug === "illuminate-asia-exclusive-evening") || EVENTS_DATA[4];
+    const restorativeJustice = EVENTS_DATA.find((e) => e.slug === "book-launching-restorative-justice") || EVENTS_DATA[5];
 
     return [
-      { ...appmbgi, bentoSpan: 'wide' },
-      { ...taperaTb, bentoSpan: 'tall' },
-      { ...restorativeJustice, bentoSpan: 'standard' },
-      { ...illuminate, bentoSpan: 'standard' },
-      { ...investment, bentoSpan: 'standard' },
-      { ...adobe, bentoSpan: 'wide' }
-    ];
+      appmbgi,
+      taperaTb,
+      thales,
+      investment,
+      illuminate,
+      restorativeJustice
+    ].filter(Boolean);
   }, []);
 
   const handleEventClick = (item) => {
@@ -39,32 +39,32 @@ export default function LandingFeaturedEvents({ navigateTo }) {
     <section
       id="event"
       data-nav-theme="light"
-      className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] py-16 sm:py-24 relative"
+      className="bg-[#FAF9F6] text-[#071731] border-b border-[#E2E8F0] py-10 sm:py-16 relative"
       aria-label="TSA Featured Events"
     >
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="pb-10 sm:pb-14 border-b border-[#E2E8F0]">
-          <div className="space-y-3 max-w-3xl">
-            <h2 className="font-heading text-3xl sm:text-5xl font-bold text-[#071731] tracking-tight leading-[1.1]">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
+        {/* Section Header with compact editorial hierarchy */}
+        <div className="pb-6 sm:pb-8 border-b border-[#E2E8F0]">
+          <div className="space-y-2.5 max-w-3xl">
+            <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-[#071731] tracking-tight leading-[1.12]">
               Featured Events.
             </h2>
-            <p className="font-sans text-sm sm:text-base text-[#64748B] leading-relaxed font-normal">
+            <p className="font-sans text-xs sm:text-base text-[#64748B] leading-relaxed font-normal">
               Selected landmark productions demonstrating TSA's plenary architecture, MICE scale, and sovereign protocol standards.
             </p>
           </div>
         </div>
 
-        {/* Grid Showcase with uniform proportions and interactive cards */}
-        <div className="pt-10">
+        {/* Seamless Grid Showcase: completely flush cards with gap: 0 */}
+        <div className="pt-6 sm:pt-8">
           <Masonry
             items={featuredEvents}
             onItemNavigate={handleEventClick}
           />
         </div>
 
-        {/* Explore All Events CTA placed cleanly below the event grid */}
-        <div className="pt-10 sm:pt-14 flex justify-center">
+        {/* Explore All Events CTA placed cleanly below the seamless event gallery */}
+        <div className="pt-8 sm:pt-10 flex justify-center">
           <button
             type="button"
             onClick={handleViewAllEvents}

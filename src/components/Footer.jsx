@@ -59,11 +59,11 @@ export default function Footer({ navigateTo }) {
   ];
 
   return (
-    <footer data-nav-theme="dark" className="bg-[#050F22] text-white border-t border-white/10 pt-12 sm:pt-24 pb-10 sm:pb-12">
+    <footer data-nav-theme="dark" className="bg-[#050F22] text-white border-t border-white/10 pt-10 sm:pt-16 pb-8 sm:pb-10">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8">
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-16 pb-12 sm:pb-16 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-16 pb-8 sm:pb-10 border-b border-white/10">
 
           {/* Brand Col (4 cols) */}
           <div className="lg:col-span-4 space-y-5 sm:space-y-6">
@@ -89,16 +89,16 @@ export default function Footer({ navigateTo }) {
               </span>
               <div className="flex flex-wrap gap-1.5 font-mono text-xs">
                 {[
-                  { name: "TSA IT & TECHNOLOGY", path: "/business-group#tsa-tech" },
-                  { name: "GWI", path: "/business-group#gwi" },
-                  { name: "GOVADV", path: "/business-group#govadv" },
-                  { name: "ENCHANTÉE KITCHEN", path: "/business-group#enchante" },
-                  { name: "DNA STUDIO", path: "/business-group#dna-studio" }
+                  { name: "TSA IT & TECHNOLOGY", path: "/business-group/tsa-tech" },
+                  { name: "GWI", path: "/business-group/gwi" },
+                  { name: "GOVADV", path: "/business-group/govadv" },
+                  { name: "ENCHANTÉE KITCHEN", path: "/business-group/enchante" },
+                  { name: "DNA STUDIO", path: "/business-group/dna-studio" }
                 ].map((item) => (
                   <button
                     key={item.name}
                     onClick={() => handleNav(item.path)}
-                    className="px-2.5 py-1.5 rounded bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer text-[10px] sm:text-[11px] touch-manipulation min-h-[32px]"
+                    className="px-3 py-2 sm:px-2.5 sm:py-1.5 rounded bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer text-[10px] sm:text-[11px] touch-manipulation min-h-[40px] sm:min-h-[32px]"
                   >
                     {item.name}
                   </button>
