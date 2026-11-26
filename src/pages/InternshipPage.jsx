@@ -119,7 +119,7 @@ export default function InternshipPage({ _navigateTo }) {
       id: "visual-scenography",
       title: "Visual Scenography & Spatial Design",
       category: "Spatial Architecture & Exhibition Design",
-      photo: "/events/illuminate-asia-exclusive-evening/photo-3.jpg",
+      photo: "/events/illuminate-asia-exclusive-evening/imgi_20_60c211_959a844dd6434c439dc6a17d96a4bce9~mv2.jpg",
       photoCaption: "3D CAD spatial blueprints, grand-scale stage elevations, and lighting concepts",
       overview:
         "Conceptualize and render immersive spatial designs, stage scenography, digital projection surfaces, and exhibition pavilions for large-scale productions.",
@@ -489,7 +489,7 @@ export default function InternshipPage({ _navigateTo }) {
           <div className="rounded-lg sm:rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#071731] shadow-xs group">
             <div className="aspect-[16/10] overflow-hidden relative">
               <img
-                src="/events/appmbgi-national-summit-2026/cover.jpg"
+                src="/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg"
                 alt="Plenary Assembly & Bilateral Staging at ICE BSD"
                 className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
                 loading="lazy"

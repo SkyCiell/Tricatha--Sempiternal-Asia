@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-const plenaryPhoto = "/events/appmbgi-national-summit-2026/photo-1.jpg";
+const plenaryPhoto = "/events/appmbgi-national-summit-2026/imgi_69_60c211_3e05a800479943a19c2e4ad391df57ba~mv2.jpg";
 
 export default function ScrollExpand({
   image = plenaryPhoto,

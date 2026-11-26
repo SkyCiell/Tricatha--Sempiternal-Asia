@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowRight, Building2, Globe, Megaphone, Users } from "lucide-react";
 import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
 
-const bannerSummitImg = "/events/appmbgi-national-summit-2026/photo-3.jpg";
+const bannerSummitImg = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
 const fieldOpsTeamImg = "/brands/gwi/gwi.jpg";
 
 const GWI_SERVICES = [

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { fetchLiveIndonesianNews, DEFAULT_NEWS_ITEMS } from "../utils/newsFeed";
 
-const FALLBACK_IMG = "/events/appmbgi-national-summit-2026/cover.jpg";
+const FALLBACK_IMG = "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg";
 
 export default function NewsPage({ navigateTo }) {
   const [activeCategory, setActiveCategory] = useState("All");

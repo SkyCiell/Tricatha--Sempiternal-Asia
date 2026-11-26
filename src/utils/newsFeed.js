@@ -13,7 +13,7 @@ export const DEFAULT_NEWS_ITEMS = [
     date: "11 Nov 2026",
     readTime: "4 min read",
     excerpt: "Operational deployment commences at Jakarta Convention Center (JCC) Senayan, accommodating 2,500+ industrial leaders, ministerial policymakers, and mineral processing consortiums with zero margin for error.",
-    image: "/events/appmbgi-national-summit-2026/cover.jpg",
+    image: "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg",
     author: "TSA Event Operations Directorate",
     url: "/events/appmbgi-national-summit-2026",
     isLive: false
@@ -48,10 +48,10 @@ export const DEFAULT_NEWS_ITEMS = [
 
 // Fallback high-res editorial covers in case an RSS item lacks an image
 const FALLBACK_COVERS = [
-  "/events/appmbgi-national-summit-2026/cover.jpg",
-  "/events/team-building-bp-tapera-2025/cover.jpg",
+  "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_172_60c211_141264085afe47fe80ca883f4b748021~mv2.jpg",
   "/events/book-launching-restorative-justice/cover.jpg",
-  "/events/illuminate-asia-exclusive-evening/cover.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_22_60c211_75ae4abce2ba43cda20ee3ace7465e0b~mv2.jpg",
   "/events/indonesia-europe-investment-summit-2023/cover.jpg",
   "/events/thales-kadin-innovation-day/cover.jpg"
 ];

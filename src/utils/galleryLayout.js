@@ -4,17 +4,34 @@
  * and ensures portrait frames (3:4 / 2:3 / 9:16) are never forced into ultra-wide boxes.
  */
 const PORTRAIT_IMAGES = new Set([
-  "/events/appmbgi-national-summit-2026/photo-22.jpg",
   "/events/thales-kadin-innovation-day/photo-4.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-1.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-5.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-6.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-8.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-12.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-13.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-15.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-17.jpg",
-  "/events/illuminate-asia-exclusive-evening/photo-19.jpg"
+  "/events/illuminate-asia-exclusive-evening/imgi_3_60c211_fed867fd381e4e98992d1b5019ea5362~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_6_60c211_63902ee77c7347e5a038364b6227202b~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_13_60c211_2a6455b770b444f284eaff399d10244d~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_14_60c211_0fe5905828d14bed8959c91a979e81cf~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_15_60c211_75588c29c2e74f69a5ab340b1cc06545~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_16_60c211_1103f8b378274e2fbf978aabae90e04b~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_17_60c211_fe7143a1fe02414f8a739d619d22eb22~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_18_60c211_4f2bc464b98a4fdcb6c6bedf98d6fdd4~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_19_60c211_946c9461ebae4c2dbac323a4b91f956a~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_21_60c211_51c00dc4c3e84fc29cb80bb84f778421~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_23_60c211_327c0c91de534ab790c65250fd696cc1~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_24_60c211_bcb4a5c77d0f421898f175f74c800557~mv2.jpg",
+  "/events/illuminate-asia-exclusive-evening/imgi_26_60c211_897e885d0c98446fab549e75d67a7aa7~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_98_60c211_73845e7eb56b455fafff01c981663e37~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_138_60c211_e4eca228b59d4e35bcd9799a560ecd23~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_142_60c211_2f0d9846844a4579a816ba850657d3a4~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_163_60c211_0d6f7c30378242cfbe24d78784ae6550~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_287_60c211_83412217e5ed4ceca0f9cef215d03ff3~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_294_60c211_a30d5bbc30bf450984fb1b2641da94f8~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_298_60c211_78a3a833032f4ddd8e31b7eacb269945~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_306_60c211_a1078e5d37f84f0c88ab27dddcb01ec4~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_317_60c211_f45fb6fba1cb4f1981a35b0104dd75bc~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_330_60c211_957506a84e094873ad3facd4f33e5629~mv2.jpg",
+  "/events/team-building-bp-tapera-2025/imgi_341_60c211_22840902c6cc4646a748ddc31f4614bb~mv2.jpg",
+  "/events/capacity-building-bp-tapera-2025/imgi_7_60c211_41c3f194a7ab47c98b47354a592bc37c~mv2.jpg",
+  "/events/capacity-building-bp-tapera-2025/imgi_11_60c211_99b2dbd0bb9145519c211cf0b4f154ab~mv2.jpg",
+  "/events/adobe-ai-art-revolution/imgi_37_60c211_6818b46c4d8e4d83950398fb87913b25~mv2.jpg"
 ]);
 
 export function isPortraitImage(src) {

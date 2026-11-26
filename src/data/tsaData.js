@@ -39,7 +39,7 @@ export const coreCapabilities = [
       "VVIP Guest Protocol & Security Escort Coordination",
       "Real-Time Command Center & Technical Troubleshooting"
     ],
-    image: "/events/appmbgi-national-summit-2026/photo-1.jpg"
+    image: "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg"
   },
   {
     id: "exhibition-expo",
@@ -65,7 +65,7 @@ export const coreCapabilities = [
       "Interactive Q&A Telemetry & Live Polling Systems",
       "Speaker Management & Thought Leadership Curation"
     ],
-    image: "/events/empowering-women-in-politics/cover.jpg"
+    image: "/events/empowering-women-in-politics/imgi_20_60c211_f26a2b254b964e38b7f382b39fea200a~mv2.jpg"
   },
   {
     id: "government-institutional",
@@ -91,7 +91,7 @@ export const coreCapabilities = [
       "Executive Gala Dinners & Award Ceremonies",
       "Corporate Milestone & Anniversary Productions"
     ],
-    image: "/events/illuminate-asia-exclusive-evening/cover.jpg"
+    image: "/events/illuminate-asia-exclusive-evening/imgi_22_60c211_75ae4abce2ba43cda20ee3ace7465e0b~mv2.jpg"
   }
 ];
 
@@ -149,16 +149,16 @@ export const featuredProjects = [
     category: "National Industry Summit & MICE",
     year: "2026",
     location: "Jakarta Convention Center (JCC), Senayan",
-    image: "/events/appmbgi-national-summit-2026/cover.jpg",
+    image: "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg",
     shortDesc: "Indonesia's benchmark downstream mineral industry summit uniting sovereign refining consortiums, ministerial policymakers, and strategic international investors.",
     role: "Full turnkey event management, spatial floor architecture, plenary keynote staging, VVIP protocol decorum, and curated B2B matchmaking lounges.",
     scope: "National Summit Architecture · Keynote Plenary · VVIP Protocol · B2B Industry Salon",
     impact: "2,500+ Industry Leaders · 30+ Ministerial Delegates · Zero Protocol Incidents",
     overview: "Conceived as the sovereign benchmark for downstream industrial acceleration in Southeast Asia, the APPMBGI National Summit unites key policy architects and industrial consortiums under strict international MICE standards.",
     gallery: [
-      "/events/appmbgi-national-summit-2026/cover.jpg",
-      "/events/appmbgi-national-summit-2026/photo-2.jpg",
-      "/events/appmbgi-national-summit-2026/photo-3.jpg"
+      "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_69_60c211_3e05a800479943a19c2e4ad391df57ba~mv2.jpg"
     ]
   },
   {
@@ -176,7 +176,7 @@ export const featuredProjects = [
     gallery: [
       "/events/indonesia-europe-investment-summit-2023/photo-2.jpg",
       "/events/indonesia-europe-investment-summit-2023/cover.jpg",
-      "/events/appmbgi-national-summit-2026/photo-4.jpg"
+      "/events/appmbgi-national-summit-2026/imgi_72_60c211_d5823a99a721478ab95a04de29a225df~mv2.jpg"
     ]
   },
   {
@@ -221,16 +221,16 @@ export const featuredProjects = [
     category: "International MICE Exhibition",
     year: "2025",
     location: "Indonesia Convention Exhibition (ICE BSD City)",
-    image: "/events/appmbgi-national-summit-2026/photo-1.jpg",
+    image: "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg",
     shortDesc: "Turnkey MICE execution spanning three exhibition halls, ministerial keynote stages, and B2B matchmaking lounges uniting multinational energy consortiums and regional infrastructure investors.",
     role: "Exhibition floor plan architecture, delegate flow control, 200+ corporate pavilions, VIP green energy lounge, and international press broadcast center.",
     scope: "3 Exhibition Halls · 200+ Corporate Pavilions · Ministerial Keynotes · Hosted Buyer Lounges",
     impact: "15,000+ Trade Attendees · 200+ Global Exhibitors · $320M Investment Pipeline",
     overview: "Turnkey MICE execution spanning three exhibition halls, ministerial keynote stages, and B2B matchmaking lounges uniting multinational energy consortiums and regional infrastructure investors.",
     gallery: [
-      "/events/appmbgi-national-summit-2026/photo-1.jpg",
-      "/events/appmbgi-national-summit-2026/photo-2.jpg",
-      "/events/appmbgi-national-summit-2026/cover.jpg"
+      "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_67_60c211_c37fe8339bb441589b1d327f90103721~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg"
     ]
   },
   {
@@ -239,16 +239,16 @@ export const featuredProjects = [
     category: "Corporate Event & Investor Summit",
     year: "2025",
     location: "Fairmont Hotel Ballroom, Jakarta",
-    image: "/events/empowering-women-in-politics/photo-2.jpg",
+    image: "/events/empowering-women-in-politics/imgi_21_60c211_e708dcc2104c4023ae639c1d2fa4bc7f~mv2.jpg",
     shortDesc: "Hybrid in-person and digital AGM orchestration with real-time audited proxy voting systems, investor relations media staging, and executive board panel coordination.",
     role: "Encrypted electronic voting integration, shareholder credential verification, strict corporate governance decorum, 4K broadcast stream, and executive media scrum coordination.",
     scope: "Audited Electronic Voting · Hybrid Telecast · Corporate Governance Protocol",
     impact: "1,400 Attending Shareholders · 99.8% Quorum Achieved · Zero Protocol Flaws",
     overview: "Hybrid in-person and digital AGM orchestration with real-time audited proxy voting systems, investor relations media staging, and executive board panel coordination.",
     gallery: [
-      "/events/empowering-women-in-politics/photo-2.jpg",
-      "/events/empowering-women-in-politics/cover.jpg",
-      "/events/illuminate-asia-exclusive-evening/photo-1.jpg"
+      "/events/empowering-women-in-politics/imgi_21_60c211_e708dcc2104c4023ae639c1d2fa4bc7f~mv2.jpg",
+      "/events/empowering-women-in-politics/imgi_19_60c211_600816d64c9040f68eaf588049381e0e~mv2.jpg",
+      "/events/illuminate-asia-exclusive-evening/imgi_25_60c211_9bf2fef9c8d449369e66c595c26ec180~mv2.jpg"
     ]
   }
 ];
@@ -357,7 +357,7 @@ export const editorialInsights = [
     date: "February 2026",
     readTime: "5 min read",
     excerpt: "How modern event organizers are transforming traditional trade expos into data-driven commercial ecosystems that maximize exhibitor ROI and buyer engagement.",
-    image: "/events/appmbgi-national-summit-2026/cover.jpg"
+    image: "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg"
   },
   {
     id: "insights-protocol-summits",
@@ -375,7 +375,7 @@ export const editorialInsights = [
     date: "December 2025",
     readTime: "6 min read",
     excerpt: "Essential strategies for corporate secretariats executing hybrid AGMs with audited electronic voting, encrypted proxy channels, and executive media management.",
-    image: "/events/empowering-women-in-politics/photo-1.jpg"
+    image: "/events/empowering-women-in-politics/imgi_16_60c211_f4d2444e7db541aba3d2c41744b8895b~mv2.jpg"
   }
 ];
 
@@ -585,7 +585,7 @@ export const activitiesData = [
     partnerOrClient: "BP TAPERA & Enterprise Secretariats",
     location: "Ciwidey, Bandung & Royal Tulip Bogor",
     year: "2024 – 2025",
-    image: "/events/team-building-bp-tapera-2025/cover.jpg",
+    image: "/events/team-building-bp-tapera-2025/imgi_148_60c211_c015eae56a12460b9eabdbc397a681cd~mv2.jpg",
     shortDesc: "High-impact experiential team-building programs combining strategic leadership drills, institutional risk navigation, and collaborative synergy challenges.",
     description: "Organized for corporate officers and institutional personnel across premier retreat grounds in West Java. Programs merge rigorous leadership scenario modeling with outdoor group dynamics designed to reinforce organizational resilience and cross-division alignment.",
     metrics: [
@@ -609,7 +609,7 @@ export const activitiesData = [
     partnerOrClient: "Ministry of Culture & Civic Heritage Foundation",
     location: "Gelora Bung Karno & Taman Ismail Marzuki, Jakarta",
     year: "2024 – 2025",
-    image: "/events/illuminate-asia-exclusive-evening/photo-3.jpg",
+    image: "/events/illuminate-asia-exclusive-evening/imgi_7_60c211_24cf5278b00d4596bb96a15cc1d74271~mv2.jpg",
     shortDesc: "Massive public cultural engagement celebrations bringing national heritage alive through monumental spatial scenography and interactive projection mapping.",
     description: "Conducted under Gema Waskita Interaktifa (GWI), these high-capacity initiatives convene public patrons, cultural custodians, and municipal stakeholders to celebrate Indonesian heritage through immersive digital art installations and civic participation.",
     metrics: [
@@ -633,7 +633,7 @@ export const activitiesData = [
     partnerOrClient: "Premier Indonesian & ASEAN Universities",
     location: "Sudirman Park & Field Event Sites, Jakarta",
     year: "Ongoing Multi-Cohort",
-    image: "/events/team-building-bp-tapera-2025/photo-2.jpg",
+    image: "/events/team-building-bp-tapera-2025/imgi_150_60c211_857297f82697494db3ccb0f32c958ed7~mv2.jpg",
     shortDesc: "A rigorous professional apprenticeship immersing selected university scholars into live sovereign protocol, 4K broadcast operations, and MICE logistics.",
     description: "TSA collaborates with top-tier universities to mentor the next generation of event architects. Fellows participate in live plenary simulations, venue command center monitoring, and international buyer liaison under direct supervision from TSA directors.",
     metrics: [
@@ -657,7 +657,7 @@ export const activitiesData = [
     partnerOrClient: "Diplomatic Envoys, Trade Chambers & Energy Councils",
     location: "DNA Studio, Sudirman Park",
     year: "2024 – 2026",
-    image: "/events/empowering-women-in-politics/cover.jpg",
+    image: "/events/empowering-women-in-politics/imgi_20_60c211_f26a2b254b964e38b7f382b39fea200a~mv2.jpg",
     shortDesc: "Closed-door and syndicated dialogue series examining ASEAN economic integration, clean tech investment, and sovereign digital governance.",
     description: "TSA convenes policy directors, former ambassadors, and industry chairpersons for moderated dialogue sessions at our 4K broadcast suite. Insights are synthesized into executive briefs and syndicated to regional business networks.",
     metrics: [

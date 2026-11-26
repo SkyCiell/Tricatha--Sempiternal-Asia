@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import backgroundTSA from "../assets/Background_TSA.jpg";
-const gwiPhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
+const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
 
 const ENTITY_LOGOS = {
   "tsa-tech": "/brands/tsa-emblem.png",

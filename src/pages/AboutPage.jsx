@@ -58,7 +58,7 @@ export default function AboutPage({ navigateTo }) {
       period: "2021 – 2022",
       milestone: "Turnkey MICE & Commercial Expo Engineering",
       detail: "Scaled operations into large-scale exhibition architecture, managing multi-hall trade expos and national congresses across Indonesia's primary exhibition hubs.",
-      photo: "/events/appmbgi-national-summit-2026/photo-2.jpg"
+      photo: "/events/appmbgi-national-summit-2026/imgi_69_60c211_3e05a800479943a19c2e4ad391df57ba~mv2.jpg"
     },
     {
       period: "2023 – 2024",

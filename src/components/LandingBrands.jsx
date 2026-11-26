@@ -5,7 +5,7 @@ import ModalCards from "./ui/modal-cards";
 const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
 const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
 const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
-const gwiPhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
+const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
 const govAdvPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
 
 const BRANDS = [

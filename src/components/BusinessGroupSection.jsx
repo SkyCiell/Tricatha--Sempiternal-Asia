@@ -5,8 +5,8 @@ import { businessGroupData } from "../data/tsaData";
 const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
 const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
 const plenaryPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
-const aseanPhoto = "/events/empowering-women-in-politics/cover.jpg";
-const gwiPhoto = "/events/appmbgi-national-summit-2026/photo-3.jpg";
+const aseanPhoto = "/events/empowering-women-in-politics/imgi_19_60c211_600816d64c9040f68eaf588049381e0e~mv2.jpg";
+const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
 
 const iconMap = {
   "TSA TECH": Terminal,
