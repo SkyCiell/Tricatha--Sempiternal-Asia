@@ -24,8 +24,8 @@ export function EntityBreadcrumbHeader({ currentLabel, navigateTo, dark = false 
           href="/business-group"
           onClick={(e) => handleNav(e, "/business-group")}
           className={`inline-flex items-center gap-2 font-semibold uppercase tracking-wider min-h-[44px] pr-2 transition-colors ${dark
-              ? "text-slate-300 hover:text-white"
-              : "text-[#071731] hover:text-[#C8102E]"
+            ? "text-slate-300 hover:text-white"
+            : "text-[#071731] hover:text-[#C8102E]"
             }`}
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#C8102E]" />
@@ -111,10 +111,15 @@ export function EntityLinkedEvents({ heading = "Documented Division Programs", k
                   }`}
               >
                 <img
-                  src={ev.coverImage}
+                  src={ev.img || ev.coverImage}
                   alt={ev.title}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-103"
+                  onError={(e) => {
+                    if (ev.fallbackImg && e.currentTarget.src !== ev.fallbackImg) {
+                      e.currentTarget.src = ev.fallbackImg;
+                    }
+                  }}
+                  className={`w-full h-full object-cover ${ev.imgPosition || "object-center"} transition-transform duration-700 group-hover:scale-103`}
                 />
               </div>
 
@@ -137,7 +142,7 @@ export function EntityLinkedEvents({ heading = "Documented Division Programs", k
                   </h3>
 
                   <p className={`text-sm leading-relaxed line-clamp-3 ${dark ? "text-slate-300" : "text-slate-600"}`}>
-                    {ev.summary}
+                    {ev.description || ev.summary || ev.scope}
                   </p>
                 </div>
 
@@ -197,8 +202,8 @@ export function EntityContactBand({ entityName, headline, description, inquirySu
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`min-h-[44px] px-5 py-2.5 border text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors rounded-[4px] ${dark
-                    ? "border-white/25 text-white hover:bg-white hover:text-[#071731]"
-                    : "border-[#071731]/25 text-[#071731] hover:bg-[#071731] hover:text-white"
+                  ? "border-white/25 text-white hover:bg-white hover:text-[#071731]"
+                  : "border-[#071731]/25 text-[#071731] hover:bg-[#071731] hover:text-white"
                   }`}
               >
                 <MessageCircle className="w-4 h-4 text-[#C8102E]" />

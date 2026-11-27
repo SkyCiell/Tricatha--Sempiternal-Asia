@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
-import backgroundTSA from "../assets/Background_TSA.jpg";
+import tsaHoldingTeamPhoto from "../assets/tsa-holding-team-2026.jpg";
 const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
 
 const ENTITY_LOGOS = {
@@ -258,8 +258,8 @@ export default function BrandsPage({ navigateTo }) {
           <div className="lg:col-span-5">
             <div className="relative rounded overflow-hidden border border-[#071731]/10 bg-[#071731] aspect-[16/11] shadow-sm group">
               <img
-                src={backgroundTSA}
-                alt="PT Tricatha Sempiternal Asia Sovereign Summit Coordination & Holding Representation"
+                src={tsaHoldingTeamPhoto}
+                alt="PT Tricatha Sempiternal Asia Executive Secretariat Team at APPMBGI National Summit 2026"
                 className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
                 loading="lazy"
               />

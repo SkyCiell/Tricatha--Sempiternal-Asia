@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import backgroundTSA from "../assets/Background_TSA.jpg";
+import tsaHoldingTeamPhoto from "../assets/tsa-holding-team-2026.jpg";
 
 const techPhoto = "/brands/technology/tsa-it.jpg";
 const micePhoto = "/brands/gwi/gwi.jpg";
@@ -189,8 +189,8 @@ export default function LandingBusiness({ navigateTo }) {
             <div className="lg:col-span-6">
               <div className="relative rounded-lg overflow-hidden border border-[#E2E8F0] bg-[#071731] aspect-[16/10] sm:aspect-[16/11] shadow-sm group">
                 <img
-                  src={backgroundTSA}
-                  alt="PT Tricatha Sempiternal Asia Strategic Summit Coordination and Assembly Production"
+                  src={tsaHoldingTeamPhoto}
+                  alt="PT Tricatha Sempiternal Asia Executive Secretariat Team at APPMBGI National Summit 2026"
                   className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
                   loading="lazy"
                 />
