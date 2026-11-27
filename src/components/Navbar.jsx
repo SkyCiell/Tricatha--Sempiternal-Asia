@@ -47,10 +47,6 @@ const NAV_ITEMS = [
     id: "activities",
     dropdown: [
       {
-        name: "Overview (All Activities)",
-        path: "/activities"
-      },
-      {
         name: "News",
         path: "/news"
       },
@@ -490,20 +486,20 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
               <img src={logoTSA} alt="TSA Official Emblem" className="w-full h-full object-cover rounded-[2px]" />
             </div>
 
-              <div className="flex flex-col min-w-0">
-                <span
-              className={`font-heading font-bold text-xs sm:text-sm tracking-tight leading-none truncate transition-colors duration-200 ${isLight ? "text-[#071731]" : "text-white"
-                    }`}
-                >
-                  TRICHATA SEMPITERNAL ASIA
-                </span>
-                <span
-              className={`font-mono text-[9px] tracking-wider sm:tracking-widest uppercase font-medium mt-1 truncate transition-colors duration-200 ${isLight ? "text-slate-500" : "text-slate-400"
-                    }`}
-                >
-                  CORPORATE EVENT ORGANIZER · JAKARTA
-                </span>
-              </div>
+            <div className="flex flex-col min-w-0">
+              <span
+                className={`font-heading font-bold text-xs sm:text-sm tracking-tight leading-none truncate transition-colors duration-200 ${isLight ? "text-[#071731]" : "text-white"
+                  }`}
+              >
+                TRICHATA SEMPITERNAL ASIA
+              </span>
+              <span
+                className={`font-mono text-[9px] tracking-wider sm:tracking-widest uppercase font-medium mt-1 truncate transition-colors duration-200 ${isLight ? "text-slate-500" : "text-slate-400"
+                  }`}
+              >
+                CORPORATE EVENT ORGANIZER · JAKARTA
+              </span>
+            </div>
           </button>
 
           {/* Right: Desktop Corporate Navigation (Clean & Uncluttered, No Unnecessary CTA) */}
