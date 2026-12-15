@@ -153,8 +153,8 @@ export default function Masonry({
                 className={`block absolute inset-0 w-full h-full object-cover ${item.imgPosition || 'object-center'} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
               />
 
-              {/* Dark Gradient Overlay for Supreme Typography Legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20 group-hover:via-black/45 transition-colors duration-500 pointer-events-none" />
+              {/* Bottom Gradient Overlay for Typography Legibility without obscuring subjects */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050F22]/85 via-[#071731]/25 via-40% to-transparent group-hover:via-[#071731]/15 transition-colors duration-500 pointer-events-none" />
 
               {/* Top-Right Corner Arrow Badge */}
               <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-8 h-8 rounded-full bg-black/40 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 group-hover:scale-105 group-hover:bg-[#C8102E] group-hover:border-transparent transition-all duration-300">
@@ -172,8 +172,8 @@ export default function Masonry({
 
                 {/* Event Headline */}
                 <h3 className={`font-heading font-bold text-white tracking-tight leading-snug group-hover:text-slate-100 transition-colors ${isLarge
-                    ? 'text-xl sm:text-2xl lg:text-3xl'
-                    : 'text-base sm:text-lg lg:text-xl'
+                  ? 'text-xl sm:text-2xl lg:text-3xl'
+                  : 'text-base sm:text-lg lg:text-xl'
                   }`}>
                   {item.title}
                 </h3>

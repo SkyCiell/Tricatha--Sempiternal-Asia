@@ -32,6 +32,7 @@ const VALID_ROUTES = [
   "/about",
   "/business-group",
   "/business-group/tsa-tech",
+  "/business-group/goadv",
   "/business-group/gwi",
   "/business-group/govadv",
   "/business-group/enchante",
@@ -39,6 +40,7 @@ const VALID_ROUTES = [
   "/brands",
   "/technology",
   "/tsa-tech",
+  "/goadv",
   "/it-technology",
   "/enchante",
   "/enchante-protocol",
@@ -251,8 +253,10 @@ export default function App() {
       case "/enchante-protocol":
         return <EnchantePage key="business-group-enchante" navigateTo={navigateTo} />;
       case "/business-group/tsa-tech":
+      case "/business-group/goadv":
       case "/technology":
       case "/tsa-tech":
+      case "/goadv":
       case "/it-technology":
         return <TechnologyPage key="business-group-tech" navigateTo={navigateTo} />;
       case "/business-group/govadv":

@@ -106,15 +106,20 @@ export default function ModalCards({
               layoutId={`card-image-wrap-${item.id}`}
               className="absolute inset-0 w-full h-full overflow-hidden"
             >
-              <img
-                src={item.photo}
-                alt={item.photoAlt || item.name}
-                loading="lazy"
-                className={`w-full h-full object-cover ${item.imgPosition || "object-center"} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
-              />
-              {/* Natural Editorial Scrim: Legibility without hiding authentic imagery */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/60 via-45% to-transparent pointer-events-none" />
-              <div className="absolute inset-0 bg-[#071731]/20 transition-opacity duration-300 group-hover:bg-[#071731]/10 pointer-events-none" />
+              {item.renderMedia ? (
+                <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-103 pointer-events-none">
+                  {item.renderMedia()}
+                </div>
+              ) : (
+                <img
+                  src={item.photo}
+                  alt={item.photoAlt || item.name}
+                  loading="lazy"
+                  className={`w-full h-full object-cover ${item.imgPosition || "object-center"} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
+                />
+              )}
+              {/* Bottom Editorial Scrim: ensures text contrast without obscuring photography subjects */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/90 via-[#071731]/35 via-40% to-transparent pointer-events-none" />
             </motion.div>
 
             {/* Card Content Overlay */}

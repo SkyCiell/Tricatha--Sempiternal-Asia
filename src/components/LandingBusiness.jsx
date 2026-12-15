@@ -1,108 +1,138 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import tsaHoldingTeamPhoto from "../assets/tsa-holding-team-2026.jpg";
+import BusinessGroupOverviewComposition from "./BusinessGroupOverviewComposition";
+import TechCollageShowcase from "./TechCollageShowcase";
 
-const techPhoto = "/brands/technology/tsa-it.jpg";
-const micePhoto = "/brands/gwi/gwi.jpg";
+const micePhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 const govPhoto = "/brands/gov-adv/govadv.jpg";
-const broadcastPhoto = "/brands/dna-studio/dna-studio.jpg";
+const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
 const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
+
+const CORE_BUSINESS_CAPABILITIES = [
+  {
+    title: "Event Management",
+    desc: "Turnkey operational planning and seamless delivery for conferences, corporate assemblies, and commercial MICE programs."
+  },
+  {
+    title: "Brand Activation",
+    desc: "Strategic experiential activations, interactive exhibitions, and creative showcases designed to amplify brand engagement."
+  },
+  {
+    title: "Government Advisory",
+    desc: "Informed institutional engagement, regulatory guidance, and strategic public-private stakeholder relationships."
+  },
+  {
+    title: "IT & Technology",
+    desc: "Purpose-built software products, intuitive dashboards, and reliable mission-critical systems engineered for performance."
+  },
+  {
+    title: "Audience Curation & Trusted Networks",
+    desc: "Leveraging carefully cultivated cross-sector relationships to bring the right decision-makers, partners, and audiences together."
+  },
+  {
+    title: "Sustainable Marketing Impact",
+    desc: "Integrating creative production, audience intelligence, and strategic execution to build measurable, lasting value."
+  }
+];
 
 const BUSINESS_CHAPTERS = [
   {
     id: "biz-tech",
-    discipline: "Mission-Critical Technology & Systems",
-    brandName: "TSA IT & TECHNOLOGY",
+    discipline: "Technology Products, Software & Mission-Critical Systems",
+    brandName: "GovAdv IT & Technology",
     brandRoute: "/business-group/tsa-tech",
-    domain: "Public Sector & Institutional Platforms",
-    headline: "Digital systems engineered for law enforcement and public security operations.",
+    domain: "Enterprise Software & System Integration",
+    headline: "Purpose-built software interfaces, command dashboards, and resilient technology solutions.",
     description:
-      "Since 2018, TSA IT & Technology has delivered specialized software, situational command coordination, and secure information platforms for Indonesian Law Enforcement Agencies. The division provides dependable technology infrastructure designed to operate under strict protocol, security covenants, and operational rigor.",
+      "Since 2018, GovAdv IT & Technology has developed specialized software products, monitoring dashboards, and scalable digital platforms tailored for complex operational environments—combining clean user interfaces with dependable enterprise architecture.",
     deliverables: [
-      "Law enforcement digital platforms and operational platforms",
-      "Secure public-sector information architecture and system integration",
-      "Operational coordination and situational decision support",
-      "Resilient mission-critical technology infrastructure"
+      "Custom software products and enterprise web applications",
+      "HELP Dashboard System and operational analytics interfaces",
+      "Resilient systems integration and technical infrastructure",
+      "Purpose-built digital solutions for demanding workflows"
     ],
-    photo: techPhoto,
-    photoCaption: "TSA IT & Technology Mission-Critical Systems Architecture",
+    useTechCollage: true,
+    photoCaption: "GovAdv IT & Technology Software Products & Systems Showcase",
     layout: "media-right"
   },
   {
     id: "biz-mice",
     discipline: "Turnkey Event Management & Commercial MICE",
-    brandName: "GWI (GEMA WASKITA INTERAKTIFA)",
+    brandName: "GWI (Gema Waskita Interaktifa)",
     brandRoute: "/business-group/gwi",
-    domain: "International Conventions & Trade Expos",
-    headline: "Monumental trade exhibitions, knowledge plenaries, and curated audience mobilization.",
+    domain: "Conferences, Exhibitions & Brand Activation",
+    headline: "Exhibitions, commercial conferences, brand activations, and curated audience mobilization.",
     description:
-      "Delivered through Gema Waskita Interaktifa, TSA manages large-scale international conferences, multi-hall commercial trade expositions, and strategic engagements. Backed by a verified multi-sector audience database of more than 20,000 contacts, GWI curates the right delegates, ministers, and buyers into the room.",
+      "Delivered through Gema Waskita Interaktifa (GWI), TSA leads turnkey event management, commercial MICE forums, multi-hall trade exhibitions, and experiential brand activations. Backed by a verified database of more than 20,000 contacts, GWI ensures the right delegates, partners, and buyers meet in the room.",
     deliverables: [
-      "Multi-hall spatial floor architecture and turnkey booth logistics",
-      "National and international plenary agendas with keynote curation",
-      "B2B buyer-seller matchmaking salons and hosted buyer management",
-      "Curated audience mobilization across sovereign and commercial sectors"
+      "Turnkey event management and commercial MICE conferences",
+      "Trade exhibitions, spatial staging, and exhibitor logistics",
+      "Experiential brand activations and product showcases",
+      "Curated business-matching salons and delegate mobilization"
     ],
     photo: micePhoto,
-    photoCaption: "Multi-Hall Trade Exhibition Architecture and Delegate Flow",
+    photoCaption: "Thales–KADIN Indonesia's Innovation Day Commercial MICE at Fairmont Jakarta",
+    imgPosition: "object-[center_30%]",
     layout: "media-left"
   },
   {
     id: "biz-gov",
-    discipline: "Government Advisory & Sovereign Stakeholder Engagement",
-    brandName: "GOVADV",
+    discipline: "Government Advisory & Institutional Engagement",
+    brandName: "GovAdv",
     brandRoute: "/business-group/govadv",
-    domain: "Strategic Consultation & Institutional Liaison",
-    headline: "Navigating institutional landscapes and advancing strategic public-private objectives.",
+    domain: "Strategic Advisory & Stakeholder Relationships",
+    headline: "Navigating institutions and building enduring public-private stakeholder relationships.",
     description:
-      "GovAdv supports domestic and international organizations in understanding and engaging Indonesia's institutional landscape. Drawing upon deep experience with national ministries, state secretariats, and diplomatic envoys, GovAdv facilitates dialogue with discretion, context, and institutional trust.",
+      "GovAdv supports domestic and international organizations in understanding and engaging Indonesia's institutional landscape. Drawing upon extensive experience with ministries, state bodies, and diplomatic envoys, GovAdv fosters trusted stakeholder relationships and constructive policy dialogue.",
     deliverables: [
-      "Strategic institutional consultation and stakeholder mapping",
-      "Public-sector regulatory analysis and inter-ministerial liaison",
-      "Carefully facilitated introductions and public-private alliances",
-      "Discreet multi-stakeholder dialogue and bilateral accord staging"
+      "Strategic government advisory and institutional consultation",
+      "Public-sector landscape assessment and stakeholder mapping",
+      "Facilitated introductions and public-private partnership alignment",
+      "Discreet multi-stakeholder dialogue and forum coordination"
     ],
     photo: govPhoto,
-    photoCaption: "Sovereign Plenary Protocol and Inter-Ministerial Conclaves",
+    photoCaption: "Indonesian Government Officials Attending Institutional Policy Forum",
+    imgPosition: "object-[center_20%]",
     layout: "media-right"
   },
   {
     id: "biz-culinary",
-    discipline: "Executive Hospitality & Artisanal Culinary Solutions",
-    brandName: "ENCHANTÉE KITCHEN",
+    discipline: "Food & Beverage Hospitality Solutions",
+    brandName: "Enchantée Kitchen",
     brandRoute: "/business-group/enchante",
-    domain: "Hospitality & Bespoke Dining",
-    headline: "Thoughtfully prepared culinary products and bespoke catering for high-profile assemblies.",
+    domain: "Culinary Craft & Bespoke Catering",
+    headline: "Thoughtfully prepared culinary products and refined catering for executive and private occasions.",
     description:
-      "Enchantée Kitchen creates refined culinary offerings, tailored banquets, and hospitality management for corporate assemblies, diplomatic galas, and private institutional gatherings. Every menu is developed with attention to flavour, presentation, and the dignified character of the occasion.",
+      "Enchantée Kitchen creates crafted food and beverage selections, tailored menus, and attentive catering service for corporate assemblies, executive dining, social celebrations, and private gatherings—developed with constant focus on flavour and presentation.",
     deliverables: [
       "Corporate dining and executive conference catering",
-      "Curated culinary products and bespoke tasting menus",
-      "Diplomatic reception hospitality staffing and decorum",
-      "Tailored banquets, canapé bars, and VIP service"
+      "Curated culinary products and bespoke menus",
+      "Private and social occasion hospitality service",
+      "Distinctive presentation and tailored banquet dining"
     ],
     photo: culinaryPhoto,
-    photoCaption: "Enchantée Kitchen Artisanal Culinary Catering & Executive Dining",
+    photoCaption: "Enchantée Kitchen Artisanal Culinary Offerings & Executive Dining",
     imgPosition: "object-[center_45%]",
     layout: "media-left"
   },
   {
     id: "biz-broadcast",
-    discipline: "Creative Broadcast & 4K Cinema Scenography",
-    brandName: "DNA STUDIO",
+    discipline: "Digital Content & Creative Production",
+    brandName: "DNA Studio",
     brandRoute: "/business-group/dna-studio",
-    domain: "Broadcast Media & Virtual Telepresence",
-    headline: "Cinema-grade live broadcast telecasts, leader dialogues, and audited hybrid AGMs.",
+    domain: "Multimedia Production & Brand Storytelling",
+    headline: "Studio podcasts, creative campaigns, video productions, and engaging digital content.",
     description:
-      "Headquartered at Sudirman Park in Central Jakarta, DNA Studio is TSA's dedicated media engineering soundstage. We engineer 4K multi-camera telecasts, virtual AGM electronic voting systems, live satellite uplinks, and syndicated thought leadership forums viewed across the ASEAN corridor.",
+      "Headquartered at Sudirman Park in Central Jakarta, DNA Studio is TSA's digital content and creative production house. We conceptualize and produce executive podcasts, multi-camera video storytelling, and editorial visual assets designed to extend reach and elevate brand narratives.",
     deliverables: [
-      "4K multi-camera live broadcast switching and telepresence feeds",
-      "Audited hybrid AGM electronic proxy voting architecture",
-      "Leader dialogue broadcast curation and digital distribution",
-      "Kinetic soundstage lighting, acoustic scenography, and LED arrays"
+      "Digital content strategy and campaign video production",
+      "Executive podcast recording and interview series",
+      "Multi-camera directing, editing, and post-production",
+      "Creative visual direction for events and brand communications"
     ],
     photo: broadcastPhoto,
-    photoCaption: "DNA Studio 4K Broadcast Suite and Telecast Soundstage",
+    photoCaption: "DNA Studio Executive Podcast and Digital Content Production Suite",
+    imgPosition: "object-[center_25%]",
     layout: "media-right"
   }
 ];
@@ -129,7 +159,7 @@ export default function LandingBusiness({ navigateTo }) {
               Our Business.
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#334155] leading-relaxed font-normal">
-              While our brands identify who operates inside the TSA network, our business areas define what the ecosystem delivers across industries. Each division translates specialized domain authority into measurable outcomes.
+              While our specialized entities define who operates within the TSA ecosystem, our six core business capabilities reflect what we deliver—uniting technology, event management, brand activation, government advisory, audience curation, and sustainable marketing impact.
             </p>
           </div>
         </div>
@@ -185,23 +215,25 @@ export default function LandingBusiness({ navigateTo }) {
               </div>
             </div>
 
-            {/* Right Column: Authentic TSA Event Photography */}
+            {/* Right Column: Visual Composition Representing All Five Business Groups */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-lg overflow-hidden border border-[#E2E8F0] bg-[#071731] aspect-[16/10] sm:aspect-[16/11] shadow-sm group">
-                <img
-                  src={tsaHoldingTeamPhoto}
-                  alt="PT Tricatha Sempiternal Asia Executive Secretariat Team at APPMBGI National Summit 2026"
-                  className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/70 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 text-[11px] sm:text-xs font-mono text-slate-200 bg-[#071731]/85 px-3 py-1.5 rounded border border-white/10 flex items-center justify-between">
-                  <span>PT Tricatha Sempiternal Asia</span>
-                  <span className="text-slate-300">Executive Secretariat</span>
-                </div>
-              </div>
+              <BusinessGroupOverviewComposition onNavigate={handleBrandClick} />
             </div>
 
+          </div>
+
+          {/* Updated Core Business Capabilities Matrix (6 Capabilities) */}
+          <div className="pt-8 sm:pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {CORE_BUSINESS_CAPABILITIES.map((cap) => (
+              <div key={cap.title} className="space-y-1.5 border-t border-[#071731]/15 pt-3.5">
+                <h4 className="font-heading font-bold text-[#071731] text-sm sm:text-base tracking-tight">
+                  {cap.title}
+                </h4>
+                <p className="font-sans text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  {cap.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -262,19 +294,22 @@ export default function LandingBusiness({ navigateTo }) {
                   </div>
                 </div>
 
-                {/* Major Photography Column */}
+                {/* Major Visual Column */}
                 <div
                   className={`lg:col-span-6 ${isMediaRight ? "lg:order-2" : "lg:order-1"
                     }`}
                 >
                   <div className="relative rounded-lg overflow-hidden border border-[#E2E8F0] bg-[#071731] aspect-[16/10] sm:aspect-[16/11] shadow-sm group">
-                    <img
-                      src={chapter.photo}
-                      alt={chapter.photoCaption}
-                      className={`w-full h-full object-cover ${chapter.imgPosition || "object-center"} group-hover:scale-102 transition-transform duration-700`}
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/60 via-transparent to-transparent pointer-events-none" />
+                    {chapter.useTechCollage ? (
+                      <TechCollageShowcase className="w-full h-full" />
+                    ) : (
+                      <img
+                        src={chapter.photo}
+                        alt={chapter.photoCaption}
+                        className={`w-full h-full object-cover ${chapter.imgPosition || "object-center"} group-hover:scale-102 transition-transform duration-700`}
+                        loading="lazy"
+                      />
+                    )}
                   </div>
                 </div>
               </div>

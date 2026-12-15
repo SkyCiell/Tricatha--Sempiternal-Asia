@@ -1,31 +1,32 @@
 import React, { useState } from "react";
 import { ArrowUpRight, ArrowRight, Video, Megaphone, Scale, Terminal, UtensilsCrossed, Check, MapPin, Award } from "lucide-react";
 import { businessGroupData } from "../data/tsaData";
+import TechCollageShowcase from "./TechCollageShowcase";
 
-const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
 const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
-const plenaryPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
-const aseanPhoto = "/events/empowering-women-in-politics/imgi_19_60c211_600816d64c9040f68eaf588049381e0e~mv2.jpg";
-const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
+const plenaryPhoto = "/brands/gov-adv/govadv.jpg";
+const studioPhoto = "/brands/dna-studio/dna-podcast.jpg";
+const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 
 const iconMap = {
-  "TSA TECH": Terminal,
-  ENCHANTE: UtensilsCrossed,
-  "DNA STUDIO": Video,
+  "GovAdv IT & Technology": Terminal,
+  "Enchantée Kitchen": UtensilsCrossed,
+  "DNA Studio": Video,
   GWI: Megaphone,
-  GOADV: Scale
+  GovAdv: Scale
 };
 
 const visualMap = {
-  "TSA TECH": {
-    photo: techPhoto,
-    caption: "Purpose-Built Technology for Mission-Critical Operations",
-    venue: "Indonesian Law Enforcement Agencies",
+  "GovAdv IT & Technology": {
+    useTechCollage: true,
+    photo: "/final-photos/brands/technology/TSAIT.jpeg",
+    caption: "Purpose-Built Software & Mission-Critical Systems",
+    venue: "Enterprise & Institutional Workloads",
     statLabel: "Track Record",
     statValue: "Delivered Since 2018",
     route: "/business-group/tsa-tech"
   },
-  ENCHANTE: {
+  "Enchantée Kitchen": {
     photo: culinaryPhoto,
     caption: "Thoughtfully Prepared Culinary Products & Catering",
     venue: "Corporate, Social & Private Occasions",
@@ -33,26 +34,26 @@ const visualMap = {
     statValue: "Corporate, Social & Private",
     route: "/business-group/enchante"
   },
-  "DNA STUDIO": {
-    photo: aseanPhoto,
-    caption: "4K Broadcast Suite & Telecast Command",
+  "DNA Studio": {
+    photo: studioPhoto,
+    caption: "Digital Content & Creative Production Studio",
     venue: "Sudirman Park · Central Jakarta",
-    statLabel: "Broadcasting Reach",
+    statLabel: "Content Reach",
     statValue: "2.4M+ Syndicated Viewers",
     route: "/business-group/dna-studio"
   },
   GWI: {
     photo: gwiPhoto,
-    caption: "Bringing the Right Audience to the Right Experience",
-    venue: "National & International Conferences · Business-Matching Forums",
+    caption: "Turnkey MICE, Exhibitions & Brand Activation",
+    venue: "Fairmont Jakarta · Commercial MICE",
     statLabel: "Target Audience Network",
     statValue: "20,000+ Curated Contacts",
     route: "/business-group/gwi"
   },
-  GOADV: {
+  GovAdv: {
     photo: plenaryPhoto,
     caption: "Navigating Institutions, Advancing Strategic Objectives",
-    venue: "Government Ministries, Public Institutions & Diplomatic Communities",
+    venue: "Ministries, Public Institutions & Diplomatic Communities",
     statLabel: "Engagement Scope",
     statValue: "Discretion & Institutional Trust",
     route: "/business-group/govadv"
@@ -63,7 +64,7 @@ export default function BusinessGroupSection({ navigateTo }) {
   const [activeUnitId, setActiveUnitId] = useState("tsa-tech");
 
   const activeUnit = businessGroupData.find((u) => u.id === activeUnitId) || businessGroupData[0];
-  const activeVisual = visualMap[activeUnit.code] || visualMap["TSA TECH"];
+  const activeVisual = visualMap[activeUnit.code] || visualMap["GovAdv IT & Technology"];
   const ActiveIcon = iconMap[activeUnit.code] || Terminal;
 
   const handleConsult = () => {
@@ -230,12 +231,16 @@ export default function BusinessGroupSection({ navigateTo }) {
             {/* Block 2: Right Visual Pillar - Verified Facility & Production Scenography (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="relative rounded-lg overflow-hidden border border-[#CBD5E1] bg-[#071731] aspect-[4/3] sm:aspect-[16/11] shadow-lg group">
-                <img
-                  src={activeVisual.photo}
-                  alt={activeUnit.fullName}
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/90 via-[#071731]/30 to-transparent pointer-events-none" />
+                {activeVisual.useTechCollage ? (
+                  <TechCollageShowcase className="w-full h-full" />
+                ) : (
+                  <img
+                    src={activeVisual.photo}
+                    alt={activeUnit.fullName}
+                    className="w-full h-full object-cover object-[center_25%] group-hover:scale-102 transition-transform duration-700"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/85 via-[#071731]/20 to-transparent pointer-events-none" />
 
                 {/* Floating Venue Badge */}
                 <div className="absolute top-3.5 left-3.5 flex items-center gap-2">

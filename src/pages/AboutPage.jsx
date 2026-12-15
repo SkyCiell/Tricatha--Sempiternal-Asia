@@ -63,7 +63,7 @@ export default function AboutPage({ navigateTo }) {
     {
       period: "2023 – 2024",
       milestone: "DNA Studio Broadcast Center & Holding Expansion",
-      detail: "Commissioned the dedicated 4K multi-camera soundstage at Sudirman Park, unifying broadcast telepresence, GWI civic activations, and GOADV state relations.",
+      detail: "Commissioned the dedicated 4K multi-camera soundstage at Sudirman Park, unifying broadcast telepresence, GWI civic activations, and GovAdv state relations.",
       photo: "/milestones/milestone-3.jpg"
     },
     {

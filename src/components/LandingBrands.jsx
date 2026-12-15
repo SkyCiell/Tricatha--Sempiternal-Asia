@@ -1,38 +1,40 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import ModalCards from "./ui/modal-cards";
+import TechCollageShowcase from "./TechCollageShowcase";
 
 const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
 const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
 const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
-const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
-const govAdvPhoto = "/final-photos/brands/gov-adv/GoADV.jpeg";
+const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
+const govAdvPhoto = "/brands/gov-adv/govadv.jpg";
 
 const BRANDS = [
   {
-    id: "tsa-tech",
-    name: "TSA IT & Technology",
+    id: "goadv",
+    name: "GovAdv IT & Technology",
     logo: "/brands/tsa-emblem.png",
-    logoAlt: "TSA IT & Technology Official Emblem",
-    discipline: "Mission-Critical Systems",
-    tagline: "Purpose-Built Technology for Mission-Critical Operations",
-    summary: "Secure digital infrastructure and tactical command systems for Indonesian Law Enforcement Agencies.",
+    logoAlt: "GovAdv IT & Technology Official Emblem",
+    discipline: "IT & Technology",
+    tagline: "Purpose-Built Software & Systems for Enterprise Operations",
+    summary: "Custom software products, digital platforms, monitoring dashboards, and resilient technology architecture.",
     fullDescription:
-      "Since 2018, TSA’s IT & Technology division has delivered specialized digital software, situational command coordination, and secure information platforms for Indonesian Law Enforcement Agencies. The division provides dependable technology infrastructure designed to operate under strict protocol, security covenants, and operational rigor.",
+      "Since 2018, GovAdv IT & Technology has designed and delivered software products, digital platforms, monitoring dashboards, and resilient technology architecture—providing reliable, purpose-built systems tailored to demanding enterprise and institutional operations.",
     deliverables: [
-      "Law enforcement digital platforms and operational coordination",
-      "Secure public-sector information architecture and system integration",
-      "Operational coordination and situational decision support",
-      "Resilient mission-critical technology infrastructure"
+      "Purpose-built software products and enterprise platforms",
+      "Digital platforms and monitoring dashboards",
+      "Custom application engineering",
+      "Enterprise system integration"
     ],
     metrics: [
       { label: "Track Record", value: "Since 2018" },
-      { label: "Domain Focus", value: "Law Enforcement" },
-      { label: "Security Covenants", value: "Classified-Grade" }
+      { label: "Core Focus", value: "Software & Systems" },
+      { label: "Reliability", value: "Enterprise-Ready" }
     ],
-    route: "/business-group/tsa-tech",
+    route: "/business-group/goadv",
     photo: techPhoto,
-    photoAlt: "TSA IT & Technology Mission-Critical Systems Architecture",
+    renderMedia: () => <TechCollageShowcase variant="card" />,
+    photoAlt: "GovAdv IT & Technology Software Products and Systems",
     gridSpan: "col-span-1 md:col-span-3 lg:col-span-7",
     heightClass: "h-[320px] sm:h-[360px] lg:h-[400px]",
     imgPosition: "object-center"
@@ -40,74 +42,74 @@ const BRANDS = [
   {
     id: "gwi",
     name: "GWI",
-    logo: null, // Note: GWI logo asset missing from repository
+    logo: null,
     logoAlt: "GWI Logo",
-    discipline: "MICE & Commercial Expositions",
+    discipline: "MICE, Exhibitions & Brand Activation",
     tagline: "Bringing the Right Audience to the Right Experience",
-    summary: "National summits, multilateral trade expos, and curated audience mobilization across Southeast Asia.",
+    summary: "Turnkey event management, commercial MICE conferences, trade exhibitions, and audience-driven brand activations.",
     fullDescription:
-      "Delivered through Gema Waskita Interaktifa, TSA manages large-scale international conferences, multi-hall commercial trade expositions, and strategic engagements. Backed by a verified multi-sector audience database of more than 20,000 contacts, GWI curates the right delegates, ministers, and buyers into the room.",
+      "Delivered through Gema Waskita Interaktifa (GWI), TSA executes national and international conferences, commercial trade exhibitions, corporate gatherings, and brand activations. Supported by a multisector database of over 20,000 contacts, GWI connects the right decision-makers, partners, and audiences with measurable impact.",
     deliverables: [
-      "Multi-hall spatial floor architecture and turnkey booth logistics",
-      "National and international plenary agendas with keynote curation",
-      "B2B buyer-seller matchmaking salons and hosted buyer management",
-      "Curated audience mobilization across sovereign and commercial sectors"
+      "Turnkey event management and commercial MICE delivery",
+      "Multi-hall exhibitions, trade expos, and pavilion logistics",
+      "Brand activation concepts and experiential campaigns",
+      "Audience curation, business-matching, and delegate mobilization"
     ],
     metrics: [
       { label: "Audience Network", value: "20,000+ Contacts" },
       { label: "Execution Standard", value: "National & Global" },
-      { label: "Flagship Format", value: "B2B Trade Expos" }
+      { label: "Core Focus", value: "MICE & Activation" }
     ],
     route: "/business-group/gwi",
     photo: gwiPhoto,
-    photoAlt: "GWI Strategic Event Management and Multilateral Summits",
+    photoAlt: "Thales–KADIN Indonesia's Innovation Day commercial MICE delegates networking at Fairmont Jakarta",
     gridSpan: "col-span-1 md:col-span-3 lg:col-span-5",
     heightClass: "h-[320px] sm:h-[360px] lg:h-[400px]",
-    imgPosition: "object-[center_35%]"
+    imgPosition: "object-[center_30%]"
   },
   {
     id: "govadv",
     name: "GovAdv",
-    logo: null, // Note: GovAdv logo asset missing from repository
+    logo: null,
     logoAlt: "GovAdv Logo",
     discipline: "Government Advisory",
     tagline: "Navigating Institutions, Advancing Strategic Objectives",
-    summary: "Institutional consultation, regulatory analysis, and public-private strategic dialogue.",
+    summary: "Institutional engagement, regulatory insight, and strategic stakeholder relationships anchored in discretion and trust.",
     fullDescription:
-      "GovAdv supports domestic and international organizations in understanding and engaging Indonesia's institutional landscape. Drawing upon deep experience with national ministries, state secretariats, and diplomatic envoys, GovAdv facilitates dialogue with discretion, context, and institutional trust.",
+      "GovAdv supports domestic and international organizations in understanding and engaging Indonesia's institutional landscape. Drawing upon extensive experience with ministries, public agencies, diplomatic missions, and industry leaders, GovAdv facilitates constructive dialogue and strategic stakeholder relationships.",
     deliverables: [
-      "Strategic institutional consultation and stakeholder mapping",
-      "Public-sector regulatory analysis and inter-ministerial liaison",
-      "Carefully facilitated introductions and public-private alliances",
-      "Discreet multi-stakeholder dialogue and bilateral accord staging"
+      "Strategic government advisory and institutional engagement",
+      "Stakeholder mapping and public-sector landscape guidance",
+      "Facilitated introductions and public-private partnership building",
+      "Discreet multi-stakeholder dialogue and forum alignment"
     ],
     metrics: [
       { label: "Sector Scope", value: "Public & Diplomatic" },
       { label: "Operating Standard", value: "Institutional Trust" },
-      { label: "Engagement", value: "Bilateral Dialogue" }
+      { label: "Engagement", value: "Stakeholder Alignment" }
     ],
     route: "/business-group/govadv",
     photo: govAdvPhoto,
-    photoAlt: "GovAdv Sovereign Government Advisory and Institutional Liaison",
+    photoAlt: "Indonesian government officials attending an institutional policy forum",
     gridSpan: "col-span-1 md:col-span-2 lg:col-span-4",
     heightClass: "h-[280px] sm:h-[320px] lg:h-[350px]",
-    imgPosition: "object-center"
+    imgPosition: "object-[center_20%]"
   },
   {
     id: "enchante",
     name: "Enchantée Kitchen",
     logo: "/brands/enchante/enchante-kitchen-logo.jpg",
     logoAlt: "Enchantée Kitchen Official Logo",
-    discipline: "Executive Hospitality",
+    discipline: "Food & Beverage",
     tagline: "Thoughtfully Prepared, Distinctively Presented",
-    summary: "Artisanal culinary curation and tailored banquets for diplomatic assemblies and state occasions.",
+    summary: "Curated culinary offerings, refined banquets, and executive catering for corporate, social, and private occasions.",
     fullDescription:
-      "Enchantée Kitchen creates refined culinary offerings, tailored banquets, and hospitality management for corporate assemblies, diplomatic galas, and private institutional gatherings. Every menu is developed with attention to flavour, presentation, and the dignified character of the occasion.",
+      "Enchantée Kitchen creates crafted food and beverage products, bespoke menus, and attentive catering service for corporate assemblies, executive hospitality, and private gatherings. Every dish is developed with care for flavour, presentation, and the occasion it serves.",
     deliverables: [
       "Corporate dining and executive conference catering",
-      "Curated culinary products and bespoke tasting menus",
-      "Diplomatic reception hospitality staffing and decorum",
-      "Tailored banquets, canapé bars, and VIP service"
+      "Curated culinary products and bespoke menus",
+      "Private and social occasion hospitality service",
+      "Thoughtful presentation and tailored banquet dining"
     ],
     metrics: [
       { label: "Occasions Served", value: "Corporate & Social" },
@@ -124,30 +126,30 @@ const BRANDS = [
   {
     id: "dna-studio",
     name: "DNA Studio",
-    logo: null, // Note: DNA Studio logo asset missing from repository
+    logo: null,
     logoAlt: "DNA Studio Logo",
-    discipline: "Broadcast & 4K Cinema",
-    tagline: "Creative Broadcast & 4K Cinema Production Suite",
-    summary: "Multi-camera broadcast soundstage producing leader dialogues, hybrid AGMs, and syndicated telecasts.",
+    discipline: "Digital Content & Creative Production",
+    tagline: "Creative Production & Multimedia Storytelling",
+    summary: "In-house studio producing digital content, executive podcasts, video series, and creative multimedia assets.",
     fullDescription:
-      "Headquartered at Sudirman Park in Central Jakarta, DNA Studio is TSA's dedicated media engineering soundstage. We engineer 4K multi-camera telecasts, virtual AGM electronic voting systems, live satellite uplinks, and syndicated thought leadership forums viewed across the ASEAN corridor.",
+      "Headquartered at Sudirman Park in Central Jakarta, DNA Studio is TSA's digital content and creative production house. We direct and produce executive podcasts, leader interviews, multi-camera video content, campaign visuals, and editorial multimedia built to engage modern audiences.",
     deliverables: [
-      "4K multi-camera live broadcast switching and telepresence feeds",
-      "Audited hybrid AGM electronic proxy voting architecture",
-      "Leader dialogue broadcast curation and digital distribution",
-      "Kinetic soundstage lighting, acoustic scenography, and LED arrays"
+      "Digital content creation and multimedia campaign production",
+      "Executive podcast recording and video interview series",
+      "Multi-camera directing, editing, and post-production",
+      "Creative visual direction for events and brand storytelling"
     ],
     metrics: [
-      { label: "Syndicated Views", value: "2.4M+ Viewers" },
-      { label: "Production Suite", value: "4K Cinema Rig" },
+      { label: "Audience Reach", value: "2.4M+ Viewers" },
+      { label: "Production Suite", value: "4K Studio Rig" },
       { label: "Location", value: "Sudirman Park, Jakarta" }
     ],
     route: "/business-group/dna-studio",
     photo: broadcastPhoto,
-    photoAlt: "DNA Studio 4K Broadcast Scenography and Soundstage",
+    photoAlt: "DNA Studio Executive Podcast Recording and Creative Content Production Suite",
     gridSpan: "col-span-1 md:col-span-2 lg:col-span-4",
     heightClass: "h-[280px] sm:h-[320px] lg:h-[350px]",
-    imgPosition: "object-center"
+    imgPosition: "object-[center_25%]"
   }
 ];
 

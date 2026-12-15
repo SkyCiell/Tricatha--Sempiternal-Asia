@@ -5,7 +5,7 @@ export const companyInfo = {
   heroHeadline: "WE CREATE EVENTS\nTHAT MOVE PEOPLE.",
   heroSubtitle: "PT Tricatha Sempiternal Asia is a premier event organizer and business event company in Jakarta. We deliver end-to-end event strategy, monumental trade exhibitions, government plenaries, and high-stakes corporate experiences across Southeast Asia.",
   introHeadline: "WE TURN IDEAS INTO EXPERIENCES.",
-  introDescription: "PT Tricatha Sempiternal Asia is an Indonesian multidisciplinary company delivering integrated solutions across technology, event management, government advocacy, food and beverage, and digital content production. Through our specialized business units, we combine strategic insight, creative thinking, technical expertise, and trusted networks to help organizations navigate challenges, activate opportunities, and achieve meaningful, sustainable impact.",
+  introDescription: "Powered by resourcefulness, integrity, and multidisciplinary expertise, TSA draws on its experience and carefully cultivated network to connect the right people, resources, and opportunities while delivering sustainable and measurable marketing impact.",
   address: "Sudirman Park Apartment, Jl. KH. Mas Mansyur Kav. 35, Karet Tengsin, Tanah Abang, Jakarta Pusat, DKI Jakarta, Indonesia",
   email: "de@sempiternalasia.com",
   phone: "+62-812-1000-784",
@@ -26,72 +26,85 @@ export const companyInfo = {
   ]
 };
 
-// 8 Core Capabilities (Strictly NO decorative numbering)
+// Core Capabilities (6 Core Business Group Capabilities)
 export const coreCapabilities = [
   {
     id: "event-management",
     title: "Event Management",
     category: "Turnkey Operations",
-    shortDesc: "End-to-end management of large-scale corporate assemblies, stakeholder summits, and institutional functions with flawless timing and operational discipline.",
+    shortDesc: "End-to-end delivery of commercial MICE programs, exhibitions, conferences, and stakeholder assemblies with disciplined operational execution.",
     deliverables: [
       "Master Event Blueprint & Run-Down Architecture",
-      "Vendor & Venue Coordination Across Tier-1 Facilities",
-      "VVIP Guest Protocol & Security Escort Coordination",
-      "Real-Time Command Center & Technical Troubleshooting"
+      "Multi-Hall Commercial Exhibitions & Plenary Production",
+      "Vendor, Venue & Speaker Logistics Management",
+      "Real-Time Command Center & On-Ground Coordination"
     ],
-    image: "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg"
+    image: "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg"
   },
   {
-    id: "exhibition-expo",
-    title: "Exhibition & Expo",
-    category: "Commercial & Trade MICE",
-    shortDesc: "Turnkey exhibition architecture, pavilion design, floor traffic engineering, and commercial matchmaking for multi-hall domestic and international expos.",
+    id: "brand-activation",
+    title: "Brand Activation",
+    category: "Experiential & Engagement",
+    shortDesc: "Purpose-built experiential engagements, product showcases, and creative brand storytelling designed to drive memorable audience participation.",
     deliverables: [
-      "Multi-Hall Spatial Scenography & Booth Construction",
-      "B2B Buyer-Seller Matchmaking & Hosted Buyer Lounges",
-      "Automated Visitor Registration & Digital Badge Telemetry",
-      "Sponsorship Packaging & Commercial Partner Management"
+      "Experiential Brand Pop-Ups & Interactive Showcases",
+      "B2B & Consumer Engagement Programming",
+      "Spatial Scenography & Creative Content Production",
+      "Post-Event Amplification via DNA Studio Media"
     ],
-    image: "/events/indonesia-europe-investment-summit-2023/photo-2.jpg"
+    image: "/events/thales-kadin-innovation-day/photo-21.jpg"
   },
   {
-    id: "conference-forum",
-    title: "Conference & Forum",
-    category: "Knowledge & Plenary Summits",
-    shortDesc: "High-impact keynote plenaries, parallel breakout sessions, speaker curation, and interactive digital engagement for international thought leadership.",
+    id: "government-advisory",
+    title: "Government Advisory",
+    category: "Institutional Relations",
+    shortDesc: "Strategic public-sector advisory, institutional engagement, stakeholder mapping, and discreet public-private dialogue facilitated with context and integrity.",
     deliverables: [
-      "Program & Agenda Curation with International Keynotes",
-      "Simultaneous Interpretation & Multi-Lingual Headset Audio",
-      "Interactive Q&A Telemetry & Live Polling Systems",
-      "Speaker Management & Thought Leadership Curation"
+      "Institutional & Regulatory Stakeholder Mapping",
+      "Public-Private Strategic Alignment & Dialogues",
+      "Diplomatic & Inter-Agency Engagement Coordination",
+      "Confidential Protocol & Executive Briefings"
     ],
-    image: "/events/empowering-women-in-politics/imgi_20_60c211_f26a2b254b964e38b7f382b39fea200a~mv2.jpg"
+    image: "/brands/gov-adv/govadv.jpg"
   },
   {
-    id: "government-institutional",
-    title: "Government & Institutional Events",
-    category: "Sovereign & Diplomatic Protocol",
-    shortDesc: "Inter-ministerial plenaries, diplomatic bilateral dialogues, and public affairs forums requiring security-cleared protocol and head-of-state decorum.",
+    id: "it-technology",
+    title: "IT & Technology",
+    category: "Mission-Critical Systems",
+    shortDesc: "Purpose-built software products, custom digital interfaces, operational dashboards, and resilient technology solutions built for institutional environments.",
     deliverables: [
-      "Security-Cleared Protocol & Precedence Management",
-      "Bilateral Accord Signing Ceremonies & Press Plenary",
-      "Inter-Ministerial Liaison & State Agency Coordination",
-      "Encrypted Communication & High-Security Venue Logistics"
+      "Custom Enterprise Software & Application Interfaces",
+      "HELP Dashboard System & Operational Analytics",
+      "Secure Information Management & Architecture",
+      "Enterprise Systems Integration & Maintenance"
     ],
-    image: "/events/book-launching-restorative-justice/cover.jpg"
+    image: "/final-photos/brands/technology/TSAIT.jpeg"
   },
   {
-    id: "corporate-events",
-    title: "Corporate Events",
-    category: "Enterprise Milestone Experiences",
-    shortDesc: "Annual general meetings, brand inaugurations, partner galas, and executive leadership retreats designed to reinforce corporate prestige.",
+    id: "audience-curation",
+    title: "Audience Curation & Trusted Networks",
+    category: "Strategic Connectivity",
+    shortDesc: "Connecting decision-makers, industry leaders, and key stakeholders through curated audience sourcing and an organically cultivated multisector network.",
     deliverables: [
-      "Annual General Meetings (AGM) with Audited Voting Tech",
-      "Flagship Product & Brand Unveiling Experiences",
-      "Executive Gala Dinners & Award Ceremonies",
-      "Corporate Milestone & Anniversary Productions"
+      "20,000+ Multi-Sector Curated Contact Network",
+      "Hosted Buyer & Executive Matchmaking Programs",
+      "C-Suite & Institutional Delegate Mobilization",
+      "Targeted Partnership & Community Introductions"
     ],
-    image: "/events/illuminate-asia-exclusive-evening/imgi_22_60c211_75ae4abce2ba43cda20ee3ace7465e0b~mv2.jpg"
+    image: "/events/indonesia-europe-investment-summit-2023/photo-5.jpg"
+  },
+  {
+    id: "sustainable-marketing-impact",
+    title: "Sustainable Marketing Impact",
+    category: "Long-Term Value",
+    shortDesc: "Integrating strategic resourcefulness, creative production, and measurable audience engagement so every activation delivers enduring brand equity and ROI.",
+    deliverables: [
+      "Objective-Driven Campaign & Event Strategy",
+      "Cross-Unit Ecosystem Integration for Maximum Reach",
+      "Measurable Participation & Engagement Telemetry",
+      "Continuous Digital Content & Media Amplification"
+    ],
+    image: "/brands/dna-studio/dna-podcast.jpg"
   }
 ];
 
@@ -148,7 +161,7 @@ export const featuredProjects = [
     name: "APPMBGI National Summit 2026",
     category: "National Industry Summit & MICE",
     year: "2026",
-    location: "Jakarta Convention Center (JCC), Senayan",
+    location: "TSA Headquarters Function Hall",
     image: "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg",
     shortDesc: "Indonesia's benchmark downstream mineral industry summit uniting sovereign refining consortiums, ministerial policymakers, and strategic international investors.",
     role: "Full turnkey event management, spatial floor architecture, plenary keynote staging, VVIP protocol decorum, and curated B2B matchmaking lounges.",
@@ -193,7 +206,7 @@ export const featuredProjects = [
     overview: "Orchestrated head-of-state diplomatic forum gathering 18 ministerial delegations from across the Southeast Asian corridor. Managed bilateral negotiation rooms, simultaneous translation infrastructure, and sovereign reception protocols with zero margin for error.",
     gallery: [
       "/events/book-launching-restorative-justice/cover.jpg",
-      "/events/book-launching-restorative-justice/photo-1.jpg",
+      "/events/book-launching-restorative-justice/photo-4.jpg",
       "/events/book-launching-restorative-justice/photo-2.jpg"
     ]
   },
@@ -203,16 +216,16 @@ export const featuredProjects = [
     category: "Government Institutional Conference",
     year: "2024",
     location: "The Ritz-Carlton Jakarta, Mega Kuningan",
-    image: "/events/thales-kadin-innovation-day/cover.jpg",
+    image: "/brands/gov-adv/govadv.jpg",
     shortDesc: "An executive sovereign assembly convening public sector directors general, ministry secretaries, and systems architects to deliberate national digital governance and digital sovereignty.",
     role: "Strategic agenda curation, high-level panel facilitation, plenary scenography, real-time executive telemetry setup, and inter-agency working group logistics.",
     scope: "Inter-Ministerial Liaison · Stage Scenography · Real-Time Executive Telemetry",
     impact: "14 Participating Ministries · 850 Executive Delegates · Zero-Downtime Session Execution",
     overview: "High-level state convention convening directors general, ministry secretaries, and systems architects to deliberate digital sovereignty, sovereign cloud governance, and inter-agency data integration.",
     gallery: [
-      "/events/thales-kadin-innovation-day/cover.jpg",
-      "/events/thales-kadin-innovation-day/photo-1.jpg",
-      "/events/thales-kadin-innovation-day/photo-2.jpg"
+      "/brands/gov-adv/govadv.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/GF_1_176.jpg",
+      "/events/Cyber Awareness & Range Training KEMENHAM/DSC00536.jpg"
     ]
   },
   {
@@ -430,8 +443,8 @@ export const leadershipTeam = [
     division: "Executive Board",
     badge: "Chief Executive Officer",
     quote: "Bridging technological expertise, sovereign governance, and creative excellence to deliver innovative strategies and measurable impact across Asia.",
-    image: "/team/dina-e-saksono.png",
-    fallbackImage: "/team/dina-e-saksono.png",
+    image: "/team/Dina.jpeg",
+    fallbackImage: "/team/Dina.jpeg",
     bio: "Dina Ernawati Saksono is the Chief Executive Officer of PT Tricatha Sempiternal Asia, leading the company’s strategic direction, business development, and multidisciplinary operations. She directly oversees TSA’s principal portfolios, including Gema Waskita Interaktifa, GovAdv, and DNA Studio, bringing together technology, government advisory, event management, stakeholder engagement, and creative production within one integrated business ecosystem.\n\nWith nearly two decades of experience working alongside the U.S. Department of Justice–ICITAP, Dina has contributed to international law-enforcement capacity building, environmental and natural-resource protection, and initiatives addressing violence against women and children. She founded the HELP Dashboard System and Application, launched by the Indonesian Chief of Police in 2018, and has represented Indonesia at the International Association of Women Police Training Conference in Barcelona. Her contributions have also been recognized through two Certificates of Appreciation from the Office of the U.S. Attorney General. Today, she brings this depth of institutional experience, international exposure, and cross-sector connectivity to TSA’s leadership and client engagements.",
     mandateScope: "Strategic Direction · Business Development · Integrated Ecosystem"
   },
@@ -441,8 +454,8 @@ export const leadershipTeam = [
     division: "Technology & Engineering Division",
     badge: "Chief Technology Officer",
     quote: "Translating complex operational requirements into secure, scalable, and purpose-built digital architectures.",
-    image: "/team/r-januardy.png",
-    fallbackImage: "/team/r-januardy.png",
+    image: "/team/R.januardi.jpeg",
+    fallbackImage: "/team/R.januardi.jpeg",
     bio: "R. Januardy is the Chief Technology Officer of PT Tricatha Sempiternal Asia, responsible for shaping the company’s technology strategy and overseeing the development of its digital solutions. With expertise spanning digital technology, telecommunications, and systems engineering, he provides the technical leadership required to translate complex operational requirements into secure, scalable, and purpose-built systems.\n\nA graduate of Electrical Engineering with a specialization in Telecommunication Engineering from Brawijaya University, Januardy leads capabilities across software and hardware engineering, digital product management, data digitization, big-data analytics, and backend web and application development. His approach combines technical precision with practical business understanding, ensuring that TSA’s technology solutions remain reliable, relevant, and aligned with the institutional and operational needs of each client.",
     mandateScope: "Technology Strategy · Systems Engineering · Big-Data Analytics"
   },
@@ -452,8 +465,8 @@ export const leadershipTeam = [
     division: "Creative Direction & Activations",
     badge: "Creative Director & Activation Lead",
     quote: "Transforming strategic institutional concepts into memorable spatial narratives, soundstages, and experiential activations that command attention.",
-    image: "/team/joseph-saryuf.png",
-    fallbackImage: "/team/joseph-saryuf.png",
+    image: "/team/Joseph Saryuf.jpeg",
+    fallbackImage: "/team/Joseph Saryuf.jpeg",
     bio: "Joseph Saryuf is TSA’s Creative Director and Activation Lead, bringing more than 20 years of experience in brand activation, experiential marketing, and integrated creative communications. Throughout his career, he has transformed brand objectives into engaging audience experiences through strategic activation concepts, multidisciplinary creative development, and carefully coordinated implementation.\n\nHis portfolio spans consumer brands, lifestyle companies, and entertainment properties, supported by expertise in creative direction, production oversight, content development, audience-engagement design, and cross-functional team leadership. At TSA, Joseph leads the creative and activation process with a balance of imagination, commercial understanding, and operational discipline, ensuring that every concept remains distinctive, relevant, and executable.",
     mandateScope: "Brand Activation · Experiential Marketing · Creative Communications"
   },
@@ -463,8 +476,8 @@ export const leadershipTeam = [
     division: "Production & Multimedia Division",
     badge: "Production & Multimedia Specialist",
     quote: "Connecting creative ideas with technical production to deliver polished visual, digital, and audiovisual content.",
-    image: "/team/raditya-pratama.png",
-    fallbackImage: "/team/raditya-pratama.png",
+    image: "/team/Raditya Pratama.jpeg",
+    fallbackImage: "/team/Raditya Pratama.jpeg",
     bio: "Raditya Pratama is TSA’s Production and Multimedia Specialist, supporting the development and execution of visual, digital, and audiovisual materials across the company’s business units. His role connects creative ideas with technical production, helping transform concepts into polished content suitable for events, campaigns, digital platforms, and corporate communications.\n\nWorking across production and multimedia disciplines, Raditya contributes to the planning, development, and final presentation of each creative output. With attention to visual consistency, technical quality, and the intended audience experience, he helps ensure that TSA’s content is not only professionally produced but also aligned with each client’s identity, objectives, and communication requirements.",
     mandateScope: "Audiovisual Production · Digital Platforms · Corporate Communications"
   }
@@ -474,21 +487,21 @@ export const leadershipTeam = [
 export const businessGroupData = [
   {
     id: "tsa-tech",
-    code: "TSA TECH",
-    name: "TSA IT & TECHNOLOGY",
-    fullName: "TSA | IT & Technology",
+    code: "GovAdv IT & Technology",
+    name: "GovAdv IT & Technology",
+    fullName: "GovAdv IT & Technology | Digital Products & Systems",
     tagline: "Purpose-Built Technology for Mission-Critical Operations",
     badge: "IT & Technology",
-    description: "Since 2018, TSA’s IT and Technology division has delivered digital systems and technology solutions for Indonesian Law Enforcement Agencies. Its work is grounded in a practical understanding of institutional operations, security requirements, information management, and the complex environments in which public-sector technology must perform.",
+    description: "Since 2018, GovAdv IT & Technology has engineered software products, digital platforms, and resilient technology infrastructure for complex operational environments—delivering custom web applications, executive monitoring dashboards, and scalable enterprise integrations.",
     focusAreas: [
-      "Law Enforcement Digital Systems & Platforms",
-      "Secure Information Management & Integration",
-      "Mission-Critical Technology Infrastructure",
-      "Operational Coordination & Decision Support"
+      "Purpose-Built Software Products & Digital Platforms",
+      "Operational Monitoring Dashboards & Analytics UI",
+      "Secure Information Architecture & System Integration",
+      "Mission-Critical Enterprise Technology Infrastructure"
     ],
     metrics: [
       { label: "Track Record", value: "Since 2018" },
-      { label: "Domain Focus", value: "Law Enforcement" }
+      { label: "Core Focus", value: "Software & Systems" }
     ],
     anchorId: "unit-tsa-tech"
   },
@@ -496,35 +509,35 @@ export const businessGroupData = [
     id: "gwi",
     code: "GWI",
     name: "GWI",
-    fullName: "GWI | Event Management",
+    fullName: "GWI | Event Management & Brand Activation",
     tagline: "Bringing the Right Audience to the Right Experience",
-    badge: "Event Management & Experiential",
-    description: "Gema Waskita Interaktifa (GWI) is TSA’s event management and experiential division, delivering national and international conferences, corporate gatherings, business-matching programs, brand activations, and strategic engagements. We combine strategic planning, creative direction, and disciplined execution to transform each client’s objectives into a cohesive and professionally delivered experience.",
+    badge: "MICE, Exhibitions & Activation",
+    description: "Gema Waskita Interaktifa (GWI) leads TSA's event management, commercial MICE, exhibitions, and brand activation portfolio—combining spatial production, business-matching, and audience curation backed by a 20,000+ contact network.",
     focusAreas: [
-      "National & International Conferences",
-      "Corporate Gatherings & Strategic Engagements",
-      "Business-Matching & Curated Audience Programs",
-      "Brand Activations & Experiential Environments"
+      "Turnkey Event Management & Commercial MICE",
+      "National & International Exhibitions & Trade Expos",
+      "Brand Activation & Experiential Audience Engagement",
+      "Curated Business-Matching & Delegate Mobilization"
     ],
     metrics: [
       { label: "Audience Network", value: "20,000+ Contacts" },
-      { label: "Execution Standard", value: "National & Global" }
+      { label: "Execution Standard", value: "MICE & Exhibitions" }
     ],
     anchorId: "unit-gwi"
   },
   {
-    id: "goadv",
-    code: "GOADV",
-    name: "GOVADV",
+    id: "govadv",
+    code: "GovAdv",
+    name: "GovAdv",
     fullName: "GovAdv | Government Advisory",
     tagline: "Navigating Institutions, Advancing Strategic Objectives",
     badge: "Government Advisory",
-    description: "GovAdv is TSA’s government advisory and stakeholder-engagement division, supporting domestic and international organizations in understanding and navigating Indonesia’s institutional landscape. Its work draws upon extensive experience engaging government ministries, law enforcement agencies, public institutions, diplomatic communities, and private-sector stakeholders.",
+    description: "GovAdv is TSA’s government advisory and institutional engagement practice, supporting domestic and international organizations in building trusted stakeholder relationships, navigating regulatory environments, and facilitating constructive public-private dialogue.",
     focusAreas: [
-      "Strategic Consultation & Institutional Engagement",
-      "Stakeholder Mapping & Public Sector Analysis",
-      "Facilitated Introductions & Partnership Building",
-      "Discreet Multi-Stakeholder Dialogue & Policy Navigation"
+      "Government Advisory & Institutional Engagement",
+      "Strategic Stakeholder Mapping & Relationship Building",
+      "Public Policy Context & Regulatory Navigation",
+      "Discreet Multi-Stakeholder Dialogue Facilitation"
     ],
     metrics: [
       { label: "Sector Engagement", value: "Public & Diplomatic" },
@@ -534,12 +547,12 @@ export const businessGroupData = [
   },
   {
     id: "enchante",
-    code: "ENCHANTE",
-    name: "ENCHANTÉE KITCHEN",
+    code: "Enchantée Kitchen",
+    name: "Enchantée Kitchen",
     fullName: "Enchantée Kitchen | Food & Beverage",
     tagline: "Thoughtfully Prepared, Distinctively Presented",
     badge: "Food & Beverage",
-    description: "Enchantée Kitchen is TSA’s food and beverage division, creating thoughtfully prepared culinary products and catering experiences for corporate, social, and private occasions. Every offering is developed with attention to flavour, quality, presentation, and the character of the occasion it is intended to complement.",
+    description: "Enchantée Kitchen is TSA’s food and beverage division, creating thoughtfully prepared culinary offerings, bespoke menus, and tailored catering experiences for corporate assemblies, executive dining, social celebrations, and private occasions.",
     focusAreas: [
       "Corporate Dining & Executive Catering",
       "Social & Private Occasion Experiences",
@@ -554,21 +567,21 @@ export const businessGroupData = [
   },
   {
     id: "dna-studio",
-    code: "DNA STUDIO",
-    name: "DNA STUDIO",
-    fullName: "DNA STUDIO Creative Broadcast & Cinema",
-    tagline: "Creative Broadcast & 4K Cinema Production Suite",
-    badge: "Cinema & Broadcast",
-    description: "Headquartered at Sudirman Park in Central Jakarta, DNA STUDIO is TSA's dedicated 4K multi-camera broadcast facility. Producing executive leader dialogues, high-production corporate podcasts, and syndicated plenary live feeds.",
+    code: "DNA Studio",
+    name: "DNA Studio",
+    fullName: "DNA Studio | Digital Content & Creative Production",
+    tagline: "Where Every Story Comes Alive in Frame",
+    badge: "Digital Content & Creative Production",
+    description: "Headquartered at Sudirman Park in Central Jakarta, DNA Studio is TSA's digital content and creative production house—producing studio podcasts, executive interviews, multi-camera video productions, campaign visual assets, and multimedia storytelling.",
     focusAreas: [
-      "Turnkey 4K Cinema Multi-Cam Live Feeds",
-      "Executive Thought Leadership Podcasts",
-      "Simultaneous Interpretation Audio Routing",
-      "Syndicated International Broadcast Distribution"
+      "Digital Content Strategy & Multimedia Production",
+      "Studio Podcasts & Executive Video Series",
+      "Multi-Camera Creative Direction & Post-Production",
+      "Brand Visual Storytelling & Campaign Assets"
     ],
     metrics: [
-      { label: "Syndicated Views", value: "2.4M+" },
-      { label: "Studio Hardware", value: "4K Cinema Rig" }
+      { label: "Audience Reach", value: "2.4M+ Viewers" },
+      { label: "Production Suite", value: "4K Studio Rig" }
     ],
     anchorId: "unit-dna"
   }

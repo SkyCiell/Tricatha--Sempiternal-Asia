@@ -48,14 +48,12 @@ export default function Footer({ navigateTo }) {
   ];
 
   const serviceLinks = [
-    "Event Strategy",
     "Event Management",
-    "Exhibition & Expo",
-    "Conference & Forum",
-    "Corporate Events",
-    "Government & Institutional Programs",
-    "Business Networking",
-    "Creative & Event Production"
+    "Brand Activation",
+    "Government Advisory",
+    "IT & Technology",
+    "Audience Curation & Trusted Networks",
+    "Sustainable Marketing Impact"
   ];
 
   return (
@@ -79,7 +77,7 @@ export default function Footer({ navigateTo }) {
             </div>
 
             <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-              PT Tricatha Sempiternal Asia is an Indonesian multidisciplinary company delivering integrated solutions across technology, event management, government advocacy, food and beverage, and digital content production.
+              Powered by resourcefulness, integrity, and multidisciplinary expertise, PT Tricatha Sempiternal Asia connects the right people, strategic resources, and opportunities to deliver sustainable and measurable impact.
             </p>
 
             {/* Business Group Entities Strip */}
@@ -89,11 +87,11 @@ export default function Footer({ navigateTo }) {
               </span>
               <div className="flex flex-wrap gap-1.5 font-mono text-xs">
                 {[
-                  { name: "TSA IT & TECHNOLOGY", path: "/business-group/tsa-tech" },
+                  { name: "GovAdv IT & Technology", path: "/business-group/tsa-tech" },
                   { name: "GWI", path: "/business-group/gwi" },
-                  { name: "GOVADV", path: "/business-group/govadv" },
-                  { name: "ENCHANTÉE KITCHEN", path: "/business-group/enchante" },
-                  { name: "DNA STUDIO", path: "/business-group/dna-studio" }
+                  { name: "GovAdv", path: "/business-group/govadv" },
+                  { name: "Enchantée Kitchen", path: "/business-group/enchante" },
+                  { name: "DNA Studio", path: "/business-group/dna-studio" }
                 ].map((item) => (
                   <button
                     key={item.name}

@@ -12,20 +12,20 @@ export default function LandingAbout({ navigateTo }) {
 
   const capabilities = [
     {
-      title: "Strategic Insight",
-      desc: "Institutional analysis, regulatory awareness, and strategic clarity to navigate complex stakeholder environments."
+      title: "Strategic Expertise & Integrity",
+      desc: "Institutional foresight, ethical governance, and analytical rigor to guide organizations through high-stakes mandates."
     },
     {
-      title: "Creative Thinking",
-      desc: "Original event concepts, distinctive culinary experiences, and spatial narratives that command attention."
+      title: "Multidisciplinary Capabilities",
+      desc: "Integrated execution spanning IT & Technology, Event Management, Brand Activation, Government Advisory, Food & Beverage, and Digital Production."
     },
     {
-      title: "Technical Expertise",
-      desc: "Broadcast engineering, secure mission-critical software, and turnkey logistical execution."
+      title: "Audience Curation & Trusted Networks",
+      desc: "Purposeful matchmaking powered by strategic resources and enduring relationships across public and private decision-makers."
     },
     {
-      title: "Trusted Networks",
-      desc: "Active relationships across Indonesian ministries, state enterprises, regional trade councils, and industry leaders."
+      title: "Sustainable Marketing Impact",
+      desc: "Brand experiences, stakeholder engagements, and campaigns engineered for lasting value and measurable outcomes."
     }
   ];
 
@@ -41,16 +41,16 @@ export default function LandingAbout({ navigateTo }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-8 sm:pb-10 border-b border-[#E2E8F0]">
           <div className="lg:col-span-5 space-y-3 sm:space-y-4">
             <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-[#071731] tracking-tight leading-[1.15]">
-              A Multidisciplinary Organization Built for Purpose and Impact.
+              Resourceful Connections for Sustainable Impact.
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-3 sm:space-y-4">
             <p className="font-sans text-sm sm:text-base lg:text-lg text-[#334155] leading-relaxed font-normal">
-              PT Tricatha Sempiternal Asia is an Indonesian multidisciplinary company delivering integrated solutions across technology, event management, government advocacy, food and beverage, and digital content production.
+              Powered by resourcefulness, integrity, and multidisciplinary expertise, TSA draws on its experience and carefully cultivated network to connect the right people, resources, and opportunities.
             </p>
             <p className="font-sans text-xs sm:text-base text-[#64748B] leading-relaxed font-normal">
-              Through our specialized business units, we combine strategic insight, creative thinking, technical expertise, and trusted networks to help organizations navigate challenges, activate opportunities, and achieve meaningful, sustainable impact.
+              Uniting GovAdv IT &amp; Technology, GWI, GovAdv, Enchantée Kitchen, and DNA Studio under one strategic ecosystem, we combine strategic expertise, audience curation, and proven operational discipline to deliver sustainable and measurable marketing impact for institutions and commercial brands alike.
             </p>
 
             <div className="pt-1">
@@ -85,13 +85,13 @@ export default function LandingAbout({ navigateTo }) {
       <div data-nav-theme="dark" className="relative w-full h-[300px] sm:h-[440px] lg:h-[540px] overflow-hidden bg-[#071731] select-none">
         <img
           src={plenaryPhoto}
-          alt="TSA Sovereign Plenary and Multidisciplinary Assembly Staging"
-          className="w-full h-full object-cover object-center"
+          alt="Jakarta Geopolitical Forum IX/2025 Plenary Stage Assembly by PT Tricatha Sempiternal Asia"
+          className="w-full h-full object-cover object-[center_35%]"
           loading="lazy"
         />
 
-        {/* Directional Cinematic Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/40 to-transparent pointer-events-none" />
+        {/* Restrained Bottom Gradient: preserves photograph clarity while keeping caption legible */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/85 via-[#071731]/25 via-40% to-transparent pointer-events-none" />
 
         {/* Integrated Framing Context Overlay */}
         <div className="absolute inset-0 p-5 sm:p-8 lg:p-12 flex flex-col justify-end text-white z-10">
@@ -100,7 +100,7 @@ export default function LandingAbout({ navigateTo }) {
               Delivering with sovereign protocol standards and multidisciplinary coordination.
             </h3>
             <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3 sm:line-clamp-none">
-              Whether orchestrating inter-ministerial plenaries, enterprise software architecture, or curated dining, TSA maintains single-source accountability.
+              TSA brings together deep expertise, proven experience, and strategic resources, guided by integrity and strengthened by the influence of a carefully curated network.
             </p>
           </div>
         </div>

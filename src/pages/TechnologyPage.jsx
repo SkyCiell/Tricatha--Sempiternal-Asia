@@ -1,68 +1,68 @@
 import React from "react";
 import { ArrowRight, Cpu, Database, Network, Shield, Terminal } from "lucide-react";
-import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
+import { EntityBreadcrumbHeader, EntityContactBand } from "../components/EntityPageChrome";
 import { featuredProjects } from "../data/tsaData";
+import TechCollageShowcase from "../components/TechCollageShowcase";
 
-const heroOpsImg = "/final-photos/brands/technology/TSAIT.jpeg";
-const cryptoBriefingImg = "/brands/technology/tsa-it.jpg";
+const operationsWallImg = "/final-photos/brands/technology/TSAIT.jpeg";
 const emblemImg = "/brands/tsa-emblem.png";
 
 const ENGINEERING_DISCIPLINES = [
   {
     code: "SYS-01",
-    title: "Custom Software & Enterprise Systems",
+    title: "Custom Software & Enterprise Products",
     description:
-      "Designing and engineering purpose-built web applications and operational platforms tailored to institutional reporting, administrative control, and complex organizational workflows.",
-    focus: "Bespoke web engineering & system architecture",
+      "Designing and engineering purpose-built software products, web applications, and digital interfaces tailored to administrative control, reporting, and complex operational workflows.",
+    focus: "Bespoke software engineering & UI architecture",
     icon: Terminal
   },
   {
     code: "SYS-02",
     title: "Data Dashboards & Operational Monitoring",
     description:
-      "Rooted in TSA's 2018 founding work on the HELP Dashboard System for Indonesian law enforcement agencies, converting multi-source institutional inputs into clear executive command interfaces.",
-    focus: "Law enforcement & institutional analytics",
+      "Rooted in TSA's 2018 work on the HELP Dashboard System, transforming multi-source operational inputs into responsive executive dashboards and analytical monitoring screens.",
+    focus: "Real-time dashboards & operational analytics",
     icon: Database
   },
   {
     code: "SYS-03",
-    title: "Enterprise Integration & Deployment",
+    title: "Enterprise Integration & System Architecture",
     description:
-      "Bridging legacy institutional software with modern enterprise technology stacks through disciplined deployment, system integration, and continuous technical maintenance.",
-    focus: "End-to-end IT infrastructure upgrades",
+      "Connecting legacy software platforms with modern enterprise technology stacks through structured APIs, data pipelines, and dependable technical maintenance.",
+    focus: "End-to-end systems integration & upgrades",
     icon: Network
   },
   {
     code: "SYS-04",
-    title: "High-Security Forum & Summit Tech Ops",
+    title: "Mission-Critical Infrastructure & Security",
     description:
-      "Providing technical infrastructure, delegate workflow digitization, and resilient operational coordination across national summits, bilateral forums, and defense briefings.",
-    focus: "Mission-critical on-site technical operations",
+      "Building resilient, security-conscious technical systems engineered for high availability, role-based governance, and reliable continuous operation.",
+    focus: "High-reliability systems & infrastructure",
     icon: Shield
   }
 ];
 
 const DEPLOYMENT_SECTORS = [
   {
-    sector: "Indonesian Law Enforcement Agencies",
+    sector: "Enterprise & Institutional Workloads",
     note: "Mission-critical monitoring dashboards and HELP Dashboard System delivery initiated in 2018."
   },
   {
-    sector: "Government Ministries & Public Agencies",
-    note: "Custom web systems, digital governance workflows, and inter-agency operational tools."
+    sector: "Digital Platforms & Custom Web Systems",
+    note: "Purpose-built software products, application backends, and interactive management portals."
   },
   {
-    sector: "Defense, Aerospace & Cybersecurity Summits",
-    note: "Technical coordination supporting international defense and security leadership dialogues."
+    sector: "Command Centers & Data Telemetry",
+    note: "Integrated command-wall visualization and real-time operational coordination interfaces."
   },
   {
-    sector: "Financial & Enterprise Organizations",
-    note: "Enterprise software integrations and technical summit command environments."
+    sector: "Financial & Commercial Organizations",
+    note: "Enterprise software integrations, workflow automation, and resilient IT solutions."
   }
 ];
 
 /**
- * Dedicated detail page for TSA IT & Technology (/business-group/tsa-tech).
+ * Dedicated detail page for GovAdv IT & Technology (/business-group/tsa-tech).
  * Styled as a structured technical architecture monograph in TSA daylight tones.
  */
 export default function TechnologyPage({ navigateTo }) {
@@ -72,7 +72,7 @@ export default function TechnologyPage({ navigateTo }) {
     <div className="min-h-screen bg-[#FAF9F6] text-[#071731] font-sans pt-[76px] sm:pt-[80px]">
       <EntityBreadcrumbHeader
         currentId="tsa-tech"
-        currentLabel="TSA IT & Technology"
+        currentLabel="GovAdv IT & Technology"
         navigateTo={navigateTo}
       />
 
@@ -84,13 +84,13 @@ export default function TechnologyPage({ navigateTo }) {
               <div className="w-12 h-12 rounded bg-[#FAF9F6] border border-[#E2E8F0] p-1.5 flex items-center justify-center shrink-0">
                 <img
                   src={emblemImg}
-                  alt="TSA IT & Technology emblem"
+                  alt="GovAdv IT & Technology emblem"
                   className="w-full h-full object-contain"
                 />
               </div>
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-widest text-[#C8102E] font-semibold">
-                  TSA Technology Division
+                  GovAdv Technology Division
                 </div>
                 <div className="text-xs font-mono text-slate-500">
                   PT Tricatha Sempiternal Asia
@@ -99,15 +99,15 @@ export default function TechnologyPage({ navigateTo }) {
             </div>
 
             <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#071731] tracking-tight leading-[1.08]">
-              TSA IT &amp; Technology
+              GovAdv IT &amp; Technology
             </h1>
 
             <p className="font-editorial italic text-lg sm:text-2xl text-[#0A1F44]/85">
-              "Purpose-Built Technology for Mission-Critical Operations"
+              "Purpose-Built Software &amp; Systems for Mission-Critical Operations"
             </p>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              Founded on software and operational systems work delivered for Indonesian law enforcement agencies through the HELP Dashboard System since 2018, TSA IT &amp; Technology engineers custom software, real-time monitoring tools, and integrated enterprise infrastructure for public and private institutions.
+              Starting with the HELP Dashboard System in 2018, GovAdv IT &amp; Technology builds software products, intuitive user interfaces, operational monitoring dashboards, and integrated enterprise infrastructure engineered for mission-critical reliability.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -132,15 +132,11 @@ export default function TechnologyPage({ navigateTo }) {
 
           <div className="lg:col-span-6 space-y-3">
             <div className="aspect-[4/3] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
-              <img
-                src={heroOpsImg}
-                alt="AI-Driven Operations command screen demonstration attended by enterprise and security delegates"
-                className="w-full h-full object-cover object-center"
-              />
+              <TechCollageShowcase className="w-full h-full" />
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-slate-500">
-              <span>AI-Driven Operations &amp; Security Systems Showcase</span>
-              <span className="text-[#071731] font-semibold">TSA Technical Operations</span>
+              <span>Software Interfaces, Dashboards &amp; Technology Solutions Showcase</span>
+              <span className="text-[#071731] font-semibold">GovAdv IT &amp; Technology</span>
             </div>
           </div>
         </div>
@@ -157,7 +153,7 @@ export default function TechnologyPage({ navigateTo }) {
               HELP Dashboard System (2018)
             </div>
             <div className="text-xs text-slate-300">
-              Delivered for Indonesian law enforcement agencies
+              Enterprise software &amp; mission-critical dashboards
             </div>
           </div>
 
@@ -181,7 +177,7 @@ export default function TechnologyPage({ navigateTo }) {
               Systems &amp; Intelligence Integration
             </div>
             <div className="text-xs text-slate-300">
-              Public security, ministerial systems &amp; enterprise IT
+              Software platforms, data systems &amp; enterprise IT
             </div>
           </div>
         </div>
@@ -241,8 +237,8 @@ export default function TechnologyPage({ navigateTo }) {
           <div className="lg:col-span-7 space-y-5">
             <div className="aspect-[16/9] overflow-hidden border border-[#E2E8F0] bg-[#071731]">
               <img
-                src={cryptoBriefingImg}
-                alt="Public Sector Blockchain & Crypto Intelligence Knowledge Sharing Session at AYANA Midplaza Jakarta"
+                src={operationsWallImg}
+                alt="AI-Driven Operations systems integration command wall and real-time software solution display"
                 loading="lazy"
                 className="w-full h-full object-cover object-center"
               />
@@ -250,10 +246,10 @@ export default function TechnologyPage({ navigateTo }) {
 
             <div className="space-y-2">
               <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
-                Knowledge Transfer &amp; Public Sector Sessions
+                Command Interfaces &amp; Systems Deployment
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Public-sector intelligence and technology knowledge-sharing session convened at AYANA Midplaza Jakarta, bringing together regulatory stakeholders and technical analysts around emerging digital infrastructure topics.
+                Integrating custom software dashboards, monitoring visualizations, and enterprise systems infrastructure so operational teams act on timely, reliable data.
               </p>
             </div>
 
@@ -303,18 +299,11 @@ export default function TechnologyPage({ navigateTo }) {
         </div>
       </section>
 
-      <EntityLinkedEvents
-        kicker="Related Technical & Defense Program"
-        heading="Field Technology Briefings"
-        slugs={["thales-kadin-innovation-day"]}
-        navigateTo={navigateTo}
-      />
-
       <EntityContactBand
-        entityName="TSA IT & Technology"
+        entityName="GovAdv IT & Technology"
         headline="Discuss custom systems, dashboards, or enterprise deployment."
         description="Coordinate directly with TSA's technical leadership and project secretariat regarding software engineering requirements, monitoring dashboards, or integrated summit technology."
-        inquirySubject="Technical Consultation Inquiry — TSA IT & Technology"
+        inquirySubject="Technical Consultation Inquiry — GovAdv IT & Technology"
         navigateTo={navigateTo}
       />
     </div>

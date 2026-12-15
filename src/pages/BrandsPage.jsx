@@ -1,7 +1,9 @@
 import React, { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
-import tsaHoldingTeamPhoto from "../assets/tsa-holding-team-2026.jpg";
-const gwiPhoto = "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg";
+import BusinessGroupOverviewComposition from "../components/BusinessGroupOverviewComposition";
+import TechCollageShowcase from "../components/TechCollageShowcase";
+
+const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 
 const ENTITY_LOGOS = {
   "tsa-tech": "/brands/tsa-emblem.png",
@@ -40,88 +42,91 @@ export default function BrandsPage({ navigateTo }) {
     {
       id: "tsa-tech",
       domain: "IT & Technology",
-      name: "TSA IT & TECHNOLOGY",
+      name: "GovAdv IT & Technology",
       title: "IT & Technology Division",
-      tagline: "Purpose-Built Technology for Mission-Critical Operations",
+      tagline: "Purpose-Built Software & Systems for Mission-Critical Operations",
       mandate:
-        "Since 2018, TSA’s IT and Technology division has delivered digital systems and technology solutions for Indonesian Law Enforcement Agencies. Its work is grounded in a practical understanding of institutional operations, security requirements, information management, and the complex environments in which public-sector technology must perform. From purpose-built software and digital platforms to supporting infrastructure and technology integration, TSA develops solutions that strengthen coordination, improve operational efficiency, and support better-informed decision-making. Every engagement is approached with discretion, precision, and a commitment to creating technology that is relevant, reliable, and fit for purpose.",
+        "Since 2018, GovAdv IT & Technology has developed specialized software products, operational dashboards, and mission-critical technology solutions. From custom enterprise platforms and the HELP Dashboard System to resilient systems integration, every solution is engineered for security, precision, and real-world operational performance.",
       metrics: [
         { label: "Operational Track Record", value: "Since 2018" },
-        { label: "Institutional Sector", value: "Law Enforcement" },
-        { label: "Execution Standard", value: "Discretion & Precision" }
+        { label: "Core Solutions", value: "Software & Systems" },
+        { label: "Execution Standard", value: "Precision & Reliability" }
       ],
       deliverables: [
-        "Law Enforcement Digital Systems & Operational Platforms",
-        "Secure Public-Sector Information Architecture & Integration",
-        "Operational Coordination & Situational Decision Support",
+        "Purpose-Built Software Products & Digital Platforms",
+        "HELP Dashboard System & Operational Monitoring UI",
+        "Enterprise Information Architecture & System Integration",
         "Resilient Mission-Critical Technology Infrastructure"
       ],
+      useTechCollage: true,
       photo: "/final-photos/brands/technology/TSAIT.jpeg",
-      photoCaption: "Purpose-Built Technology for Mission-Critical Operations · TSA IT & Technology",
-      venues: "Indonesian Law Enforcement Agencies · Command Secretariats · Institutional Facilities",
+      photoCaption: "Purpose-Built Software Products & Technology Solutions · GovAdv IT & Technology",
+      venues: "Enterprise Workloads · Public-Sector Platforms · Command Infrastructure",
       featuredEvent: {
-        name: "National Digital Governance & GovTech Conclave",
-        slug: "national-digital-governance-govtech-conclave-2024"
+        name: "Cyber Awareness & Range Training KEMENHAN",
+        slug: "cyber-awareness-range-training-kemenham"
       }
     },
     {
       id: "gwi",
-      domain: "Event Management",
+      domain: "Event Management & Commercial MICE",
       name: "GWI",
-      title: "GWI | Event Management",
+      title: "GWI | Event Management & MICE",
       tagline: "Bringing the Right Audience to the Right Experience",
       mandate:
-        "Gema Waskita Interaktifa (GWI) is TSA’s event management and experiential division, delivering national and international conferences, corporate gatherings, business-matching programs, brand activations, and strategic engagements. We combine strategic planning, creative direction, and disciplined execution to transform each client’s objectives into a cohesive and professionally delivered experience. GWI does more than organize events: we connect our clients with the right people. Supported by an organic, multisector database of more than 20,000 contacts, we curate target audiences according to each engagement’s specific objectives. This capability enables us to bring relevant decision-makers, government representatives, business leaders, industry professionals, and communities into the room, creating events that are not only well executed, but also purposeful and commercially meaningful.",
+        "Gema Waskita Interaktifa (GWI) is TSA’s turnkey event management, commercial MICE, exhibitions, and brand activation division. Supported by an organic multisector database of more than 20,000 contacts, GWI curates high-value delegates and buyers to transform client mandates into commercially meaningful exhibitions, conferences, and activations.",
       metrics: [
         { label: "Audience Database", value: "20,000+ Contacts" },
         { label: "Target Sectors", value: "Multi-Sector" },
-        { label: "Delivery Footprint", value: "National & Global" }
+        { label: "Core Portfolio", value: "MICE & Activation" }
       ],
       deliverables: [
-        "National & International Conferences & Plenaries",
-        "Corporate Gatherings & Strategic Engagements",
-        "Business-Matching Programs & Audience Ingress",
-        "Brand Activations & Experiential Environments"
+        "Turnkey Event Management & Commercial MICE",
+        "Multi-Hall Trade Exhibitions & Commercial Expos",
+        "Brand Activations & Experiential Audience Engagement",
+        "Business-Matching Programs & Curated Delegate Mobilization"
       ],
       photo: gwiPhoto,
-      photoCaption: "GWI Event Management & Strategic Experiential Operations",
-      venues: "National & International Conference Centres · Jakarta · Bali",
+      imgPosition: "object-[center_30%]",
+      photoCaption: "Thales–KADIN Indonesia's Innovation Day Commercial MICE Operations at Fairmont Jakarta",
+      venues: "Fairmont Jakarta · The St. Regis Jakarta · National & International Convention Centres",
       featuredEvent: {
-        name: "GWI Public Cultural Heritage Festival 2025",
-        slug: "gema-waskita-interaktifa-cultural-festival-2025"
+        name: "Thales–KADIN Indonesia's Innovation Day",
+        slug: "thales-kadin-innovation-day"
       }
     },
     {
       id: "govadv",
       domain: "Government Advisory",
-      name: "GOVADV",
+      name: "GovAdv",
       title: "Government Advisory Division",
       tagline: "Navigating Institutions, Advancing Strategic Objectives",
       mandate:
-        "GovAdv is TSA’s government advisory and stakeholder-engagement division, supporting domestic and international organizations in understanding and navigating Indonesia’s institutional landscape. Its work draws upon extensive experience engaging government ministries, law enforcement agencies, public institutions, diplomatic communities, and private-sector stakeholders. Through strategic consultation, stakeholder mapping, institutional engagement, and carefully facilitated introductions, GovAdv helps clients establish relevant relationships and advance legitimate business, policy, and partnership objectives. Every engagement is managed with discretion, integrity, and a clear understanding that sustainable progress is built through trust, context, and meaningful dialogue.",
+        "GovAdv is TSA’s government advisory and institutional engagement division, supporting domestic and international organizations in building strategic stakeholder relationships across Indonesia. Drawing on deep experience engaging ministries, regulators, diplomatic communities, and private-sector partners, GovAdv guides institutional dialogue with discretion and integrity.",
       metrics: [
         { label: "Sector Scope", value: "Public & Diplomatic" },
         { label: "Core Methodology", value: "Stakeholder Mapping" },
         { label: "Engagement Ethos", value: "Discretion & Trust" }
       ],
       deliverables: [
-        "Strategic Consultation & Institutional Engagement",
-        "Stakeholder Mapping & Public Sector Analysis",
-        "Facilitated Introductions & Partnership Building",
-        "Discreet Multi-Stakeholder Dialogue & Policy Navigation"
+        "Government Advisory & Institutional Engagement",
+        "Strategic Stakeholder Relationship Building",
+        "Public-Sector Landscape & Policy Context Analysis",
+        "Discreet Multi-Stakeholder Dialogue & Partnership Facilitation"
       ],
-      photo: "/final-photos/brands/gov-adv/GoADV.jpeg",
-      photoCaption: "Government Advisory & Strategic Stakeholder Engagement · GovAdv",
-      venues: "Government Ministries · Diplomatic Missions · Public Institutions · Private Sector Conclaves",
+      photo: "/brands/gov-adv/govadv.jpg",
+      imgPosition: "object-[center_20%]",
+      photoCaption: "Indonesian Government Officials Attending Institutional Policy Forum",
+      venues: "Government Ministries · Diplomatic Missions · Public Institutions · Policy Conclaves",
       featuredEvent: {
-        name: "National Digital Governance & GovTech Conclave",
-        slug: "national-digital-governance-govtech-conclave-2024"
+        name: "Jakarta Geopolitical Forum IX/2025",
+        slug: "jakarta-geopolitical-forum-ix-2025"
       }
     },
     {
       id: "enchante",
       domain: "Food & Beverage",
-      name: "ENCHANTÉE KITCHEN",
+      name: "Enchantée Kitchen",
       title: "Food & Beverage Division",
       tagline: "Thoughtfully Prepared, Distinctively Presented",
       mandate:
@@ -148,26 +153,27 @@ export default function BrandsPage({ navigateTo }) {
     },
     {
       id: "dna-studio",
-      domain: "Broadcast Media",
-      name: "DNA STUDIO",
-      title: "4K Broadcast Scenography & Telepresence",
-      tagline: "Cinema-Grade Broadcast Suite & Leader Dialogue Soundstage",
+      domain: "Digital Content & Creative Production",
+      name: "DNA Studio",
+      title: "Digital Content & Creative Production Suite",
+      tagline: "Creative Production & Multimedia Storytelling",
       mandate:
-        "Headquartered at Sudirman Park in Central Jakarta, DNA STUDIO is TSA's dedicated media engineering soundstage. We engineer 4K multi-camera telecasts, virtual AGM voting systems, live satellite feeds, and thought leadership forums viewed by millions across the region.",
+        "Headquartered at Sudirman Park in Central Jakarta, DNA Studio is TSA's digital content and creative production unit. We conceptualize and produce studio podcasts, executive video interviews, brand campaign visuals, and multi-camera multimedia productions engineered for digital and event audiences.",
       metrics: [
         { label: "Syndicated Viewers", value: "2.4M+" },
-        { label: "Multi-Cam Broadcast Suite", value: "4K Cinema" },
+        { label: "Production Suite", value: "4K Studio Rig" },
         { label: "Studio Location", value: "Sudirman Park, Jakarta" }
       ],
       deliverables: [
-        "4K Multi-Camera Live Broadcast Switching & Telepresence",
-        "Audited Hybrid AGM Electronic Proxy Voting Architecture",
-        "Leader Dialogue Broadcast Curation & Digital Distribution",
-        "Kinetic Soundstage Lighting & Acoustic Scenography"
+        "Digital Content Strategy & Campaign Production",
+        "Executive Podcast Studio & Leader Interview Series",
+        "Multi-Camera Video Directing & Post-Production",
+        "Visual Storytelling & Brand Multimedia Assets"
       ],
       photo: "/brands/dna-studio/dna-podcast.jpg",
-      photoCaption: "DNA Studio Leader Dialogue: Geopolitical Horizons · Broadcast Suite",
-      venues: "Sudirman Park · Soehanna Hall SCBD · Live Satellite Up-Links",
+      imgPosition: "object-[center_25%]",
+      photoCaption: "DNA Studio Executive Podcast & Creative Production Suite",
+      venues: "Sudirman Park · Soehanna Hall SCBD · Digital Media Channels",
       featuredEvent: {
         name: "DNA Studio Leader Dialogue: Geopolitical Horizons 2026",
         slug: "dna-studio-leader-dialogue-geopolitical-horizons-2026"
@@ -200,7 +206,7 @@ export default function BrandsPage({ navigateTo }) {
             </h1>
 
             <p className="text-slate-600 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl">
-              Operating under parent holding <strong>PT Tricatha Sempiternal Asia</strong>, our operating divisions form an uninterrupted value chain spanning sovereign protocol, technology systems, broadcast telepresence, culinary hospitality, and strategic advisory.
+              Operating under parent holding <strong>PT Tricatha Sempiternal Asia</strong>, our five business divisions deliver integrated solutions spanning software &amp; IT systems, turnkey event management, government advisory, food &amp; beverage hospitality, and creative digital production.
             </p>
           </div>
 
@@ -228,7 +234,7 @@ export default function BrandsPage({ navigateTo }) {
             </div>
 
             <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#071731]">
-              PT TRICATHA SEMPITERNAL ASIA (HOLDING)
+              PT Tricatha Sempiternal Asia (Holding)
             </h2>
 
             <p className="font-editorial italic text-sm sm:text-base text-slate-600">
@@ -256,19 +262,10 @@ export default function BrandsPage({ navigateTo }) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative rounded overflow-hidden border border-[#071731]/10 bg-[#071731] aspect-[16/11] shadow-sm group">
-              <img
-                src={tsaHoldingTeamPhoto}
-                alt="PT Tricatha Sempiternal Asia Executive Secretariat Team at APPMBGI National Summit 2026"
-                className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-2.5 left-3 right-3 text-xs font-mono text-slate-200 bg-[#071731]/85 px-2.5 py-1 rounded border border-white/10 flex items-center justify-between">
-                <span>PT Tricatha Sempiternal Asia</span>
-                <span className="text-slate-300 text-[10px]">Executive Secretariat</span>
-              </div>
-            </div>
+            <BusinessGroupOverviewComposition
+              onNavigate={navigateTo}
+              aspectClass="aspect-[16/11]"
+            />
           </div>
         </div>
 
@@ -295,13 +292,16 @@ export default function BrandsPage({ navigateTo }) {
               >
                 <div>
                   <div className="relative aspect-[16/9] overflow-hidden bg-[#071731]">
-                    <img
-                      src={unit.photo}
-                      alt={unit.name}
-                      loading="lazy"
-                      className={`w-full h-full object-cover ${unit.imgPosition || "object-center"} transition-transform duration-700 group-hover:scale-103`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071731]/70 via-transparent to-transparent pointer-events-none" />
+                    {unit.useTechCollage ? (
+                      <TechCollageShowcase className="w-full h-full transition-transform duration-700 group-hover:scale-102" />
+                    ) : (
+                      <img
+                        src={unit.photo}
+                        alt={unit.name}
+                        loading="lazy"
+                        className={`w-full h-full object-cover ${unit.imgPosition || "object-center"} transition-transform duration-700 group-hover:scale-103`}
+                      />
+                    )}
                   </div>
 
                   <div className="p-6 sm:p-7 space-y-3">

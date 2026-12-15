@@ -2,8 +2,8 @@ import React from "react";
 import { ArrowRight, Building2, FileText, Globe, Scale } from "lucide-react";
 import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
 
-const defenseBriefingImg = "/final-photos/brands/gov-adv/GoADV.jpeg";
 const ministerialPlenaryImg = "/brands/gov-adv/govadv.jpg";
+const defenseBriefingImg = "/final-photos/brands/gov-adv/GoADV.jpeg";
 
 const CHARTER_PARAMETERS = [
   { label: "Practice Identity", value: "Government Advisory & Institutional Relations" },
@@ -61,11 +61,11 @@ export default function GovAdvPage({ navigateTo }) {
         <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-7 space-y-5">
             <div className="text-xs font-mono uppercase tracking-widest text-[#C8102E] font-semibold">
-              GovAdv · Strategic Advisory Practice
+              GovAdv · Government Advisory Practice
             </div>
 
             <h1 className="font-heading text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.06] text-[#071731]">
-              Government Advisory &amp; Public Policy Relations
+              Government Advisory &amp; Institutional Engagement
             </h1>
 
             <p className="font-editorial italic text-lg sm:text-2xl text-[#0A1F44]/85">
@@ -73,7 +73,7 @@ export default function GovAdvPage({ navigateTo }) {
             </p>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              GovAdv serves as the strategic liaison practice of PT Tricatha Sempiternal Asia, connecting global enterprises, investors, and domestic organizations with government institutions, legislative bodies, and diplomatic communities across Indonesia.
+              GovAdv serves as the government advisory and institutional engagement practice of PT Tricatha Sempiternal Asia, helping domestic and international organizations build strategic stakeholder relationships across government institutions, regulatory bodies, and diplomatic communities in Indonesia.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -113,26 +113,26 @@ export default function GovAdvPage({ navigateTo }) {
           <figure className="space-y-3">
             <div className="aspect-[3/2] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
               <img
-                src={defenseBriefingImg}
-                alt="Executive briefing conducted with uniformed Indonesian defence and institutional personnel"
-                className="w-full h-full object-cover object-center"
+                src={ministerialPlenaryImg}
+                alt="Indonesian government officials standing in formal alignment while attending an institutional forum"
+                className="w-full h-full object-cover object-[center_20%]"
               />
             </div>
             <figcaption className="text-xs font-mono text-slate-600 leading-relaxed">
-              Executive strategic briefing uniting corporate advisory specialists with senior defence and national security officials.
+              Senior Indonesian government officials and VIP delegates attending a national policy assembly.
             </figcaption>
           </figure>
 
           <figure className="space-y-3">
             <div className="aspect-[3/2] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
               <img
-                src={ministerialPlenaryImg}
-                alt="Senior Indonesian government officials standing in formal plenary alignment during ministerial forum"
-                className="w-full h-full object-cover object-center"
+                src={defenseBriefingImg}
+                alt="Executive briefing conducted with uniformed Indonesian institutional personnel"
+                className="w-full h-full object-cover object-[center_30%]"
               />
             </div>
             <figcaption className="text-xs font-mono text-slate-600 leading-relaxed">
-              Ministerial and VIP delegate protocol alignment at a formal national policy assembly.
+              Executive advisory session connecting organizational leaders with senior defence and institutional officials.
             </figcaption>
           </figure>
         </div>
@@ -182,9 +182,9 @@ export default function GovAdvPage({ navigateTo }) {
         kicker="Documented Policy & Diplomatic Forums"
         heading="Institutional & Legislative Gatherings"
         slugs={[
+          "jakarta-geopolitical-forum-ix-2025",
           "book-launching-restorative-justice",
-          "empowering-women-in-politics",
-          "indonesia-europe-investment-summit-2023"
+          "empowering-women-in-politics"
         ]}
         navigateTo={navigateTo}
       />

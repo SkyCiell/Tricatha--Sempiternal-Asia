@@ -9,30 +9,30 @@ const interpretationArrayImg = "/brands/dna-studio/dna-studio.jpg";
 const STUDIO_PRODUCTION_TRACKS = [
   {
     code: "STD-01",
-    title: "Live Broadcast & Multi-Camera Direction",
+    title: "Digital Content Strategy & Campaign Videos",
     description:
-      "End-to-end 4K multi-camera direction and live streaming architecture uniting in-room plenaries with digital and regional broadcast audiences.",
+      "End-to-end concept development, scripting, shooting, and post-production for corporate brand storytelling, social campaigns, and event recap films.",
     icon: Video
   },
   {
     code: "STD-02",
     title: "Executive Podcast & Leader Dialogue Studio",
     description:
-      "Dedicated Sudirman Park recording studio fitted with broadcast microphones and acoustic treatment for executive interviews, policy series, and corporate storytelling.",
+      "Dedicated Sudirman Park recording studio fitted with broadcast microphones and acoustic treatment for executive interviews, thought-leadership series, and brand voices.",
     icon: Mic
   },
   {
     code: "STD-03",
-    title: "Multilingual Audio & Interpretation Tech",
+    title: "Audio Visual Scenography & Event Multimedia",
     description:
-      "Simultaneous interpretation receivers, delegate headphone distribution, and clear room-to-broadcast audio routing for international bilateral gatherings.",
+      "Integrated visual direction, motion graphics, sound engineering, and plenary visual storytelling tailored to brand activations and corporate assemblies.",
     icon: Headphones
   },
   {
     code: "STD-04",
-    title: "Hybrid AGM & Interactive Shareholder Uplinks",
+    title: "Multi-Camera Creative Recording & Livestreams",
     description:
-      "Multi-city conference streaming with synchronized Q&A moderation and digital voting workflows for listed enterprises and annual general meetings.",
+      "4K multi-camera recording and curated live content streams uniting studio sessions, keynote panels, and brand launches with digital audiences.",
     icon: Radio
   }
 ];
@@ -58,7 +58,7 @@ export default function DnaStudioPage({ navigateTo }) {
         <div className="max-w-[1520px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-5">
             <div className="text-xs font-mono uppercase tracking-widest text-[#FF8596] font-semibold">
-              Live Broadcast &amp; Multimedia Production
+              Digital Content &amp; Creative Production
             </div>
 
             <h1 className="font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06]">
@@ -66,11 +66,11 @@ export default function DnaStudioPage({ navigateTo }) {
             </h1>
 
             <p className="font-editorial italic text-lg sm:text-2xl text-slate-200">
-              "Where Every Production Comes Alive"
+              "Where Every Story Comes Alive in Frame"
             </p>
 
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-              DNA Studio is PT Tricatha Sempiternal Asia's integrated live broadcast, podcast, and audio-visual production unit at Sudirman Park, Central Jakarta — bringing flagship events, executive dialogues, and hybrid corporate meetings to audiences in the room and online.
+              DNA Studio is PT Tricatha Sempiternal Asia's dedicated digital content and creative production unit at Sudirman Park, Central Jakarta — crafting executive podcasts, video series, campaign visuals, and multimedia storytelling for brands and institutions.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -154,13 +154,13 @@ export default function DnaStudioPage({ navigateTo }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-[#C8102E] font-semibold">
-                Plenary &amp; Studio Technical Integration
+                Studio &amp; Creative Content Direction
               </div>
               <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-                From Intimate Table Interviews to Multilingual Plenary Hall Uplinks
+                From Executive Podcasts to Branded Digital Campaigns
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Whether capturing a one-on-one Leader Dialogue series at Sudirman Park or deploying live streaming, simultaneous interpretation audio receivers, and hybrid voting uplinks across hotel ballrooms, DNA Studio unifies broadcast discipline with live event execution.
+                Whether producing an intimate one-on-one Leader Dialogue series at Sudirman Park or directing creative multimedia campaigns, motion graphics, and multi-camera video storytelling across event venues, DNA Studio unifies editorial craft with polished production quality.
               </p>
 
               {hybridAgmProject && (

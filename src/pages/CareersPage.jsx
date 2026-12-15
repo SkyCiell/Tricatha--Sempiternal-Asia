@@ -53,7 +53,7 @@ export default function CareersPage({ navigateTo }) {
     {
       id: "broadcast-director",
       title: "Broadcast Operations & Technical Director",
-      division: "DNA STUDIO Multimedia Production",
+      division: "DNA Studio Multimedia Production",
       location: "Jakarta HQ (DNA Studio Suite)",
       type: "Full-Time Mandate",
       clearance: "Commercial & Sovereign Media Clearance",
@@ -68,11 +68,11 @@ export default function CareersPage({ navigateTo }) {
 
   return (
     <div className="bg-[#FAF9F6] min-h-screen text-[#071731] font-sans pt-20 sm:pt-28 pb-12 sm:pb-16 selection:bg-[#C8102E] selection:text-white">
-      
+
       {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
       <section className="max-w-[1520px] mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end pb-6 sm:pb-8 border-b border-[#071731]/10">
-          
+
           {/* Left Title & Statement (8 cols) */}
           <div className="lg:col-span-8 space-y-3 sm:space-y-4">
             <div className="text-xs font-mono tracking-wider text-[#C8102E] font-semibold uppercase">

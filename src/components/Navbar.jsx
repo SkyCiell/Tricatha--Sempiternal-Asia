@@ -15,7 +15,7 @@ const NAV_ITEMS = [
     id: "business-group",
     dropdown: [
       {
-        name: "TSA IT & TECHNOLOGY",
+        name: "GovAdv IT & Technology",
         path: "/business-group/tsa-tech"
       },
       {
@@ -23,15 +23,15 @@ const NAV_ITEMS = [
         path: "/business-group/gwi"
       },
       {
-        name: "GOVADV",
+        name: "GovAdv",
         path: "/business-group/govadv"
       },
       {
-        name: "ENCHANTÉE KITCHEN",
+        name: "Enchantée Kitchen",
         path: "/business-group/enchante"
       },
       {
-        name: "DNA STUDIO",
+        name: "DNA Studio",
         path: "/business-group/dna-studio"
       }
     ]
@@ -304,6 +304,7 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
         normalized === "/brands" ||
         normalized === "/technology" ||
         normalized === "/tsa-tech" ||
+        normalized === "/goadv" ||
         normalized === "/it-technology" ||
         normalized === "/enchante" ||
         normalized === "/enchante-protocol" ||
@@ -491,7 +492,7 @@ export default function Navbar({ currentPath = "/", navigateTo }) {
                 className={`font-heading font-bold text-xs sm:text-sm tracking-tight leading-none truncate transition-colors duration-200 ${isLight ? "text-[#071731]" : "text-white"
                   }`}
               >
-                TRICHATA SEMPITERNAL ASIA
+                TRICATHA SEMPITERNAL ASIA
               </span>
               <span
                 className={`font-mono text-[9px] tracking-wider sm:tracking-widest uppercase font-medium mt-1 truncate transition-colors duration-200 ${isLight ? "text-slate-500" : "text-slate-400"
