@@ -18,10 +18,11 @@ export default function EventDetailPage({ slug, navigateTo }) {
   // Retrieve event by slug or fallback to the first event
   const event = getEventBySlug(slug) || EVENTS_DATA[0];
 
-  const galleryImages = useMemo(
-    () => (event?.gallery && event.gallery.length > 0 ? event.gallery : [event?.img || ""]),
-    [event]
-  );
+  const galleryImages = useMemo(() => {
+    const filtered = (event?.gallery || []).filter((p) => p && p !== event?.img);
+    const raw = filtered.length > 0 ? filtered : [event?.img || ""];
+    return Array.from(new Set(raw.filter(Boolean)));
+  }, [event]);
 
   const galleryBlocks = useMemo(
     () => buildEditorialGalleryBlocks(galleryImages),
@@ -284,7 +285,6 @@ export default function EventDetailPage({ slug, navigateTo }) {
               >
                 {block.items.map((item, itemIdx) => {
                   const slotClass = layout.items[itemIdx] || "col-span-1 aspect-[3/2]";
-                  const focusClass = item.isPortrait ? "object-[center_20%]" : "object-[center_35%]";
                   const openLightbox = () => {
                     const fullIdx = allLightboxImages.indexOf(item.src);
                     setSelectedPhotoIndex(fullIdx !== -1 ? fullIdx : item.idx);
@@ -313,7 +313,8 @@ export default function EventDetailPage({ slug, navigateTo }) {
                             e.currentTarget.src = event.fallbackImg;
                           }
                         }}
-                        className={`block absolute inset-0 w-full h-full object-cover ${focusClass} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
+                        className="block absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
+                        style={{ objectPosition: item.objectPosition || (item.isPortrait ? "50% 20%" : "50% 35%") }}
                         loading={blockIdx === 0 ? "eager" : "lazy"}
                       />
                       <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-2.5 sm:p-4">

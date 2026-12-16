@@ -37,14 +37,14 @@ const GWI_ACTIVITY_PHOTOS = [
     objectPosition: "object-center"
   },
   {
-    src: "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_75.jpg",
+    src: "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_10.jpg",
     alt: "Field director briefing event operations crew members over schedule sheets",
     width: 3000,
     height: 2000,
     objectPosition: "object-[center_25%]"
   },
   {
-    src: "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_35.jpg",
+    src: "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_39.jpg",
     alt: "Floor coordinators aligning plenary seating and stage cues before session start",
     width: 3000,
     height: 2000,

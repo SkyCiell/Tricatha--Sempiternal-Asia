@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import BusinessGroupOverviewComposition from "./BusinessGroupOverviewComposition";
 import TechCollageShowcase from "./TechCollageShowcase";
 
-const micePhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
+const micePhoto = "/events/thales-kadin-innovation-day/bg-utama thales.jpeg";
 const govPhoto = "/brands/gov-adv/govadv.jpg";
 const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
 const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
