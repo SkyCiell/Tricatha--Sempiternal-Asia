@@ -6,8 +6,11 @@ import TechCollageShowcase from "../components/TechCollageShowcase";
 const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 
 const ENTITY_LOGOS = {
-  "tsa-tech": "/brands/tsa-emblem.png",
-  enchante: "/brands/enchante/enchante-kitchen-logo.jpg"
+  "tsa-tech": "/logo/tsa logo (with text).png",
+  gwi: "/logo/logo GWI.png",
+  govadv: "/logo/LOGO GOV.png",
+  enchante: "/brands/enchante/enchante-kitchen-logo.jpg",
+  "dna-studio": "/logo/DNA Logo.png"
 };
 
 export default function BrandsPage({ navigateTo }) {
@@ -305,22 +308,23 @@ export default function BrandsPage({ navigateTo }) {
                   </div>
 
                   <div className="p-6 sm:p-7 space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[11px] font-semibold tracking-wider text-[#C8102E] uppercase">
-                        {unit.domain}
-                      </span>
+                    <span className="font-mono text-[11px] font-semibold tracking-wider text-[#C8102E] uppercase block">
+                      {unit.domain}
+                    </span>
+
+                    <div className="flex items-center gap-3">
                       {logoSrc && (
                         <img
                           src={logoSrc}
-                          alt={`${unit.name} emblem`}
-                          className="w-8 h-8 object-contain rounded-xs border border-[#E2E8F0] bg-white p-0.5 shrink-0"
+                          alt={`${unit.name} logo`}
+                          loading="lazy"
+                          className="h-9 sm:h-10 w-auto max-w-[82px] object-contain shrink-0"
                         />
                       )}
+                      <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#071731] group-hover:text-[#C8102E] transition-colors">
+                        {unit.name}
+                      </h3>
                     </div>
-
-                    <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#071731] group-hover:text-[#C8102E] transition-colors">
-                      {unit.name}
-                    </h3>
 
                     <p className="font-editorial italic text-sm text-slate-600">
                       "{unit.tagline}"

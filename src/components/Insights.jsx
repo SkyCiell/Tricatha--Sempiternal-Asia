@@ -36,7 +36,9 @@ export default function Insights({ scrollToSection }) {
           <img
             src={leadArticle.image}
             alt={leadArticle.title}
-            className="w-full h-full object-cover object-center scale-102 will-change-transform"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center md:scale-102"
           />
 
           {/* Directional Cinematic Scrim */}

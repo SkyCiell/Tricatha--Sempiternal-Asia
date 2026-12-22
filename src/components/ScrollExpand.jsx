@@ -151,7 +151,9 @@ export default function ScrollExpand({
           <img
             src={image}
             alt="TSA High Stakes Plenary Staging"
-            className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-center md:will-change-transform"
             style={{
               transform: `scale(${currentZoom})`
             }}

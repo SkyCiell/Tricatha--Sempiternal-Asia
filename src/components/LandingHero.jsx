@@ -59,9 +59,16 @@ export default function LandingHero({ navigateTo, onExploreWork, onLetsTalk, onO
   }, []);
 
   const toggleAudio = () => {
-    if (videoRef.current) {
-      const nextMuted = !videoRef.current.muted;
-      videoRef.current.muted = nextMuted;
+    const video = videoRef.current;
+    if (video) {
+      const nextMuted = !video.muted;
+      video.muted = nextMuted;
+      if (!nextMuted) {
+        video.volume = 1;
+        if (video.paused) {
+          video.play().catch(() => { });
+        }
+      }
       setIsMuted(nextMuted);
     }
   };

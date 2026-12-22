@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
+import OptimizedImage from "./OptimizedImage";
 
 const plenaryPhoto = "/brands/dibawah-about-us.jpeg";
 
@@ -83,11 +84,13 @@ export default function LandingAbout({ navigateTo }) {
 
       {/* 2. Fullscreen Photographic Composition: Authentic Assembly Staging */}
       <div data-nav-theme="dark" className="relative w-full h-[300px] sm:h-[440px] lg:h-[540px] overflow-hidden bg-[#071731] select-none">
-        <img
+        <OptimizedImage
           src={plenaryPhoto}
           alt="Jakarta Geopolitical Forum IX/2025 Plenary Stage Assembly by PT Tricatha Sempiternal Asia"
+          sizes="100vw"
           className="w-full h-full object-cover object-[center_35%]"
           loading="lazy"
+          decoding="async"
         />
 
         {/* Restrained Bottom Gradient: preserves photograph clarity while keeping caption legible */}

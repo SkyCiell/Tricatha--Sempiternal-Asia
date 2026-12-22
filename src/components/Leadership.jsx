@@ -2,6 +2,25 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { leadershipTeam } from "../data/tsaData";
 import { X } from "lucide-react";
+import OptimizedImage from "./OptimizedImage";
+
+const TEAM_GROUP_PHOTOS = [
+  {
+    src: "/brands/dibawah-about-us.jpeg",
+    alt: "TSA leadership and operations team in black suits on stage at Jakarta Geopolitical Forum",
+    position: "object-[center_30%]"
+  },
+  {
+    src: "/brands/gwi/gwi.jpg",
+    alt: "TSA operations crew in black blazers gathered backstage at IEIS 2023",
+    position: "object-[center_25%]"
+  },
+  {
+    src: "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_47.jpg",
+    alt: "Full TSA event team in black attire after plenary execution",
+    position: "object-[center_35%]"
+  }
+];
 
 export default function Leadership() {
   const [activeLeader, setActiveLeader] = useState(null);
@@ -77,16 +96,14 @@ export default function Leadership() {
             >
               {/* Clean Portrait Frame */}
               <div className="relative w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-[#0A1F44] border border-white/10 group-hover:border-white/30 transition-all duration-500 shadow-sm">
-                <img
+                <OptimizedImage
                   src={leader.image}
+                  fallbackSrc={leader.fallbackImage}
                   alt={leader.name}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   loading="lazy"
-                  onError={(e) => {
-                    if (leader.fallbackImage && e.currentTarget.src !== leader.fallbackImage) {
-                      e.currentTarget.src = leader.fallbackImage;
-                    }
-                  }}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-104 pointer-events-none"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-104 pointer-events-none"
                 />
               </div>
 
@@ -106,6 +123,36 @@ export default function Leadership() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Team Group Documentation in Black Uniform */}
+        <div className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-white/10 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <h3 className="font-heading text-lg sm:text-xl font-semibold text-white tracking-tight">
+              Operations &amp; Event Team
+            </h3>
+            <p className="text-xs text-slate-400">
+              Field personnel and secretariat in formal black uniform.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            {TEAM_GROUP_PHOTOS.map((photo) => (
+              <div
+                key={photo.src}
+                className="relative aspect-[16/10] rounded-lg overflow-hidden bg-[#0A1F44] border border-white/10"
+              >
+                <OptimizedImage
+                  src={photo.src}
+                  alt={photo.alt}
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
+                  className={`block w-full h-full object-cover ${photo.position}`}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

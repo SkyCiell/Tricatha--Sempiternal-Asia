@@ -73,8 +73,8 @@ export default function EditorialHero({ onExploreWork, onLetsTalk }) {
         <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#071731]/80 to-transparent" />
       </div>
 
-      {/* Subtle Ambient Red Glow for brand warmth */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#C8102E]/8 rounded-full blur-3xl pointer-events-none z-0" />
+      {/* Subtle Ambient Red Glow for brand warmth (desktop only to avoid mobile blur cost) */}
+      <div className="hidden md:block absolute top-1/4 -left-20 w-96 h-96 bg-[#C8102E]/8 rounded-full blur-3xl pointer-events-none z-0" />
 
       {/* Main Content Area */}
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 relative z-10 w-full my-auto">

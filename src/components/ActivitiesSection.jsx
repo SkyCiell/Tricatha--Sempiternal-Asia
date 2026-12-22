@@ -122,7 +122,9 @@ export default function ActivitiesSection({ navigateTo, onOpenWorkModal }) {
         <img
           src={activeActivity.image}
           alt={activeActivity.title}
-          className="absolute inset-0 w-full h-full object-cover object-center scale-102 will-change-transform"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center md:scale-102"
         />
 
         {/* Directional Cinematic Scrim */}

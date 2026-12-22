@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -11,9 +11,15 @@ import {
 } from "lucide-react";
 import { getEventBySlug, EVENTS_DATA } from "../data/eventsData";
 import { buildEditorialGalleryBlocks, getGalleryBlockLayout } from "../utils/galleryLayout";
+import OptimizedImage from "../components/OptimizedImage";
+
+const INITIAL_VISIBLE_BLOCKS = 4;
+const BLOCK_BATCH_SIZE = 4;
 
 export default function EventDetailPage({ slug, navigateTo }) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
+  const [visibleBlocks, setVisibleBlocks] = useState(INITIAL_VISIBLE_BLOCKS);
+  const loadMoreRef = useRef(null);
 
   // Retrieve event by slug or fallback to the first event
   const event = getEventBySlug(slug) || EVENTS_DATA[0];
@@ -28,6 +34,36 @@ export default function EventDetailPage({ slug, navigateTo }) {
     () => buildEditorialGalleryBlocks(galleryImages),
     [galleryImages]
   );
+
+  // Reset progressive gallery window when switching events
+  useEffect(() => {
+    setVisibleBlocks(INITIAL_VISIBLE_BLOCKS);
+  }, [slug]);
+
+  // Progressively reveal remaining gallery blocks as the user scrolls
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || visibleBlocks >= galleryBlocks.length) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setVisibleBlocks(galleryBlocks.length);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleBlocks((prev) =>
+            Math.min(galleryBlocks.length, prev + BLOCK_BATCH_SIZE)
+          );
+        }
+      },
+      { rootMargin: "360px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visibleBlocks, galleryBlocks.length]);
 
   // Full set of unique event images for complete lightbox walkthrough
   const allLightboxImages = useMemo(() => {
@@ -133,35 +169,40 @@ export default function EventDetailPage({ slug, navigateTo }) {
 
         {/* Full Cover Photo Stage - Never Cropped */}
         <div className="relative w-full min-h-[320px] sm:min-h-[420px] lg:min-h-[500px] max-h-[80vh] bg-[#050F22] flex items-center justify-center overflow-hidden py-4 sm:py-5">
-          {/* Ambient blurred backdrop for subtle cinematic depth */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-25">
-            <img
+          {/* Ambient blurred backdrop for subtle cinematic depth (desktop only to avoid mobile GPU blur cost) */}
+          <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none opacity-25">
+            <OptimizedImage
               src={event.img}
               alt=""
               aria-hidden="true"
+              sizes="100vw"
+              loading="eager"
               className="w-full h-full object-cover blur-3xl scale-110"
             />
           </div>
 
           {/* Full uncropped cover photo */}
-          <motion.img
-            src={event.img}
-            alt={event.title}
-            onError={(e) => {
-              if (event.fallbackImg && e.currentTarget.src !== event.fallbackImg) {
-                e.currentTarget.src = event.fallbackImg;
-              }
-            }}
+          <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-w-full max-h-[75vh] w-auto h-auto object-contain mx-auto cursor-pointer drop-shadow-2xl"
-            onClick={() => {
-              setSelectedPhotoIndex(0);
-            }}
-            title="Click to view full image in lightbox"
-            loading="eager"
-          />
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex items-center justify-center max-w-full"
+          >
+            <OptimizedImage
+              src={event.img}
+              fallbackSrc={event.fallbackImg}
+              alt={event.title}
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="max-w-full max-h-[75vh] w-auto h-auto object-contain mx-auto cursor-pointer drop-shadow-2xl"
+              onClick={() => {
+                setSelectedPhotoIndex(0);
+              }}
+              title="Click to view full image in lightbox"
+            />
+          </motion.div>
         </div>
 
       </section>
@@ -275,7 +316,7 @@ export default function EventDetailPage({ slug, navigateTo }) {
           className="flex flex-col gap-0 m-0 p-0 rounded-xl sm:rounded-2xl overflow-hidden bg-[#071731] shadow-lg"
           style={{ gap: 0, rowGap: 0, columnGap: 0 }}
         >
-          {galleryBlocks.map((block, blockIdx) => {
+          {galleryBlocks.slice(0, visibleBlocks).map((block, blockIdx) => {
             const layout = getGalleryBlockLayout(block.type);
             return (
               <div
@@ -289,6 +330,10 @@ export default function EventDetailPage({ slug, navigateTo }) {
                     const fullIdx = allLightboxImages.indexOf(item.src);
                     setSelectedPhotoIndex(fullIdx !== -1 ? fullIdx : item.idx);
                   };
+                  const slotSizes =
+                    block.type === "single"
+                      ? "(max-width: 767px) 100vw, 1520px"
+                      : "(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw";
 
                   return (
                     <div
@@ -305,24 +350,22 @@ export default function EventDetailPage({ slug, navigateTo }) {
                       }}
                       className={`group relative overflow-hidden rounded-none border-0 outline-none shadow-none m-0 p-0 bg-[#071731] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] focus-visible:z-20 ${slotClass}`}
                     >
-                      <img
+                      <OptimizedImage
                         src={item.src}
+                        fallbackSrc={event.fallbackImg}
                         alt={`${event.title} record ${item.idx + 1}`}
-                        onError={(e) => {
-                          if (event.fallbackImg && e.currentTarget.src !== event.fallbackImg) {
-                            e.currentTarget.src = event.fallbackImg;
-                          }
-                        }}
-                        className="block absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
+                        sizes={slotSizes}
+                        className="block absolute inset-0 w-full h-full object-cover md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-105 pointer-events-none"
                         style={{ objectPosition: item.objectPosition || (item.isPortrait ? "50% 20%" : "50% 35%") }}
                         loading={blockIdx === 0 ? "eager" : "lazy"}
+                        decoding="async"
                       />
-                      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-2.5 sm:p-4">
+                      <div className="hidden sm:flex absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none items-end p-2.5 sm:p-4">
                         <div className="flex items-center justify-between gap-2 w-full text-white text-[11px] sm:text-xs font-mono">
                           <span className="font-semibold text-slate-200 truncate">
                             Record {String(item.idx + 1).padStart(2, '0')}
                           </span>
-                          <span className="hidden sm:inline text-white/80 text-[11px] shrink-0">
+                          <span className="text-white/80 text-[11px] shrink-0">
                             Enlarge &rarr;
                           </span>
                         </div>
@@ -334,6 +377,22 @@ export default function EventDetailPage({ slug, navigateTo }) {
             );
           })}
         </div>
+
+        {visibleBlocks < galleryBlocks.length && (
+          <div ref={loadMoreRef} className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleBlocks((prev) =>
+                  Math.min(galleryBlocks.length, prev + BLOCK_BATCH_SIZE)
+                )
+              }
+              className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-[#071731] border border-[#071731]/20 rounded-md hover:border-[#C8102E] hover:text-[#C8102E] transition-colors cursor-pointer"
+            >
+              Load More Documentation ({galleryBlocks.length - visibleBlocks} sections remaining)
+            </button>
+          </div>
+        )}
       </section>
 
       {/* 4. EVENT NARRATIVE & SPECIFICATIONS */}

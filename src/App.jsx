@@ -1,30 +1,41 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, Suspense, lazy } from "react";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WorkTogetherModal from "./components/WorkTogetherModal";
 import SplashScreen from "./components/SplashScreen";
 
-// Dedicated Pages for Each Route
+// Eagerly loaded landing page for instant initial paint; secondary routes are code-split
 import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import BrandsPage from "./pages/BrandsPage";
-import EventManagementPage from "./pages/EventManagementPage";
-import PortfolioPage from "./pages/PortfolioPage";
-import EventsPage from "./pages/EventsPage";
-import EventDetailPage from "./pages/EventDetailPage";
-import CareersPage from "./pages/CareersPage";
-import InternshipPage from "./pages/InternshipPage";
-import FAQPage from "./pages/FAQPage";
-import ContactPage from "./pages/ContactPage";
-import NewsPage from "./pages/NewsPage";
-import ActivitiesPage from "./pages/ActivitiesPage";
-import TechnologyPage from "./pages/TechnologyPage";
-import GwiPage from "./pages/GwiPage";
-import GovAdvPage from "./pages/GovAdvPage";
-import EnchantePage from "./pages/EnchantePage";
-import DnaStudioPage from "./pages/DnaStudioPage";
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const BrandsPage = lazy(() => import("./pages/BrandsPage"));
+const EventManagementPage = lazy(() => import("./pages/EventManagementPage"));
+const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
+const EventsPage = lazy(() => import("./pages/EventsPage"));
+const EventDetailPage = lazy(() => import("./pages/EventDetailPage"));
+const CareersPage = lazy(() => import("./pages/CareersPage"));
+const InternshipPage = lazy(() => import("./pages/InternshipPage"));
+const FAQPage = lazy(() => import("./pages/FAQPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const NewsPage = lazy(() => import("./pages/NewsPage"));
+const ActivitiesPage = lazy(() => import("./pages/ActivitiesPage"));
+const TechnologyPage = lazy(() => import("./pages/TechnologyPage"));
+const GwiPage = lazy(() => import("./pages/GwiPage"));
+const GovAdvPage = lazy(() => import("./pages/GovAdvPage"));
+const EnchantePage = lazy(() => import("./pages/EnchantePage"));
+const DnaStudioPage = lazy(() => import("./pages/DnaStudioPage"));
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] bg-[#FAF9F6] flex items-center justify-center">
+      <div
+        className="w-6 h-6 rounded-full border-2 border-[#071731]/20 border-t-[#C8102E] animate-spin"
+        aria-label="Loading page"
+      />
+    </div>
+  );
+}
 
 const VALID_ROUTES = [
   "/",
@@ -303,53 +314,57 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#FAF9F6] text-[#071731] min-h-screen flex flex-col selection:bg-[#C8102E] selection:text-white relative">
-      {/* Fullscreen Overlay Curtain Splash Screen */}
-      <AnimatePresence
-        onExitComplete={() => {
-          document.body.style.overflow = "";
-          if (window.__lenis) {
-            window.__lenis.scrollTo(0, { immediate: true });
-            window.__lenis.start();
-          }
-          window.scrollTo(0, 0);
-        }}
-      >
-        {showSplash && (
-          <SplashScreen onFinish={() => setShowSplash(false)} />
-        )}
-      </AnimatePresence>
-
-      {/* 1. Universal Consistent Navbar across all pages */}
-      <Navbar
-        currentPath={currentPath}
-        navigateTo={navigateTo}
-        onOpenWorkModal={() => setIsWorkModalOpen(true)}
-      />
-
-      {/* 2. Route-Based Page Container with Smooth Fade Transitions */}
-      <main className="flex-grow">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentPath}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-          >
-            {renderCurrentPage()}
-          </motion.div>
+    <MotionConfig reducedMotion="user">
+      <div className="bg-[#FAF9F6] text-[#071731] min-h-screen flex flex-col selection:bg-[#C8102E] selection:text-white relative">
+        {/* Fullscreen Overlay Curtain Splash Screen */}
+        <AnimatePresence
+          onExitComplete={() => {
+            document.body.style.overflow = "";
+            if (window.__lenis) {
+              window.__lenis.scrollTo(0, { immediate: true });
+              window.__lenis.start();
+            }
+            window.scrollTo(0, 0);
+          }}
+        >
+          {showSplash && (
+            <SplashScreen onFinish={() => setShowSplash(false)} />
+          )}
         </AnimatePresence>
-      </main>
 
-      {/* 3. Universal Consistent Footer across all pages */}
-      <Footer navigateTo={navigateTo} />
+        {/* 1. Universal Consistent Navbar across all pages */}
+        <Navbar
+          currentPath={currentPath}
+          navigateTo={navigateTo}
+          onOpenWorkModal={() => setIsWorkModalOpen(true)}
+        />
 
-      {/* 4. Consultation & Mandate Inquiry Modal */}
-      <WorkTogetherModal
-        isOpen={isWorkModalOpen}
-        onClose={() => setIsWorkModalOpen(false)}
-      />
-    </div>
+        {/* 2. Route-Based Page Container with Smooth Fade Transitions */}
+        <main className="flex-grow">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentPath}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+            >
+              <Suspense fallback={<RouteFallback />}>
+                {renderCurrentPage()}
+              </Suspense>
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        {/* 3. Universal Consistent Footer across all pages */}
+        <Footer navigateTo={navigateTo} />
+
+        {/* 4. Consultation & Mandate Inquiry Modal */}
+        <WorkTogetherModal
+          isOpen={isWorkModalOpen}
+          onClose={() => setIsWorkModalOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 }

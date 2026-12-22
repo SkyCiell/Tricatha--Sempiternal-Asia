@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import BusinessGroupOverviewComposition from "./BusinessGroupOverviewComposition";
 import TechCollageShowcase from "./TechCollageShowcase";
+import OptimizedImage from "./OptimizedImage";
 
 const micePhoto = "/events/thales-kadin-innovation-day/bg-utama thales.jpeg";
 const govPhoto = "/brands/gov-adv/govadv.jpg";
@@ -303,11 +304,13 @@ export default function LandingBusiness({ navigateTo }) {
                     {chapter.useTechCollage ? (
                       <TechCollageShowcase className="w-full h-full" />
                     ) : (
-                      <img
+                      <OptimizedImage
                         src={chapter.photo}
                         alt={chapter.photoCaption}
-                        className={`w-full h-full object-cover ${chapter.imgPosition || "object-center"} group-hover:scale-102 transition-transform duration-700`}
+                        sizes="(max-width: 1023px) 100vw, 50vw"
+                        className={`w-full h-full object-cover ${chapter.imgPosition || "object-center"} md:group-hover:scale-102 md:transition-transform md:duration-700`}
                         loading="lazy"
+                        decoding="async"
                       />
                     )}
                   </div>

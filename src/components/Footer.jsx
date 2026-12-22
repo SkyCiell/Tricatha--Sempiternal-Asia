@@ -242,7 +242,7 @@ export default function Footer({ navigateTo }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp Secretariat"
-              className="h-8 px-2.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-[11px] font-mono font-medium flex items-center gap-1.5 transition-colors"
+              className="inline-flex items-center justify-center min-h-[36px] px-3.5 py-1.5 rounded-[4px] border border-white/25 bg-transparent text-slate-100 hover:border-white hover:bg-white hover:text-[#071731] text-xs font-sans font-semibold tracking-wide leading-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>WA Secretariat</span>
             </a>

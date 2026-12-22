@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
-export default function Masonry({
+function Masonry({
   items = [],
   onItemClick,
   onItemNavigate,
@@ -140,24 +141,25 @@ export default function Masonry({
               aria-label={`${item.title}: ${item.category || 'Event'} (${item.year || ''})`}
             >
               {/* Full-bleed Photo filling entire card with object-fit: cover */}
-              <img
+              <OptimizedImage
                 src={item.img || item.coverImage}
+                fallbackSrc={item.fallbackImg}
                 alt={item.title}
-                loading={index < 2 ? "eager" : "lazy"}
+                sizes={isLarge
+                  ? '(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 66vw'
+                  : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw'
+                }
+                loading={index < 2 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : undefined}
                 decoding="async"
-                onError={(e) => {
-                  if (item.fallbackImg && e.currentTarget.src !== item.fallbackImg) {
-                    e.currentTarget.src = item.fallbackImg;
-                  }
-                }}
-                className={`block absolute inset-0 w-full h-full object-cover ${item.imgPosition || 'object-center'} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
+                className={`block absolute inset-0 w-full h-full object-cover ${item.imgPosition || 'object-center'} md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-105 pointer-events-none`}
               />
 
               {/* Bottom Gradient Overlay for Typography Legibility without obscuring subjects */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050F22]/85 via-[#071731]/25 via-40% to-transparent group-hover:via-[#071731]/15 transition-colors duration-500 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050F22]/85 via-[#071731]/25 via-40% to-transparent md:group-hover:via-[#071731]/15 transition-colors duration-500 pointer-events-none" />
 
               {/* Top-Right Corner Arrow Badge */}
-              <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-8 h-8 rounded-full bg-black/40 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 group-hover:scale-105 group-hover:bg-[#C8102E] group-hover:border-transparent transition-all duration-300">
+              <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-8 h-8 rounded-full bg-black/65 md:bg-black/40 md:backdrop-blur-xs border border-white/20 flex items-center justify-center text-white opacity-85 group-hover:opacity-100 md:group-hover:scale-105 group-hover:bg-[#C8102E] group-hover:border-transparent transition-all duration-300">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
 
@@ -201,3 +203,5 @@ export default function Masonry({
     </div>
   );
 }
+
+export default React.memo(Masonry);

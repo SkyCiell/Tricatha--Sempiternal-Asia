@@ -520,10 +520,9 @@ export const EVENTS_DATA = [
       "/events/indonesia-europe-investment-summit-2023/photo-3.jpg",
       "/events/indonesia-europe-investment-summit-2023/photo-9.jpg",
 
-      // Block 8 (hero-left): High-Level Panel Session, Plaque Group & Team Celebration
+      // Block 8 (hero-left): High-Level Panel Session & Plaque Group
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1854.jpg",
-      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1955.JPG",
-      "/events/indonesia-europe-investment-summit-2023/photo-18.jpg"
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1955.JPG"
     ]
   },
   {
@@ -585,10 +584,10 @@ export const EVENTS_DATA = [
     title: "Empowering Women in Politics: Realizing the Potential Within!",
     client: "National Women Political Leadership Initiative",
     category: "Talk Show",
-    venue: "Soehanna Hall, Energy Building SCBD, Jakarta",
-    year: "2024",
-    date: "August 2024",
-    location: "Soehanna Hall, Energy Building SCBD, Jakarta",
+    venue: "@america, Pacific Place",
+    year: "2023",
+    date: "August 2023",
+    location: "@america, Pacific Place",
     attendees: "500 In-Person Leaders & Nationwide Broadcast",
     img: "/events/empowering-women-in-politics/imgi_19_60c211_600816d64c9040f68eaf588049381e0e~mv2.jpg",
     fallbackImg: defaultFallbackPhotos.talkshow,
@@ -746,10 +745,10 @@ export const EVENTS_DATA = [
     title: "Jakarta Geopolitical Forum IX/2025",
     client: "Lemhannas RI & Jakarta Geopolitical Forum",
     category: "MICE",
-    venue: "Jakarta",
+    venue: "Hotel Borobudur, Jakarta Pusat",
     year: "2025",
     date: "June 2025",
-    location: "Jakarta",
+    location: "Hotel Borobudur, Jakarta Pusat",
     attendees: "Ministerial Delegates, Ambassadors & Policy Scholars",
     img: "/events/Jakarta Geopolitical Forum IX-26/GF_1_176.jpg",
     fallbackImg: defaultFallbackPhotos.geopolitics,

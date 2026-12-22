@@ -13,8 +13,8 @@ const BRANDS = [
   {
     id: "goadv",
     name: "GovAdv IT & Technology",
-    logo: "/brands/tsa-emblem.png",
-    logoAlt: "GovAdv IT & Technology Official Emblem",
+    logo: "/logo/tsa logo (with text).png",
+    logoAlt: "GovAdv IT & Technology Logo",
     discipline: "IT & Technology",
     tagline: "Purpose-Built Software & Systems for Enterprise Operations",
     summary: "Custom software products, digital platforms, monitoring dashboards, and resilient technology architecture.",
@@ -42,7 +42,7 @@ const BRANDS = [
   {
     id: "gwi",
     name: "GWI",
-    logo: null,
+    logo: "/logo/logo GWI.png",
     logoAlt: "GWI Logo",
     discipline: "MICE, Exhibitions & Brand Activation",
     tagline: "Bringing the Right Audience to the Right Experience",
@@ -70,7 +70,7 @@ const BRANDS = [
   {
     id: "govadv",
     name: "GovAdv",
-    logo: null,
+    logo: "/logo/LOGO GOV.png",
     logoAlt: "GovAdv Logo",
     discipline: "Government Advisory",
     tagline: "Navigating Institutions, Advancing Strategic Objectives",
@@ -126,7 +126,7 @@ const BRANDS = [
   {
     id: "dna-studio",
     name: "DNA Studio",
-    logo: null,
+    logo: "/logo/DNA Logo.png",
     logoAlt: "DNA Studio Logo",
     discipline: "Digital Content & Creative Production",
     tagline: "Creative Production & Multimedia Storytelling",

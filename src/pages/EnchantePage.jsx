@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Sparkles, UtensilsCrossed, X } from "lucide-react";
-import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
+import { EntityBreadcrumbHeader, EntityContactBand } from "../components/EntityPageChrome";
 
 const enchanteLogoImg = "/brands/enchante/enchante-kitchen-logo.jpg";
 const signaturePastaHeroImg = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
@@ -439,13 +439,6 @@ export default function EnchantePage({ navigateTo }) {
           </div>
         </div>
       )}
-
-      <EntityLinkedEvents
-        kicker="Hospitality in Execution"
-        heading="Featured Hosted Reception"
-        slugs={["illuminate-asia-exclusive-evening"]}
-        navigateTo={navigateTo}
-      />
 
       <EntityContactBand
         entityName="Enchantée Kitchen"

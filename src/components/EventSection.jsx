@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ArrowUpRight, ArrowRight, MapPin, Users, ChevronRight } from "lucide-react";
 import { featuredProjects } from "../data/tsaData";
 import CaseStudyModal from "./CaseStudyModal";
+import OptimizedImage from "./OptimizedImage";
 
 const EVENT_FILTERS = [
   "All Events",
@@ -85,10 +86,13 @@ export default function EventSection({ navigateTo, onOpenWorkModal }) {
         {leadEvent && (
           <div className="relative w-screen left-1/2 -translate-x-1/2 h-screen overflow-hidden bg-[#071731] my-10 select-none">
             {/* Fullscreen Photo (Edge-to-Edge 100vw × 100vh) */}
-            <img
+            <OptimizedImage
               src={leadEvent.image}
               alt={leadEvent.name}
-              className="w-full h-full object-cover object-center scale-102 will-change-transform"
+              sizes="100vw"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-center md:scale-102"
             />
 
             {/* Directional Cinematic Scrim */}

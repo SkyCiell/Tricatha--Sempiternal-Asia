@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight, ArrowRight, Check } from "lucide-react";
+import OptimizedImage from "../OptimizedImage";
 
 /**
  * ModalCards - React Bits Pro compliant animated modal cards component
@@ -107,15 +108,17 @@ export default function ModalCards({
               className="absolute inset-0 w-full h-full overflow-hidden"
             >
               {item.renderMedia ? (
-                <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-103 pointer-events-none">
+                <div className="w-full h-full md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-103 pointer-events-none">
                   {item.renderMedia()}
                 </div>
               ) : (
-                <img
+                <OptimizedImage
                   src={item.photo}
                   alt={item.photoAlt || item.name}
+                  sizes="(max-width: 767px) 100vw, 50vw"
                   loading="lazy"
-                  className={`w-full h-full object-cover ${item.imgPosition || "object-center"} transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none`}
+                  decoding="async"
+                  className={`w-full h-full object-cover ${item.imgPosition || "object-center"} md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-105 pointer-events-none`}
                 />
               )}
               {/* Bottom Editorial Scrim: ensures text contrast without obscuring photography subjects */}
@@ -136,12 +139,14 @@ export default function ModalCards({
               {/* Brand Title with Integrated Logo */}
               <div className="flex items-center gap-2.5 sm:gap-3">
                 {item.logo && (
-                  <img
-                    src={item.logo}
-                    alt={item.logoAlt || `${item.name} logo`}
-                    loading="lazy"
-                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0 rounded-xs"
-                  />
+                  <span className="inline-flex items-center justify-center bg-white/95 rounded-xs px-1.5 py-1 h-8 sm:h-9 shrink-0">
+                    <img
+                      src={item.logo}
+                      alt={item.logoAlt || `${item.name} logo`}
+                      loading="lazy"
+                      className="h-full w-auto max-w-[76px] object-contain"
+                    />
+                  </span>
                 )}
                 <motion.h3
                   layoutId={`card-title-${item.id}`}
@@ -230,11 +235,13 @@ export default function ModalCards({
 
                     <div className="flex items-center gap-3 sm:gap-4">
                       {activeItem.logo && (
-                        <img
-                          src={activeItem.logo}
-                          alt={activeItem.logoAlt || `${activeItem.name} logo`}
-                          className="w-8 h-8 sm:w-11 sm:h-11 object-contain shrink-0 rounded-xs"
-                        />
+                        <span className="inline-flex items-center justify-center bg-white/95 rounded-xs px-1.5 py-1 h-9 sm:h-11 shrink-0">
+                          <img
+                            src={activeItem.logo}
+                            alt={activeItem.logoAlt || `${activeItem.name} logo`}
+                            className="h-full w-auto max-w-[92px] object-contain"
+                          />
+                        </span>
                       )}
                       <motion.h2
                         id={`modal-title-${activeItem.id}`}
