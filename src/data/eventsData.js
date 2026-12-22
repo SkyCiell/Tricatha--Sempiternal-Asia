@@ -6,7 +6,7 @@ const defaultFallbackPhotos = {
   creative: "/events/adobe-ai-art-revolution/imgi_42_60c211_ea35862736e240f099a36481dcf06343~mv2.jpg",
   evening: "/events/illuminate-asia-exclusive-evening/imgi_22_60c211_75ae4abce2ba43cda20ee3ace7465e0b~mv2.jpg",
   talkshow: "/events/empowering-women-in-politics/imgi_19_60c211_600816d64c9040f68eaf588049381e0e~mv2.jpg",
-  legal: "/events/book-launching-restorative-justice/photo-4.jpg",
+  legal: "/events/book-launching-restorative-justice/IMG_0672.jpg",
   investment: "/events/indonesia-europe-investment-summit-2023/photo-5.jpg",
   innovation: "/events/thales-kadin-innovation-day/C2_2_011.jpg",
   thalesTb: "/events/Team-Building-Thales-Indonesia/DSCF1605.JPG",
@@ -48,109 +48,86 @@ export const EVENTS_DATA = [
     description:
       "Benchmark national summit uniting sovereign mineral refining consortiums, ministerial policymakers, and strategic investors to deliberate downstream industrial acceleration and sustainable mining governance.",
     gallery: [
-      // Block 0 (hero-left): Keynote Speaker at Podium, Packed Hall & Venue Gate
-      "/events/appmbgi-national-summit-2026/imgi_68_60c211_9b020fd253dc46eead9bc033a8455da6~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_28_60c211_6311b243fccb420f9793d1f019f00231~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_8_60c211_c058e483d5b8475ea468538d461b898e~mv2.jpg",
-
-      // Block 1 (quartet): Exhibition Booth, Plaque, Wide Stage & Media Press
-      "/events/appmbgi-national-summit-2026/imgi_7_60c211_7e16fdef400e492fa7f1d239c9f60830~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_30_60c211_2455807fdbb7413d88fd3261a74883e5~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_22_60c211_36a34c7f33d24536a2aab216d1b38223~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_71_60c211_e2f9f95ec5d34226b06cf30b58a58e42~mv2.jpg",
-
-      // Block 2 (hero-right): Keynote Batik Speaker & MBG C2 Centre
-      "/events/appmbgi-national-summit-2026/imgi_67_60c211_c37fe8339bb441589b1d327f90103721~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_26_60c211_1f8da3a173b148c090c884484ad74db6~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_57_60c211_fa7eb96efcb548bb811e05abe2d8687e~mv2.jpg",
-
-      // Block 3 (quartet): Cultural Welcome, Registration, VIP Escort & Billboard
-      "/events/appmbgi-national-summit-2026/imgi_38_60c211_bb1b95bf8e5c45f2839ae8ecadd30481~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_74_60c211_e0e65af879b341ad848d2cf486f99c72~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_76_60c211_1f256caef0814dc397bae62962b498d6~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_9_60c211_2a584a5b55774c9a8aed1c6d3bf11cd9~mv2.jpg",
-
-      // Block 4 (hero-left): Ceremonial Flag Highlight, Standing Delegates & Cultural Dance
-      "/events/appmbgi-national-summit-2026/imgi_69_60c211_3e05a800479943a19c2e4ad391df57ba~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_5_60c211_e0ccbdd3d90645318e68f33cc733a08b~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_19_60c211_4da1a03c99794fe998d18c9401ad1b0f~mv2.jpg",
-
-      // Block 5 (quartet): Panel White, VIP Dialogue, Wide Stage & Q&A
-      "/events/appmbgi-national-summit-2026/imgi_36_60c211_ae8a437ec7394b89b2aea1e8db7d7e59~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_52_60c211_6b7b36a213a94f9f833c4597f94e7ac5~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_80_60c211_99864daaf94d40ffbdae84236ad69e4c~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_47_60c211_7cc18db4d02c44eabca38664c340f390~mv2.jpg",
-
-      // Block 6 (hero-right): VIP Dignitaries Lineup & Wide Plenary Stages
+      // Block 0 (hero-left): VIP Dignitaries Standing, Venue Gate & Plenary Auditorium Overview
       "/events/appmbgi-national-summit-2026/imgi_6_60c211_ea4c57a897e34782be4a06e14dc4a6c6~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_82_60c211_6b932657f0824eca936636ee55a83303~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_3_60c211_b5e1ce9c10f94837a203fa6353c55bb2~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_8_60c211_c058e483d5b8475ea468538d461b898e~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_28_60c211_6311b243fccb420f9793d1f019f00231~mv2.jpg",
 
-      // Block 7 (quartet): Strategic Panel, Performer, Registration & VIP Front Row
-      "/events/appmbgi-national-summit-2026/imgi_54_60c211_fc393a795a4c4094ac8a8de8d7570838~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_61_60c211_131fbe19c33c410fab16a8532fe93b27~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_42_60c211_790ee7f36fe34825a05bdfa82bc8a1c8~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg",
-
-      // Block 8 (hero-left): Dignitary Peci Keynote, Data Chart & Liaison Welcome
-      "/events/appmbgi-national-summit-2026/imgi_23_60c211_dcfd17740afc496982df5dc5ed477bd3~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_58_60c211_fbafe8787e1242fabf623434207ab839~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_39_60c211_10a4f7cf349e468d9136378584661245~mv2.jpg",
-
-      // Block 9 (quartet): Check-In, Dinas Kesehatan Speaker, Leaders Portrait & Remote Session
+      // Block 1 (quartet): Delegate Check-In, Outdoor Billboard, Registration Desk & Exhibition Booth
       "/events/appmbgi-national-summit-2026/imgi_2_60c211_ac03244531074105bc72b6601afa51ba~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_79_60c211_a695b79f0e18443dbe43adaebe997444~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_48_60c211_5b729bd7b11f402a9ccad2dc9f69dc1b~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_70_60c211_04f38aadfc034bd9b28f16368c5f2c93~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_9_60c211_2a584a5b55774c9a8aed1c6d3bf11cd9~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_42_60c211_790ee7f36fe34825a05bdfa82bc8a1c8~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_7_60c211_7e16fdef400e492fa7f1d239c9f60830~mv2.jpg",
 
-      // Block 10 (hero-right): Panelist Speaking, Curved LED & Sponsor Backdrop
-      "/events/appmbgi-national-summit-2026/imgi_56_60c211_12893646d42d47309e93c5a9fe0969aa~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_65_60c211_a4b9e8a7eaac411185dd059a609aef81~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_29_60c211_99baa1505a264345b81844199fd6bed2~mv2.jpg",
-
-      // Block 11 (quartet): Vocalist, Slide Presentation, VIP Armchairs & Stage Speaker
-      "/events/appmbgi-national-summit-2026/imgi_44_60c211_a4706c2226b1434b8a311c24d184c277~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_12_60c211_68d92e761ed4470ca4dbfd9be96ec9de~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_32_60c211_81c3cc3c35cd4d17bd818c2b9040b4c6~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_50_60c211_ceca2f899b1e4bb69efd32975e53a320~mv2.jpg",
-
-      // Block 12 (hero-left): Dignitaries Plaque Handover, Executive Table & Cultural Dance
-      "/events/appmbgi-national-summit-2026/imgi_27_60c211_e9b2b44405e2403990aa9777b8b62212~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_75_60c211_c1c57c92e44a4159bd1f388294f65228~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_72_60c211_d5823a99a721478ab95a04de29a225df~mv2.jpg",
-
-      // Block 13 (quartet): Panelist, VIP Greeting, Podium Address & Check-In
-      "/events/appmbgi-national-summit-2026/imgi_11_60c211_d24ff111ad17468b9567615a0351dbdd~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_18_60c211_ab40ec8ea9354b68a292bfa552205cf0~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_10_60c211_518d6fc3e5574ea49051e6f7541a5605~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_43_60c211_eaf555441e364003a652b8900870ec74~mv2.jpg",
-
-      // Block 14 (hero-right): VIP Standing Ceremony, Group Plaque & Reception Table
-      "/events/appmbgi-national-summit-2026/imgi_15_60c211_94c2d6d7e3f84dcfa1b0625c37790c2c~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_59_60c211_b8c41549f6514549a589b5007dd11450~mv2.jpg",
+      // Block 2 (hero-right): Registration Operations, VIP Table & Seated Plenary Delegates
+      "/events/appmbgi-national-summit-2026/imgi_74_60c211_e0e65af879b341ad848d2cf486f99c72~mv2.jpg",
       "/events/appmbgi-national-summit-2026/imgi_40_60c211_f0456d88e16b41b49a8d7436c18ada2f~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_46_60c211_480f044dc4d645dbac399fc1c5a2926f~mv2.jpg",
 
-      // Block 15 (quartet): VIP Front Row, Stage Host, Operations & Award Close-Up
-      "/events/appmbgi-national-summit-2026/imgi_77_60c211_b173ac907cdb47d7a36c410700aee8b2~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_81_60c211_d7e337a2a1304b69b0a4a02b261e6ae5~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_17_60c211_c00907f250c24cd599c78b9f73422993~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_66_60c211_20802d63f5784b0b8b330320c6fcc536~mv2.jpg",
-
-      // Block 16 (hero-left): Batik Speaker at Podium, VIP Leaders & Delegates
-      "/events/appmbgi-national-summit-2026/imgi_31_60c211_b6299597ab874653919f3a2e68ffb172~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_53_60c211_9f19a4332c5a43e4a4add91c63e462cf~mv2.jpg",
+      // Block 3 (quartet): VIP Greeting, DPP Plaque Wall, Live Broadcast Monitor & Seated Delegates
+      "/events/appmbgi-national-summit-2026/imgi_18_60c211_ab40ec8ea9354b68a292bfa552205cf0~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_30_60c211_2455807fdbb7413d88fd3261a74883e5~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_4_60c211_f3881e4280fa470d8a346f935cdd7a24~mv2.jpg",
       "/events/appmbgi-national-summit-2026/imgi_45_60c211_03804dc6e7aa4e5c9172bea8fc2b5909~mv2.jpg",
 
-      // Block 17 (quartet): DPP Wall Committee, Stage Presenters, Delegates & Plaque Exchange
-      "/events/appmbgi-national-summit-2026/imgi_64_60c211_2ac469ff91414399bae0e165337eac11~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_51_60c211_055e076cc66743e186ae058fa160fea4~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_46_60c211_480f044dc4d645dbac399fc1c5a2926f~mv2.jpg",
+      // Block 4 (hero-left): Ceremonial Flag Highlight, Standing Delegates & VIP Hall Arrival
+      "/events/appmbgi-national-summit-2026/imgi_69_60c211_3e05a800479943a19c2e4ad391df57ba~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_5_60c211_e0ccbdd3d90645318e68f33cc733a08b~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_76_60c211_1f256caef0814dc397bae62962b498d6~mv2.jpg",
+
+      // Block 5 (quartet): VIP Lineup, Cultural Dance, Sponsor Backdrop Group & Podium Keynote
+      "/events/appmbgi-national-summit-2026/imgi_15_60c211_94c2d6d7e3f84dcfa1b0625c37790c2c~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_19_60c211_4da1a03c99794fe998d18c9401ad1b0f~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_29_60c211_99baa1505a264345b81844199fd6bed2~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_10_60c211_518d6fc3e5574ea49051e6f7541a5605~mv2.jpg",
+
+      // Block 6 (hero-right): Plenary Seating, Attentive Delegate & Dignitary Peci Keynote
+      "/events/appmbgi-national-summit-2026/imgi_14_60c211_18769577f5014a8e9a7eb0189eb266bc~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_35_60c211_38075d36d66b4c9f81f96f44940fa02a~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_68_60c211_9b020fd253dc46eead9bc033a8455da6~mv2.jpg",
+
+      // Block 7 (quartet): Strategic Speaker, VIP Front Row, MBG C2 Centre & Remote Keynote
+      "/events/appmbgi-national-summit-2026/imgi_11_60c211_d24ff111ad17468b9567615a0351dbdd~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_37_60c211_08c8a2c917f64732b0a59dbf829e0607~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_26_60c211_1f8da3a173b148c090c884484ad74db6~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_3_60c211_b5e1ce9c10f94837a203fa6353c55bb2~mv2.jpg",
+
+      // Block 8 (hero-left): Policy Quote Keynote, VIP Front Row & Seated Panel
+      "/events/appmbgi-national-summit-2026/imgi_12_60c211_68d92e761ed4470ca4dbfd9be96ec9de~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_77_60c211_b173ac907cdb47d7a36c410700aee8b2~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_36_60c211_ae8a437ec7394b89b2aea1e8db7d7e59~mv2.jpg",
+
+      // Block 9 (quartet): Data Chart, Podium Address, VIP Dialogue & Dinas Kesehatan Briefing
+      "/events/appmbgi-national-summit-2026/imgi_58_60c211_fbafe8787e1242fabf623434207ab839~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_50_60c211_ceca2f899b1e4bb69efd32975e53a320~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_32_60c211_81c3cc3c35cd4d17bd818c2b9040b4c6~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_79_60c211_a695b79f0e18443dbe43adaebe997444~mv2.jpg",
+
+      // Block 10 (hero-right): Leaders Portrait, Executive Discussion & Trio Plaque Handover
+      "/events/appmbgi-national-summit-2026/imgi_48_60c211_5b729bd7b11f402a9ccad2dc9f69dc1b~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_52_60c211_6b7b36a213a94f9f833c4597f94e7ac5~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_59_60c211_b8c41549f6514549a589b5007dd11450~mv2.jpg",
+
+      // Block 11 (quartet): Stage Vocalist, Panelist Speaking, Senior Leaders & Evening Performer
+      "/events/appmbgi-national-summit-2026/imgi_44_60c211_a4706c2226b1434b8a311c24d184c277~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_56_60c211_12893646d42d47309e93c5a9fe0969aa~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_53_60c211_9f19a4332c5a43e4a4add91c63e462cf~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_81_60c211_d7e337a2a1304b69b0a4a02b261e6ae5~mv2.jpg",
+
+      // Block 12 (hero-left): Dignitaries Plaque Handover, Seated VIPs & Closing Award
+      "/events/appmbgi-national-summit-2026/imgi_27_60c211_e9b2b44405e2403990aa9777b8b62212~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_55_60c211_87ab5e9ad3c04daea2841de6b47acbe7~mv2.jpg",
       "/events/appmbgi-national-summit-2026/imgi_78_60c211_94b1f02510f34d6aacf97a985994caf2~mv2.jpg",
 
-      // Block 18 (hero-right): Grand Finale VIP Leaders Group, Committee & Senior Dignitaries
+      // Block 13 (triad): Batik Plaque Exchange, Interactive Q&A & Grand Finale Leaders Stage
+      "/events/appmbgi-national-summit-2026/imgi_66_60c211_20802d63f5784b0b8b330320c6fcc536~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_47_60c211_7cc18db4d02c44eabca38664c340f390~mv2.jpg",
       "/events/appmbgi-national-summit-2026/imgi_25_60c211_d33ef9d8fbfa4524aea171e5f958867b~mv2.jpg",
+
+      // Block 14 (quartet): Organizing Team Finale (4-Card Row: Full Team, Quartet Crew, DPP Wall & Fun Pose)
       "/events/appmbgi-national-summit-2026/imgi_62_60c211_c6575bcf4ba640098fc2a05efbfd0785~mv2.jpg",
-      "/events/appmbgi-national-summit-2026/imgi_55_60c211_87ab5e9ad3c04daea2841de6b47acbe7~mv2.jpg"
+      "/events/appmbgi-national-summit-2026/imgi_64_60c211_2ac469ff91414399bae0e165337eac11~mv2.jpg",
+      "/events/appmbgi-national-summit-2026/imgi_63_60c211_0d71f6071d0b47629d1d9de187a6e648~mv2.jpg"
     ]
   },
   {
@@ -304,7 +281,19 @@ export const EVENTS_DATA = [
       "/events/thales-kadin-innovation-day/photo-4.jpg",
       "/events/thales-kadin-innovation-day/photo-10.jpg",
 
-      // Block 8 (hero-left): Keynote Speaker at Podium, Thales Exec Front Row & Senior VIPs
+      // Block 8 (quartet): Plenary VIP Armchairs, Interactive Q&A & Engaged Delegates
+      "/events/thales-kadin-innovation-day/C2_6_015.jpg",
+      "/events/thales-kadin-innovation-day/C2_6_04.jpg",
+      "/events/thales-kadin-innovation-day/C2_6_059.jpg",
+      "/events/thales-kadin-innovation-day/C2_6_065.jpg",
+
+      // Block 9 (hero-left): Smart Systems Keynote, Digital Tech Address & Plenary Greeting
+      "/events/thales-kadin-innovation-day/C2_6_06.jpg",
+      "/events/thales-kadin-innovation-day/C2_6_045.jpg",
+      "/events/thales-kadin-innovation-day/C3_6_046.jpg",
+
+      // Block 10 (quartet): Senior Keynote Speakers, Thales Exec Front Row & Plenary VIPs
+      "/events/thales-kadin-innovation-day/C2_6_01.jpg",
       "/events/thales-kadin-innovation-day/C2_2_067.jpg",
       "/events/thales-kadin-innovation-day/C2_2_023.jpg",
       "/events/thales-kadin-innovation-day/C3_2_032.jpg"
@@ -333,30 +322,54 @@ export const EVENTS_DATA = [
     description:
       "A comprehensive capacity-building retreat for Badan Pengelola Tabungan Perumahan Rakyat (BP TAPERA) at Ciwidey Valley Resort, Bandung, centering on synergy building, integrity reinforcement, and cohesive leadership workshops.",
     gallery: [
+      // Block 0 (hero-left): Executive Keynote Podium, Attentive Delegates & Opening Prayer
+      "/events/capacity-building-bp-tapera-2025/DSCF1629.JPG",
       "/events/capacity-building-bp-tapera-2025/imgi_15_60c211_084216aed10b49148f2746017e1fb31e~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_18_60c211_d9cfbb3f7bca4924a7a6bc7e6dd91fc3~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_13_60c211_7487a9f2745d4b0eb1572f1c060b101b~mv2.jpg",
+
+      // Block 1 (quartet): Leadership Remarks, Stage MC, Workshop Facilitator & Plenary Hall
+      "/events/capacity-building-bp-tapera-2025/imgi_18_60c211_d9cfbb3f7bca4924a7a6bc7e6dd91fc3~mv2.jpg",
+      "/events/capacity-building-bp-tapera-2025/CIL_1283.JPG",
+      "/events/capacity-building-bp-tapera-2025/ADD00107.JPG",
+      "/events/capacity-building-bp-tapera-2025/ADD00140.JPG",
+
+      // Block 2 (hero-right): Training Session, Dinner Buffet & Keynote Address
+      "/events/capacity-building-bp-tapera-2025/CIL_0014.JPG",
+      "/events/capacity-building-bp-tapera-2025/imgi_23_60c211_6fc2555ad70741618a9f34c788b86374~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_22_60c211_d7db50f5329a4b16a49adc5976b9aaf4~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_7_60c211_41c3f194a7ab47c98b47354a592bc37c~mv2.jpg",
+
+      // Block 3 (quartet): Live Band, Evening Showcase, Interactive Games & Evening Cheer
       "/events/capacity-building-bp-tapera-2025/imgi_14_60c211_91ccf93c027d46e1bdb94e360eaa9ab9~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_26_60c211_44024a64e237411c97f4bc65de9b1722~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_6_60c211_1fefe493d30b4130b7cc299593f6848a~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_4_60c211_997d19ddf03643f38d17fa038c48d4aa~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_3_60c211_eb822b8e67a74cf29e38d775b84e7c1a~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_5_60c211_1d13a8e23a0d4c1eb02f0d56610617da~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_11_60c211_99b2dbd0bb9145519c211cf0b4f154ab~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_23_60c211_6fc2555ad70741618a9f34c788b86374~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_9_60c211_29d09a4237104a69a17a12cb931c3f07~mv2.jpg",
+
+      // Block 4 (hero-left): Stage Awardees Lineup, Vocal Showcase & Best Winner 2nd Place Plaque
       "/events/capacity-building-bp-tapera-2025/imgi_25_60c211_2d965160738c437ebbf9ebd53aa69adb~mv2.jpg",
+      "/events/capacity-building-bp-tapera-2025/imgi_3_60c211_eb822b8e67a74cf29e38d775b84e7c1a~mv2.jpg",
+      "/events/capacity-building-bp-tapera-2025/imgi_11_60c211_99b2dbd0bb9145519c211cf0b4f154ab~mv2.jpg",
+
+      // Block 5 (quartet): Team Spirit, Door Prize, Smart TV Handover & Gift Recipients
+      "/events/capacity-building-bp-tapera-2025/imgi_9_60c211_29d09a4237104a69a17a12cb931c3f07~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_19_60c211_f4bab3af149a40f8aae743d6d8bf8ac6~mv2.jpg",
+      "/events/capacity-building-bp-tapera-2025/DSCF3001.JPG",
+      "/events/capacity-building-bp-tapera-2025/ADD00178.JPG",
+
+      // Block 6 (hero-right): 3rd Place Winner, Evening Fellowship & 1st Place Best Winner
+      "/events/capacity-building-bp-tapera-2025/CIL_1295.JPG",
+      "/events/capacity-building-bp-tapera-2025/imgi_4_60c211_997d19ddf03643f38d17fa038c48d4aa~mv2.jpg",
+      "/events/capacity-building-bp-tapera-2025/CIL_1303.JPG",
+
+      // Block 7 (quartet): Awardee Groups, Team Celebration, Torch Ceremony & Bonfire Night
       "/events/capacity-building-bp-tapera-2025/imgi_20_60c211_0ccd61541f464657a12da43d5059b511~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_21_60c211_61a36be3726447f684d4c1a9e07807d1~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_8_60c211_257d60cc01d24da5b0095ac71f4efbcb~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_10_60c211_579e77cbd1dd4b05bc726ea407f4885a~mv2.jpg",
+
+      // Block 8 (hero-left): Grand Prize Winners, Closing Institutional Unity & Full Best Team Finale
       "/events/capacity-building-bp-tapera-2025/imgi_24_60c211_9fe8022406504570b062ee3b9719083d~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_17_60c211_9c57ec3b27d34a6e96c70ec1b61ae8c2~mv2.jpg"
-
-
+      "/events/capacity-building-bp-tapera-2025/imgi_17_60c211_9c57ec3b27d34a6e96c70ec1b61ae8c2~mv2.jpg",
+      "/events/capacity-building-bp-tapera-2025/CIL_1407.JPG"
     ]
   },
   {
@@ -498,31 +511,37 @@ export const EVENTS_DATA = [
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1486.jpg",
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1162.jpg",
 
-      // Block 4 (hero-left): VIP Arrival with Minister Sri Mulyani, Golden Chandeliers & Stage Host
-      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1236.JPG",
+      // Block 4 (hero-left): Dignitaries Plaque Group on Stage, Golden Chandeliers & Stage Host
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1955.JPG",
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1488.JPG",
       "/events/indonesia-europe-investment-summit-2023/photo-14.jpg",
 
-      // Block 5 (quartet): Dignitary Portrait, Batik Speaker, VIP Table 6 & Stage Moderator
+      // Block 5 (quartet): Dignitary Portrait, Batik Speaker, VIP Table 6 & Plenary Screen
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1511.jpg",
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_2162.jpg",
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1227.jpg",
-      "/events/indonesia-europe-investment-summit-2023/photo-10.jpg",
+      "/events/indonesia-europe-investment-summit-2023/photo-3.jpg",
 
-      // Block 6 (hero-right): Pre-Event Ballroom, Bilateral Foyer & European Keynote Address
+      // Block 6 (hero-right): Pre-Event Ballroom, Bilateral Foyer & VIP Arrival with Minister Sri Mulyani
       "/events/indonesia-europe-investment-summit-2023/photo-2.jpg",
       "/events/indonesia-europe-investment-summit-2023/photo-11.jpg",
-      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1421.jpg",
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1236.JPG",
 
-      // Block 7 (quartet): Stage Handshake, Table 12 Delegates, Plenary Screen & Auditorium Panel
-      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1694.jpg",
-      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1314.jpg",
-      "/events/indonesia-europe-investment-summit-2023/photo-3.jpg",
+      // Block 7 (quartet): Wayang Plaque Handover, Auditorium Panel, Stage Handshake & Stage Moderator
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_2103.jpg",
       "/events/indonesia-europe-investment-summit-2023/photo-9.jpg",
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1694.jpg",
+      "/events/indonesia-europe-investment-summit-2023/photo-10.jpg",
 
-      // Block 8 (hero-left): High-Level Panel Session & Plaque Group
+      // Block 8 (hero-left): High-Level Panel Session, Plaque Group & Round-Table Delegates
       "/events/indonesia-europe-investment-summit-2023/IEIS2023_1854.jpg",
-      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1955.JPG"
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1955.JPG",
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1304.jpg",
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_2115.jpg",
+
+      // Block 9 (diptych): Table 12 Delegates & Closing 6-Speaker Lineup with Plaques
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_1314.jpg",
+      "/events/indonesia-europe-investment-summit-2023/IEIS2023_2131.jpg"
     ]
   },
   {
@@ -598,35 +617,50 @@ export const EVENTS_DATA = [
     description:
       "Inspiring national political empowerment forum convening female parliamentarians, civil society leaders, and cabinet advisors to discuss strategic political participation and systemic governance reform.",
     gallery: [
+      // Block 0 (triad): Opening Title Screen, VIP Prep & Presentation Slide
       "/events/empowering-women-in-politics/imgi_8_60c211_78ccdbbb390840569e218d261b531c28~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_3_60c211_0454763ad1134c93ad8c9ffa19b4bc06~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_20_60c211_f26a2b254b964e38b7f382b39fea200a~mv2.jpg",
+
+      // Block 1 (hero-left): Opening Keynote Stage, Speaker Close-Up & Moderator
       "/events/empowering-women-in-politics/imgi_22_60c211_9c9a9332abc045f7bf84082671235d84~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_23_60c211_d6eff1ba0748453da4d3005390b9074a~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_10_60c211_5eae8d00447c474a974e2802aae975ae~mv2.jpg",
+
+      // Block 2 (quartet): Auditorium Overview, Stage Screen, Panel Wide & Panelist Dialogue
       "/events/empowering-women-in-politics/imgi_17_60c211_58f790a0c18b4d8fa34bca6b25294c83~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_7_60c211_1c7223a74dda4645a32b233cde3676ef~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_11_60c211_243eefd7eaea4b7585a524b1802ce8f3~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_12_60c211_bd4ace9e6fbe40e98ddbdd218420bf6a~mv2.jpg",
-      "/events/empowering-women-in-politics/imgi_18_60c211_a4da3de78905463c871af821b65d416f~mv2.jpg",
+
+      // Block 3 (hero-right): Panel Trio, Keynote Speaker & Full 4-Panelist Stage
       "/events/empowering-women-in-politics/imgi_13_60c211_cefcdefc9a2843cf8df90752821e9afc~mv2.jpg",
-      "/events/empowering-women-in-politics/imgi_16_60c211_f4d2444e7db541aba3d2c41744b8895b~mv2.jpg",
+      "/events/empowering-women-in-politics/DSC08493.JPG",
+      "/events/empowering-women-in-politics/imgi_18_60c211_a4da3de78905463c871af821b65d416f~mv2.jpg",
+
+      // Block 4 (quartet): Panelist Remarks, Dialogue & Interactive Audience Q&A
       "/events/empowering-women-in-politics/imgi_15_60c211_6f891090ca65456db09c12abfb396fb0~mv2.jpg",
+      "/events/empowering-women-in-politics/imgi_16_60c211_f4d2444e7db541aba3d2c41744b8895b~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_14_60c211_ebe3a90f4e5b4803af66a115993a2407~mv2.jpg",
+      "/events/empowering-women-in-politics/DSC08399.JPG",
+
+      // Block 5 (triad): Applauding Delegates, Engaged Audience & Broadcast Crew
+      "/events/empowering-women-in-politics/DSC08479.JPG",
       "/events/empowering-women-in-politics/imgi_21_60c211_e708dcc2104c4023ae639c1d2fa4bc7f~mv2.jpg",
       "/events/empowering-women-in-politics/imgi_5_60c211_bbaa193c608940d9ae8378eb4ef908d1~mv2.jpg",
-      "/events/empowering-women-in-politics/imgi_6_60c211_a80be786ed7b468c90e2c53cf3c0b305~mv2.jpg",
-      "/events/empowering-women-in-politics/imgi_4_60c211_4a78a9ecb4d344e295f211763e73da54~mv2.jpg",
-      "/events/empowering-women-in-politics/imgi_9_60c211_2ba328eaf7f04c3eac26ef99c275f44a~mv2.jpg"
 
+      // Block 6 (hero-left): Closing VIP Group Portrait, Interview & Audience Moments
+      "/events/empowering-women-in-politics/imgi_9_60c211_2ba328eaf7f04c3eac26ef99c275f44a~mv2.jpg",
+      "/events/empowering-women-in-politics/imgi_6_60c211_a80be786ed7b468c90e2c53cf3c0b305~mv2.jpg",
+      "/events/empowering-women-in-politics/imgi_4_60c211_4a78a9ecb4d344e295f211763e73da54~mv2.jpg"
     ]
   },
   {
     id: "evt-restorative-justice-2024",
     slug: "book-launching-restorative-justice",
     url: "/events/book-launching-restorative-justice",
-    width: 1062,
-    height: 702,
+    width: 5539,
+    height: 3693,
     title: "Book Launching & Discussion on Restorative Justice",
     client: "Judicial Legal Council & Legal Reform Commission",
     category: "Talk Show",
@@ -635,43 +669,57 @@ export const EVENTS_DATA = [
     date: "June 2024",
     location: "Museum Bank Indonesia",
     attendees: "400 Jurists, Academics & Legal Experts",
-    img: "/events/book-launching-restorative-justice/photo-4.jpg",
+    img: "/events/book-launching-restorative-justice/IMG_0672.jpg",
     fallbackImg: defaultFallbackPhotos.legal,
-    imgPosition: "object-[center_25%]",
+    imgPosition: "object-[center_40%]",
     colSpan: 1,
     featured: false,
     scope: "Ceremonial Book Unveiling Protocol, Scholarly Plenary Moderation, National Legal Press Briefing",
     description:
       "Dignified institutional book launching and academic symposium examining restorative justice jurisprudence within the Indonesian legal paradigm, attended by supreme judges and criminal law scholars.",
     gallery: [
+      // Block 0 (quartet): Museum Courtyard, Pre-Event Stage, Registration Hall & Opening Remarks
       "/events/book-launching-restorative-justice/photo-10.jpg",
-      "/events/book-launching-restorative-justice/photo-8.jpg",
-      "/events/book-launching-restorative-justice/photo-9.jpg",
       "/events/book-launching-restorative-justice/photo-5.jpg",
-      "/events/book-launching-restorative-justice/photo-11.jpg",
-      "/events/book-launching-restorative-justice/photo-7.jpg",
-      "/events/book-launching-restorative-justice/photo-6.jpg",
-      "/events/book-launching-restorative-justice/photo-2.jpg",
-      "/events/book-launching-restorative-justice/photo-17.jpg",
-      "/events/book-launching-restorative-justice/photo-13.jpg",
-      "/events/book-launching-restorative-justice/photo-3.jpg",
+      "/events/book-launching-restorative-justice/photo-8.jpg",
       "/events/book-launching-restorative-justice/IMG_0374.jpg",
-      "/events/book-launching-restorative-justice/IMG_0510.jpg",
-      "/events/book-launching-restorative-justice/IMG_0672.jpg",
+
+      // Block 1 (hero-left): VIP Lounge Dialogue, Historical Exhibition & Translation Headsets
+      "/events/book-launching-restorative-justice/photo-11.jpg",
+      "/events/book-launching-restorative-justice/photo-9.jpg",
+      "/events/book-launching-restorative-justice/photo-7.jpg",
+
+      // Block 2 (quartet): Foyer Greeting, Keynote Address, Production Crew & Ceremonial Tumpeng Trio
+      "/events/book-launching-restorative-justice/photo-2.jpg",
       "/events/book-launching-restorative-justice/IMG_0377.jpg",
+      "/events/book-launching-restorative-justice/photo-17.jpg",
       "/events/book-launching-restorative-justice/IMG_0614.jpg",
-      "/events/book-launching-restorative-justice/IMG_0633.jpg",
-      "/events/book-launching-restorative-justice/IMG_0709.jpg",
-      "/events/book-launching-restorative-justice/IMG_0952.jpg",
-      "/events/book-launching-restorative-justice/IMG_0718.jpg",
-      "/events/book-launching-restorative-justice/IMG_0926.jpg",
-      "/events/book-launching-restorative-justice/IMG_0919.jpg",
+
+      // Block 3 (hero-right): International Keynote, Attentive Jurist & Ceremonial Tumpeng Cutting
+      "/events/book-launching-restorative-justice/IMG_0510.jpg",
       "/events/book-launching-restorative-justice/IMG_0753.jpg",
+      "/events/book-launching-restorative-justice/photo-4.jpg",
+
+      // Block 4 (quartet): Program MC, Book Handover, White-Screen Keynote & Plenary Discussion Panel
+      "/events/book-launching-restorative-justice/photo-13.jpg",
+      "/events/book-launching-restorative-justice/IMG_0633.jpg",
+      "/events/book-launching-restorative-justice/IMG_0718.jpg",
+      "/events/book-launching-restorative-justice/IMG_0709.jpg",
+
+      // Block 5 (hero-left): VIP Book Launching Group, Scholarly Remarks & Simultaneous Interpretation
+      "/events/book-launching-restorative-justice/IMG_0952.jpg",
+      "/events/book-launching-restorative-justice/photo-3.jpg",
       "/events/book-launching-restorative-justice/photo-18.jpg",
+
+      // Block 6 (quartet): Plaque Exchange, Audience Capture, Dignitaries Stage & UNODC Plaques Detail
+      "/events/book-launching-restorative-justice/IMG_0926.jpg",
       "/events/book-launching-restorative-justice/photo-14.jpg",
+      "/events/book-launching-restorative-justice/IMG_0919.jpg",
+      "/events/book-launching-restorative-justice/photo-6.jpg",
+
+      // Block 7 (diptych): Delegates Assembly Portrait & Organizing Team Closing Celebration
       "/events/book-launching-restorative-justice/photo-19.jpg",
       "/events/book-launching-restorative-justice/cover.jpg"
-
     ]
   },
   {
@@ -699,7 +747,6 @@ export const EVENTS_DATA = [
     gallery: [
       "/events/Team-Building-Thales-Indonesia/DSCF0198.JPG",
       "/events/Team-Building-Thales-Indonesia/DSCF0220.JPG",
-      "/events/Team-Building-Thales-Indonesia/DSCF0237.JPG",
       "/events/Team-Building-Thales-Indonesia/DSCF0284.JPG",
       "/events/Team-Building-Thales-Indonesia/DSCF0301.JPG",
       "/events/Team-Building-Thales-Indonesia/DSCF0308.JPG",
@@ -732,7 +779,8 @@ export const EVENTS_DATA = [
       "/events/Team-Building-Thales-Indonesia/DSCF1584.JPG",
       "/events/Team-Building-Thales-Indonesia/DSCF1587.JPG",
       "/events/Team-Building-Thales-Indonesia/DSCF1598.JPG",
-      "/events/Team-Building-Thales-Indonesia/DSCF1599.JPG"
+      "/events/Team-Building-Thales-Indonesia/DSCF1599.JPG",
+      "/events/Team-Building-Thales-Indonesia/DSCF1609.JPG"
 
     ]
   },
@@ -775,45 +823,51 @@ export const EVENTS_DATA = [
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_177.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_188.jpg",
 
-      // Block 3 (quartet): Press Conference, Protocol Briefing, Foyer Handshake & Coordinator Briefing
+      // Block 3 (quartet): Press Conference Close-Up & Wide Hall, Protocol Briefing & Foyer Handshake
+      "/events/Jakarta Geopolitical Forum IX-26/presscon1.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/A presscon2.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_91.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_55.jpg",
-      "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_17.jpg",
 
       // Block 4 (hero-left): Ceremonial Gong Striking, Senior Dignitaries Escort & Jib-Crane Auditorium
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_194.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_107.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_207.jpg",
 
-      // Block 5 (quartet): Keynote Podium, Geoeconomic Panel, Delegate Q&A & Exhibition Networking
+      // Block 5 (quartet): Keynote Podium, Interpretation Delegates, Interactive Mic Q&A & Coordinator Briefing
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_120.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/GF_1_136.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/GF_1_154.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_17.jpg",
+
+      // Block 6 (hero-right): Geoeconomic Panel, Renewable Investment LED & Ceremonial Plaque Handover
       "/events/Jakarta Geopolitical Forum IX-26/A GF_1_41.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/GF_1_44.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/GF_1_139.jpg",
+
+      // Block 7 (quartet): Delegate Q&A, Exhibition Networking, Media Stage Dignitaries & International Speaker
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_147.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_151.jpg",
-
-      // Block 6 (hero-right): Stage Dignitaries with Media, Renewable Investment LED & Trophy Group
       "/events/Jakarta Geopolitical Forum IX-26/A GF_1_198.jpg",
-      "/events/Jakarta Geopolitical Forum IX-26/GF_1_44.jpg",
-      "/events/Jakarta Geopolitical Forum IX-26/A GF_1_170.jpg",
-
-      // Block 7 (quartet): International Speaker, Energy Policy Panel, Batik Keynote & Dignitaries Exiting
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_144.jpg",
+
+      // Block 8 (hero-left): Plenary Dignitaries Stage Group, Trophy Group & Energy Policy Panel
+      "/events/Jakarta Geopolitical Forum IX-26/GF_1_26.jpg",
+      "/events/Jakarta Geopolitical Forum IX-26/A GF_1_170.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/A GF_1_133.jpg",
+
+      // Block 9 (quartet): Batik Keynote, Dignitaries Exiting, Structural Panel & Critical Minerals Session
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_108.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_53.jpg",
-
-      // Block 8 (hero-left): Plenary Dignitaries Stage Group, Structural Panel & Critical Minerals Session
-      "/events/Jakarta Geopolitical Forum IX-26/GF_1_26.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_210.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_218.jpg",
 
-      // Block 9 (triad): Ceremonial Plaque Handover, Energy Transition Chart & 7-Dignitary Lineup
+      // Block 10 (hero-right): Ceremonial Plaque Handover, Energy Transition Chart & 7-Dignitary Lineup
       "/events/Jakarta Geopolitical Forum IX-26/A GF_1_52.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/A GF_1_204.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/GF_1_172.jpg",
 
-      // Block 10 (diptych): Production & Protocol Crew Formal Portrait and Celebratory Finale
+      // Block 11 (diptych): Production & Protocol Crew Formal Portrait and Celebratory Finale
       "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_39.jpg",
       "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_47.jpg"
     ]
