@@ -120,6 +120,7 @@ const VIP_HERO_IMAGES = new Set([
   "/events/illuminate-asia-exclusive-evening/imgi_25_60c211_9bf2fef9c8d449369e66c595c26ec180~mv2.jpg",
   "/events/illuminate-asia-exclusive-evening/imgi_27_60c211_114d5b0b3a3d463f8b11d647b0d51b59~mv2.jpg",
   "/events/capacity-building-bp-tapera-2025/DSCF1629.JPG",
+  "/events/capacity-building-bp-tapera-2025/imgi_27_60c211_c3ab0db35c014b7ca078daaa3b5da522~mv2.jpg",
   "/events/capacity-building-bp-tapera-2025/CIL_1303.JPG",
   "/events/capacity-building-bp-tapera-2025/imgi_13_60c211_7487a9f2745d4b0eb1572f1c060b101b~mv2.jpg",
   "/events/capacity-building-bp-tapera-2025/imgi_15_60c211_084216aed10b49148f2746017e1fb31e~mv2.jpg",
@@ -319,6 +320,7 @@ const IMAGE_FOCUS_POSITIONS = {
   "/events/empowering-women-in-politics/DSC08493.JPG": "45% 22%",
   // Capacity Building BP TAPERA 2025 focal points
   "/events/capacity-building-bp-tapera-2025/imgi_11_60c211_99b2dbd0bb9145519c211cf0b4f154ab~mv2.jpg": "50% 88%",
+  "/events/capacity-building-bp-tapera-2025/imgi_27_60c211_c3ab0db35c014b7ca078daaa3b5da522~mv2.jpg": "50% 35%",
   "/events/capacity-building-bp-tapera-2025/DSCF1629.JPG": "55% 22%",
   "/events/capacity-building-bp-tapera-2025/CIL_1283.JPG": "65% 25%",
   "/events/capacity-building-bp-tapera-2025/ADD00107.JPG": "50% 25%",

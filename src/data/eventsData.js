@@ -2,7 +2,7 @@
 const defaultFallbackPhotos = {
   summit: "/events/appmbgi-national-summit-2026/imgi_20_60c211_a1315016d37c4868a6a455effa3abdac~mv2.jpg",
   teambuilding: "/events/team-building-bp-tapera-2025/imgi_148_60c211_c015eae56a12460b9eabdbc397a681cd~mv2.jpg",
-  capacity: "/events/capacity-building-bp-tapera-2025/imgi_27_60c211_c3ab0db35c014b7ca078daaa3b5da522~mv2.jpg",
+  capacity: "/events/capacity-building-bp-tapera-2025/foto 4.png",
   creative: "/events/adobe-ai-art-revolution/imgi_42_60c211_ea35862736e240f099a36481dcf06343~mv2.jpg",
   evening: "/events/illuminate-asia-exclusive-evening/imgi_22_60c211_75ae4abce2ba43cda20ee3ace7465e0b~mv2.jpg",
   talkshow: "/events/empowering-women-in-politics/imgi_19_60c211_600816d64c9040f68eaf588049381e0e~mv2.jpg",
@@ -303,8 +303,8 @@ export const EVENTS_DATA = [
     id: "evt-capacity-tapera-2025",
     slug: "capacity-building-bp-tapera-2025",
     url: "/events/capacity-building-bp-tapera-2025",
-    width: 1504,
-    height: 1004,
+    width: 1060,
+    height: 703,
     title: "Capacity Building BP TAPERA 2025",
     client: "BP TAPERA (Badan Pengelola Tabungan Perumahan Rakyat)",
     category: "Team Building",
@@ -313,7 +313,7 @@ export const EVENTS_DATA = [
     date: "January 2025",
     location: "Ciwidey Valley Resort, Bandung, Jawa Barat",
     attendees: "BP TAPERA Officers & Personnel",
-    img: "/events/capacity-building-bp-tapera-2025/imgi_27_60c211_c3ab0db35c014b7ca078daaa3b5da522~mv2.jpg",
+    img: "/events/capacity-building-bp-tapera-2025/foto 4.png",
     fallbackImg: defaultFallbackPhotos.capacity,
     imgPosition: "object-[center_35%]",
     colSpan: 1,
@@ -355,19 +355,22 @@ export const EVENTS_DATA = [
       "/events/capacity-building-bp-tapera-2025/DSCF3001.JPG",
       "/events/capacity-building-bp-tapera-2025/ADD00178.JPG",
 
-      // Block 6 (hero-right): 3rd Place Winner, Evening Fellowship & 1st Place Best Winner
+      // Block 6 (hero-right): 3rd Place Winner, 1st Place Best Winner & Door Prize Stage Group
       "/events/capacity-building-bp-tapera-2025/CIL_1295.JPG",
-      "/events/capacity-building-bp-tapera-2025/imgi_4_60c211_997d19ddf03643f38d17fa038c48d4aa~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/CIL_1303.JPG",
+      "/events/capacity-building-bp-tapera-2025/imgi_27_60c211_c3ab0db35c014b7ca078daaa3b5da522~mv2.jpg",
 
-      // Block 7 (quartet): Awardee Groups, Team Celebration, Torch Ceremony & Bonfire Night
+      // Block 7 (quartet): Evening Fellowship, Awardee Groups, Team Celebration & Torch Ceremony
+      "/events/capacity-building-bp-tapera-2025/imgi_4_60c211_997d19ddf03643f38d17fa038c48d4aa~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_20_60c211_0ccd61541f464657a12da43d5059b511~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_21_60c211_61a36be3726447f684d4c1a9e07807d1~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_8_60c211_257d60cc01d24da5b0095ac71f4efbcb~mv2.jpg",
-      "/events/capacity-building-bp-tapera-2025/imgi_10_60c211_579e77cbd1dd4b05bc726ea407f4885a~mv2.jpg",
 
-      // Block 8 (hero-left): Grand Prize Winners, Closing Institutional Unity & Full Best Team Finale
+      // Block 8 (diptych): Bonfire Night & Grand Prize Winners
+      "/events/capacity-building-bp-tapera-2025/imgi_10_60c211_579e77cbd1dd4b05bc726ea407f4885a~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/imgi_24_60c211_9fe8022406504570b062ee3b9719083d~mv2.jpg",
+
+      // Block 9 (diptych): Closing Institutional Unity & Full Best Team Stage Finale
       "/events/capacity-building-bp-tapera-2025/imgi_17_60c211_9c57ec3b27d34a6e96c70ec1b61ae8c2~mv2.jpg",
       "/events/capacity-building-bp-tapera-2025/CIL_1407.JPG"
     ]
