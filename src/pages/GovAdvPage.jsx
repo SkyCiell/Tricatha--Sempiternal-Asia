@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowRight, Building2, FileText, Globe, Scale } from "lucide-react";
 import { EntityBreadcrumbHeader, EntityContactBand, EntityLinkedEvents } from "../components/EntityPageChrome";
 
-const ministerialPlenaryImg = "/brands/gov-adv/govadv.jpg";
+const ministerialPlenaryImg = "/brands/gov-adv/govadv-jgf-hd.jpg";
 const defenseBriefingImg = "/final-photos/brands/gov-adv/GoADV.jpeg";
 
 const CHARTER_PARAMETERS = [
@@ -114,12 +114,12 @@ export default function GovAdvPage({ navigateTo }) {
             <div className="aspect-[3/2] overflow-hidden border border-[#CBD5E1] bg-[#071731]">
               <img
                 src={ministerialPlenaryImg}
-                alt="Indonesian government officials standing in formal alignment while attending an institutional forum"
-                className="w-full h-full object-cover object-[center_20%]"
+                alt="Cabinet officials, diplomatic envoys, and plenary speakers standing on stage at Jakarta Geopolitical Forum IX/2025"
+                className="w-full h-full object-cover object-center"
               />
             </div>
             <figcaption className="text-xs font-mono text-slate-600 leading-relaxed">
-              Senior Indonesian government officials and VIP delegates attending a national policy assembly.
+              Cabinet officials, diplomatic envoys, and policy leaders gathered on stage during Jakarta Geopolitical Forum IX/2025.
             </figcaption>
           </figure>
 

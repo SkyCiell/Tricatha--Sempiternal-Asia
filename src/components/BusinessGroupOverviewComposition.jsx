@@ -7,9 +7,9 @@ const GROUP_PANELS = [
     name: "GWI",
     role: "MICE & Exhibitions",
     logo: "/logo/logo GWI.png",
-    src: "/events/thales-kadin-innovation-day/photo-21.jpg",
-    alt: "GWI commercial MICE delegates networking at Fairmont Jakarta",
-    position: "object-[center_30%]",
+    src: "/events/Jakarta Geopolitical Forum IX-26/GF_1_43.jpg",
+    alt: "Grand ballroom plenary packed with diplomatic and corporate delegates at Jakarta Geopolitical Forum IX/2025",
+    position: "object-center",
     spanClass: "col-span-3 row-span-1",
     route: "/business-group/gwi"
   },
@@ -17,10 +17,10 @@ const GROUP_PANELS = [
     id: "govadv",
     name: "GovAdv",
     role: "Government Advisory",
-    logo: "/logo/LOGO GOV.png",
-    src: "/brands/gov-adv/govadv.jpg",
-    alt: "Government officials attending institutional assembly facilitated with GovAdv",
-    position: "object-[center_20%]",
+    logo: "/brands/gov-adv/logo govadv.jpeg",
+    src: "/final-photos/brands/gov-adv/GoADV.jpeg",
+    alt: "Executive government advisory briefing with uniformed defense and institutional officials",
+    position: "object-[center_28%]",
     spanClass: "col-span-3 row-span-1",
     route: "/business-group/govadv"
   },
@@ -29,9 +29,9 @@ const GROUP_PANELS = [
     name: "GovAdv IT & Technology",
     role: "Software & Systems",
     logo: "/logo/tsa logo (with text).png",
-    src: "/final-photos/brands/technology/TSAIT.jpeg",
-    alt: "GovAdv IT & Technology mission-critical command systems showcase",
-    position: "object-center",
+    src: "/brands/technology/tsa-it.jpg",
+    alt: "GovAdv IT & Technology public-sector intelligence and technology briefing session",
+    position: "object-[72%_center]",
     spanClass: "col-span-2 row-span-1",
     route: "/business-group/tsa-tech"
   },
@@ -40,9 +40,9 @@ const GROUP_PANELS = [
     name: "Enchantée Kitchen",
     role: "Food & Beverage",
     logo: "/brands/enchante/enchante-kitchen-logo.jpg",
-    src: "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg",
-    alt: "Enchantée Kitchen artisanal culinary offerings and executive dining",
-    position: "object-[center_45%]",
+    src: "/brands/enchante/foto makanan.jpeg",
+    alt: "Handmade herb-finished pasta plated with garlic flatbread by Enchantée Kitchen",
+    position: "object-center",
     spanClass: "col-span-2 row-span-1",
     route: "/business-group/enchante"
   },
@@ -51,9 +51,9 @@ const GROUP_PANELS = [
     name: "DNA Studio",
     role: "Digital Production",
     logo: "/logo/DNA Logo.png",
-    src: "/brands/dna-studio/dna-podcast.jpg",
-    alt: "DNA Studio executive podcast and digital content production studio",
-    position: "object-[center_25%]",
+    src: "/brands/dna-studio/dna-studio.jpg",
+    alt: "DNA Studio simultaneous interpretation headsets and audio production gear",
+    position: "object-center",
     spanClass: "col-span-2 row-span-1",
     route: "/business-group/dna-studio"
   }
@@ -76,9 +76,8 @@ export default function BusinessGroupOverviewComposition({ onNavigate, aspectCla
             type="button"
             onClick={() => onNavigate?.(panel.route)}
             aria-label={`Explore ${panel.name}: ${panel.role}`}
-            className={`group/tile relative w-full h-[124px] sm:h-full overflow-hidden bg-[#0A1F44] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] ${
-              idx < 2 ? "col-span-1 sm:col-span-3" : idx === 4 ? "col-span-2 sm:col-span-2" : "col-span-1 sm:col-span-2"
-            }`}
+            className={`group/tile relative w-full h-[124px] sm:h-full overflow-hidden bg-[#0A1F44] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8102E] ${idx < 2 ? "col-span-1 sm:col-span-3" : idx === 4 ? "col-span-2 sm:col-span-2" : "col-span-1 sm:col-span-2"
+              }`}
           >
             <OptimizedImage
               src={panel.src}

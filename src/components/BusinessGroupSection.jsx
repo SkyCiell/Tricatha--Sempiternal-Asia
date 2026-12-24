@@ -3,8 +3,8 @@ import { ArrowUpRight, ArrowRight, Video, Megaphone, Scale, Terminal, UtensilsCr
 import { businessGroupData } from "../data/tsaData";
 import TechCollageShowcase from "./TechCollageShowcase";
 
-const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
-const plenaryPhoto = "/brands/gov-adv/govadv.jpg";
+const culinaryPhoto = "/brands/enchante/foto bg enchante.jpeg";
+const plenaryPhoto = "/brands/gov-adv/govadv-jgf-hd.jpg";
 const studioPhoto = "/brands/dna-studio/dna-podcast.jpg";
 const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 

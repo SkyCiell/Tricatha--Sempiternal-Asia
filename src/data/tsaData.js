@@ -65,7 +65,7 @@ export const coreCapabilities = [
       "Diplomatic & Inter-Agency Engagement Coordination",
       "Confidential Protocol & Executive Briefings"
     ],
-    image: "/brands/gov-adv/govadv.jpg"
+    image: "/brands/gov-adv/govadv-jgf-hd.jpg"
   },
   {
     id: "it-technology",
@@ -216,7 +216,7 @@ export const featuredProjects = [
     category: "Government Institutional Conference",
     year: "2024",
     location: "The Ritz-Carlton Jakarta, Mega Kuningan",
-    image: "/brands/gov-adv/govadv.jpg",
+    image: "/brands/gov-adv/govadv-jgf-hd.jpg",
     shortDesc: "An executive sovereign assembly convening public sector directors general, ministry secretaries, and systems architects to deliberate national digital governance and digital sovereignty.",
     role: "Strategic agenda curation, high-level panel facilitation, plenary scenography, real-time executive telemetry setup, and inter-agency working group logistics.",
     scope: "Inter-Ministerial Liaison · Stage Scenography · Real-Time Executive Telemetry",

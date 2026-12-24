@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { ArrowRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { EntityBreadcrumbHeader, EntityContactBand } from "../components/EntityPageChrome";
 
-const bannerSummitImg = "/events/thales-kadin-innovation-day/photo-22.jpg";
+const bannerSummitImg = "/events/thales-kadin-innovation-day/C2_2_011.jpg";
 const fieldOpsTeamImg = "/events/thales-kadin-innovation-day/photo-21.jpg";
 
 const GWI_ROLES = [
@@ -148,14 +148,15 @@ export default function GwiPage({ navigateTo }) {
         <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[540px] flex items-end overflow-hidden bg-[#050F22]">
           <img
             src={bannerSummitImg}
-            alt="GWI commercial conference assembly and stage operations"
-            width={3062}
-            height={1424}
+            alt="GWI turnkey MICE conference stage, live LED production, and delegates at Fairmont Jakarta"
+            width={8192}
+            height={5464}
             loading="eager"
             fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-65"
+            className="absolute inset-0 w-full h-full object-cover object-[center_42%] opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/70 to-[#071731]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071731] via-[#071731]/80 via-45% to-[#071731]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071731] via-[#071731]/35 to-transparent" />
 
           <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
             <div className="max-w-3xl space-y-4">

@@ -19,6 +19,11 @@ const TEAM_GROUP_PHOTOS = [
     src: "/events/Jakarta Geopolitical Forum IX-26/A GWI_GF_47.jpg",
     alt: "Full TSA event team in black attire after plenary execution",
     position: "object-[center_35%]"
+  },
+  {
+    src: "/brands/gwi/tim.jpg",
+    alt: "TSA event and operations team at Indonesia-Europe Investment Summit (IEIS) 2023",
+    position: "object-center"
   }
 ];
 
@@ -136,16 +141,19 @@ export default function Leadership() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 gap-x-0 gap-y-0 m-0 p-0 rounded-lg sm:rounded-xl overflow-hidden border border-white/10 bg-[#0A1F44] shadow-lg"
+            style={{ gap: 0, rowGap: 0, columnGap: 0 }}
+          >
             {TEAM_GROUP_PHOTOS.map((photo) => (
               <div
                 key={photo.src}
-                className="relative aspect-[16/10] rounded-lg overflow-hidden bg-[#0A1F44] border border-white/10"
+                className="relative aspect-[16/10] m-0 p-0 rounded-none border-0 overflow-hidden bg-[#0A1F44]"
               >
                 <OptimizedImage
                   src={photo.src}
                   alt={photo.alt}
-                  sizes="(max-width: 767px) 100vw, 33vw"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                   loading="lazy"
                   decoding="async"
                   className={`block w-full h-full object-cover ${photo.position}`}

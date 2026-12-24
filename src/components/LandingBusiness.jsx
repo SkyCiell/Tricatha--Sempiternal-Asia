@@ -5,9 +5,9 @@ import TechCollageShowcase from "./TechCollageShowcase";
 import OptimizedImage from "./OptimizedImage";
 
 const micePhoto = "/events/thales-kadin-innovation-day/bg-utama thales.jpeg";
-const govPhoto = "/brands/gov-adv/govadv.jpg";
+const govPhoto = "/brands/gov-adv/govadv-jgf-hd.jpg";
 const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
-const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
+const culinaryPhoto = "/brands/enchante/bg enchante  update.jpeg";
 
 const CORE_BUSINESS_CAPABILITIES = [
   {
@@ -92,8 +92,8 @@ const BUSINESS_CHAPTERS = [
       "Discreet multi-stakeholder dialogue and forum coordination"
     ],
     photo: govPhoto,
-    photoCaption: "Indonesian Government Officials Attending Institutional Policy Forum",
-    imgPosition: "object-[center_20%]",
+    photoCaption: "Jakarta Geopolitical Forum IX/2025 Plenary Speakers & Institutional Leaders",
+    imgPosition: "object-center",
     layout: "media-right"
   },
   {
@@ -113,7 +113,7 @@ const BUSINESS_CHAPTERS = [
     ],
     photo: culinaryPhoto,
     photoCaption: "Enchantée Kitchen Artisanal Culinary Offerings & Executive Dining",
-    imgPosition: "object-[center_45%]",
+    imgPosition: "object-center",
     layout: "media-left"
   },
   {

@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Sparkles, UtensilsCrossed, X } from "lucide-reac
 import { EntityBreadcrumbHeader, EntityContactBand } from "../components/EntityPageChrome";
 
 const enchanteLogoImg = "/brands/enchante/enchante-kitchen-logo.jpg";
-const signaturePastaHeroImg = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
+const signatureCulinaryHeroImg = "/brands/enchante/foto bg enchantee.jpeg";
 const platedServiceImg = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.48.05.jpeg";
 
 const CULINARY_SERVICES = [
@@ -236,15 +236,15 @@ export default function EnchantePage({ navigateTo }) {
           </div>
 
           <div className="lg:col-span-6 space-y-3">
-            <div className="aspect-[4/5] max-h-[540px] w-full overflow-hidden border border-[#CBD5E1] bg-[#071731]">
+            <div className="aspect-[4/3] max-h-[540px] w-full overflow-hidden border border-[#CBD5E1] bg-[#071731]">
               <img
-                src={signaturePastaHeroImg}
-                alt="Handmade tomato pasta topped with shaved parmesan, microgreens, and charred garlic flatbread by Enchantée Kitchen"
-                className="w-full h-full object-cover object-[center_45%]"
+                src={signatureCulinaryHeroImg}
+                alt="Braised beef ribs with spiced sambal, steamed herb rice, and crispy crackers plated by Enchantée Kitchen"
+                className="w-full h-full object-cover object-center"
               />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
-              <span>Signature Kitchen Preparation · Handmade Pasta &amp; Baked Sides</span>
+              <span>Signature Kitchen Preparation · Curated Indonesian &amp; Executive Dining</span>
               <span className="text-[#071731] font-semibold">Enchantée Kitchen Culinary</span>
             </div>
           </div>

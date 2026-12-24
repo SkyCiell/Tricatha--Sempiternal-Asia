@@ -4,7 +4,7 @@ import ModalCards from "./ui/modal-cards";
 import TechCollageShowcase from "./TechCollageShowcase";
 
 const techPhoto = "/final-photos/brands/technology/TSAIT.jpeg";
-const culinaryPhoto = "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg";
+const culinaryPhoto = "/brands/enchante/foto bg enchantee.jpeg";
 const broadcastPhoto = "/brands/dna-studio/dna-podcast.jpg";
 const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 const govAdvPhoto = "/brands/gov-adv/govadv.jpg";
@@ -70,7 +70,7 @@ const BRANDS = [
   {
     id: "govadv",
     name: "GovAdv",
-    logo: "/logo/LOGO GOV.png",
+    logo: "/brands/gov-adv/logo govadv.jpeg",
     logoAlt: "GovAdv Logo",
     discipline: "Government Advisory",
     tagline: "Navigating Institutions, Advancing Strategic Objectives",
@@ -118,10 +118,10 @@ const BRANDS = [
     ],
     route: "/business-group/enchante",
     photo: culinaryPhoto,
-    photoAlt: "Enchantée Kitchen Handcrafted Pasta and Artisanal Culinary Offerings",
+    photoAlt: "Enchantée Kitchen braised beef ribs with spiced sambal, steamed herb rice, and crispy crackers",
     gridSpan: "col-span-1 md:col-span-2 lg:col-span-4",
     heightClass: "h-[280px] sm:h-[320px] lg:h-[350px]",
-    imgPosition: "object-[center_45%]"
+    imgPosition: "object-center"
   },
   {
     id: "dna-studio",

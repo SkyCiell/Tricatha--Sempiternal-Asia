@@ -8,7 +8,7 @@ const gwiPhoto = "/events/thales-kadin-innovation-day/photo-21.jpg";
 const ENTITY_LOGOS = {
   "tsa-tech": "/logo/tsa logo (with text).png",
   gwi: "/logo/logo GWI.png",
-  govadv: "/logo/LOGO GOV.png",
+  govadv: "/brands/gov-adv/logo govadv.jpeg",
   enchante: "/brands/enchante/enchante-kitchen-logo.jpg",
   "dna-studio": "/logo/DNA Logo.png"
 };
@@ -117,9 +117,9 @@ export default function BrandsPage({ navigateTo }) {
         "Public-Sector Landscape & Policy Context Analysis",
         "Discreet Multi-Stakeholder Dialogue & Partnership Facilitation"
       ],
-      photo: "/brands/gov-adv/govadv.jpg",
-      imgPosition: "object-[center_20%]",
-      photoCaption: "Indonesian Government Officials Attending Institutional Policy Forum",
+      photo: "/brands/gov-adv/govadv-jgf-hd.jpg",
+      imgPosition: "object-[center_38%]",
+      photoCaption: "Jakarta Geopolitical Forum IX/2025 · Senior Dignitaries & Plenary Speakers",
       venues: "Government Ministries · Diplomatic Missions · Public Institutions · Policy Conclaves",
       featuredEvent: {
         name: "Jakarta Geopolitical Forum IX/2025",
@@ -145,9 +145,9 @@ export default function BrandsPage({ navigateTo }) {
         "Curated Culinary Products & Bespoke Tasting Menus",
         "Distinctive Presentation, Tablescape & Service Staffing"
       ],
-      photo: "/brands/enchante/WhatsApp Image 2026-11-20 at 15.47.31.jpeg",
-      imgPosition: "object-[center_45%]",
-      photoCaption: "Handcrafted Pasta & Culinary Presentation · Enchantée Kitchen",
+      photo: "/brands/enchante/bg enchante  update.jpeg",
+      imgPosition: "object-center",
+      photoCaption: "Signature Culinary Presentation · Enchantée Kitchen",
       venues: "Corporate Plenaries · Private Estates · Five-Star Ballrooms · Curated Social Venues",
       featuredEvent: {
         name: "Annual Diplomatic Corps & Ambassadorial Gala",
